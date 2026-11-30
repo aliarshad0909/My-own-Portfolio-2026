@@ -1,3 +1,4 @@
+import "@/styles/games.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GamesBrowser } from "@/components/games/GamesBrowser";
@@ -12,9 +13,9 @@ import { pageMetadata } from "@/lib/seo";
 import { gameListSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Games & Interactive Experiments: 20 Playable Browser Puzzles",
+  title: "20 Playable Browser Mini-Games & Puzzles",
   description:
-    "Twenty original, lightweight browser mini-games built directly in TypeScript and React across line/path puzzles, grid logic, memory, word/number challenges, arcade drills, and WCAG color games.",
+    "Twenty original browser mini-games built in TypeScript and React across path puzzles, grid logic, memory, word challenges, arcade drills, and WCAG color.",
   path: "/games",
 });
 

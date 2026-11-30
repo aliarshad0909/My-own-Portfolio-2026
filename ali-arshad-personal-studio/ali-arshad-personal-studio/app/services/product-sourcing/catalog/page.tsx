@@ -24,7 +24,7 @@ import {
 import { FUNNEL_SUBNAVS, siteBaseUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product Sourcing Catalogue — 1,436 OEM Models & PDFs",
+  title: "Product Sourcing Catalogue — 1,436 Models",
   description: `Search ${SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()} deduplicated OEM product models across 7 sourcing categories with downloadable spec PDFs and fresh quote coordination.`,
   path: SOURCING_CATALOG_PATH,
 });

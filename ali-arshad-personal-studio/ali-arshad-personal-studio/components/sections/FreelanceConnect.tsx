@@ -20,13 +20,13 @@ export function FreelanceConnect() {
       <div className="container cta-band__container">
         <div className="cta-band__grid cta-band__grid--signature">
           <div className="cta-band__copy reveal">
-            <p className="eyebrow cta-band__eyebrow">Direct or milestone engagement · Start a conversation</p>
+            <p className="eyebrow cta-band__eyebrow">Start a conversation</p>
             <h2 className="cta-band__title" id="freelance-connect-title">
-              Ready to build something <span className="cta-band__accent">concrete and shippable</span>?
+              Ready to scope your <span className="cta-band__accent">next project</span>?
             </h2>
             <p className="cta-band__text">
-              Tell me what you are building, automating, or refining. You get a direct, plain-language reply from Ali on technical fit, realistic
-              scope, and practical next steps — no sales layers and no agency retainers.
+              Tell me what you are sourcing, building, automating, or producing. You get a direct reply from Ali on fit, realistic scope, and next
+              steps.
             </p>
 
             <div className="cta-band__actions">

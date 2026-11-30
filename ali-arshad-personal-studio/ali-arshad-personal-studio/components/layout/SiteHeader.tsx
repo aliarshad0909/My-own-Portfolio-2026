@@ -67,7 +67,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="brand" aria-label={`${SITE.name}, ${SITE.descriptor}, home`}>
+        <Link href="/" prefetch={false} className="brand" aria-label={`${SITE.name}, ${SITE.descriptor}, home`}>
           <BrandMark size={28} />
           <span className="brand__name brand__name--caps">{SITE.brandMarkText}</span>
         </Link>
@@ -78,7 +78,12 @@ export function SiteHeader() {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
-                  <Link href={item.href} className={`site-nav__link ${active ? "is-active" : ""}`.trim()} aria-current={active ? "page" : undefined}>
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    className={`site-nav__link ${active ? "is-active" : ""}`.trim()}
+                    aria-current={active ? "page" : undefined}
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -87,7 +92,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <Link href="/contact" className="btn btn--primary btn--sm site-header__cta">
+        <Link href="/contact" prefetch={false} className="btn btn--primary btn--sm site-header__cta">
           <span>Start a Project</span>
           <Icon name="arrow-up-right" size={16} className="btn__icon" />
         </Link>

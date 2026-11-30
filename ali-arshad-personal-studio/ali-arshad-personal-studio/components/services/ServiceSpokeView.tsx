@@ -55,7 +55,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
   const heroAside = heroVisual ? (
     <div className="hub-hero-card">
       {linkedHref && linkedProject ? (
-        <Link href={linkedHref} className={frameClass} aria-label={`${linkedProject.title}, view case study`}>
+        <Link href={linkedHref} prefetch={false} className={frameClass} aria-label={`${linkedProject.title}, view case study`}>
           <Image
             src={heroVisual.src}
             alt={heroVisual.alt}
@@ -79,7 +79,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
       )}
       <div className="hub-hero-card__caption">
         <span>{heroVisual.caption}</span>
-        {linkedHref ? <Link href={linkedHref}>Inspect demo</Link> : null}
+        {linkedHref ? <Link href={linkedHref} prefetch={false}>Inspect demo</Link> : null}
       </div>
     </div>
   ) : undefined;
@@ -147,7 +147,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
             <div>
               <dt>Remote delivery</dt>
               <dd>
-                Delivered remotely for US &amp; international clients with scheduled time-zone overlap — independent studio of one, no physical regional offices claimed.
+                Remote studio led by Ali Arshad — scheduled US &amp; international time-zone overlap, no regional branch offices claimed.
               </dd>
             </div>
             <div>
@@ -307,7 +307,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
               <ul className="hub-card-grid" style={{ marginTop: spoke.relatedTool ? "1.25rem" : "0" }}>
                 {spoke.relatedProduct ? (
                   <li>
-                    <Link href={spoke.relatedProduct.href} className="hub-link-card">
+                    <Link href={spoke.relatedProduct.href} prefetch={false} className="hub-link-card">
                       <span className="hub-link-card__kind">Studio demonstration product</span>
                       <span className="hub-link-card__title">
                         <span>{spoke.relatedProduct.label}</span>
@@ -321,7 +321,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
                 ) : null}
                 {spoke.relatedResource ? (
                   <li>
-                    <Link href={spoke.relatedResource.href} className="hub-link-card">
+                    <Link href={spoke.relatedResource.href} prefetch={false} className="hub-link-card">
                       <span className="hub-link-card__kind">Background guide</span>
                       <span className="hub-link-card__title">
                         <span>{spoke.relatedResource.label}</span>

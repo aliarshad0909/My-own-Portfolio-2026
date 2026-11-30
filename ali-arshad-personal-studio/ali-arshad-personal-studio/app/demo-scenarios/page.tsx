@@ -8,9 +8,9 @@ import { FICTIONAL_DEMO_PROFILES } from "@/lib/geo/fictional-profiles";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fictional Demo Customer Scenarios (Not Real Clients)",
+  title: "Fictional Demo Customer Scenarios",
   description:
-    "Four transparently fictional demo organizations illustrating how Ali Arshad Personal Studio services, demos, and workflows apply to retail, B2B supply, healthcare ops, and remote SaaS.",
+    "Four transparently fictional demo organizations showing how Ali Arshad Studio software and workflows apply to retail, supply, clinic ops, and SaaS.",
   path: "/demo-scenarios",
   index: false,
 });

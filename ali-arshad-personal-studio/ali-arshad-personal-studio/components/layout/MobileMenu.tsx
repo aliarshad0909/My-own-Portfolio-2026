@@ -130,7 +130,7 @@ export function MobileMenu({ open, onClose, isActive, returnFocusTo }: Props) {
         </div>
         <nav aria-label="Mobile">
           <p className="mobile-menu__sublabel" style={{ marginTop: 0 }}>
-            Service Funnels &amp; Library
+            Services &amp; Library
           </p>
           <ul className="mobile-menu__list">
             {MOBILE_FUNNEL_ITEMS.map((item) => {
@@ -172,7 +172,7 @@ export function MobileMenu({ open, onClose, isActive, returnFocusTo }: Props) {
             })}
           </ul>
         </nav>
-        <Link href="/contact" className="btn btn--primary btn--md mobile-menu__cta" onClick={() => close(false)}>
+        <Link href="/contact" prefetch={false} className="btn btn--primary btn--md mobile-menu__cta" onClick={() => close(false)}>
           <span>Start a Project</span>
           <Icon name="arrow-up-right" size={18} className="btn__icon" />
         </Link>

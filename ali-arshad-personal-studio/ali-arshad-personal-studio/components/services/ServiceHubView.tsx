@@ -86,6 +86,7 @@ function HeroVisual({ enrichment }: { enrichment: ServiceHubEnrichment }) {
       <div className="hub-hero-card">
         <Link
           href={target}
+          prefetch={false}
           className={`hub-hero-card__frame ${enrichment.heroPreview.diagram ? "hub-hero-card__frame--diagram" : ""}`.trim()}
           aria-label={`${project.title}, view case study`}
         >
@@ -100,7 +101,7 @@ function HeroVisual({ enrichment }: { enrichment: ServiceHubEnrichment }) {
         </Link>
         <div className="hub-hero-card__caption">
           <span>{enrichment.heroPreview.caption}</span>
-          <Link href={target}>Inspect demo</Link>
+          <Link href={target} prefetch={false}>Inspect demo</Link>
         </div>
       </div>
     );
@@ -189,7 +190,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
         ))}
       </dl>
       <p className="fine-print" style={{ marginTop: "12px" }}>
-        Remote delivery: independent one-person studio working remotely with US and international teams on scheduled time-zone overlap — no physical regional offices claimed.
+        Remote studio led by Ali Arshad — scheduled US &amp; international time-zone overlap, no regional branch offices claimed.
       </p>
     </section>
   );
@@ -643,13 +644,13 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
                 <VideoShowcasePlayer
                   videos={APPROVED_PUBLIC_VIDEOS}
                   enableFilters
-                  initialVisibleCount={6}
+                  initialVisibleCount={3}
                   notice={CLIENT_VIDEO_RIGHTS_NOTICE}
                 />
               </div>
             </section>
             <AudioShowcasePlayer id="audio-voiceover-samples" section="all" surface={false} compact />
-            <CreativeDemoShowcase id="creative-demonstrations" surface />
+            <CreativeDemoShowcase id="creative-demonstrations" surface compact />
             {demoSection(false)}
             {problemsSection(true)}
             {deliverablesSection(false)}
@@ -685,7 +686,6 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
         lead={hub.lead}
         aside={enrichment.heroPreview || enrichment.heroVisual ? heroAside : undefined}
       >
-        <p className="measure muted">{hub.intent}</p>
         <div className="hero__actions">
           <ButtonLink href={ctaHref}>{enrichment.heroCta}</ButtonLink>
           {enrichment.heroSecondary && isHrefRenderable(enrichment.heroSecondary.href) ? (

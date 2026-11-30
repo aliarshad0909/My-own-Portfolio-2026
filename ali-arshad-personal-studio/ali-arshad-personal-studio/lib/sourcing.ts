@@ -635,7 +635,7 @@ export const SOURCING_SUBPAGES: SourcingSubpage[] = [
       {
         heading: "Curated presentation without exposing private supplier data",
         paragraphs: [
-          "Grounded in a BBA in Supply Chain Management and more than 10 years of stated sourcing experience, every category below distills what buyers actually need to evaluate early: material choices, electrical/safety standards, packaging formats, and carton volume drivers.",
+          "Grounded in a BBA in Supply Chain Management and hands-on product sourcing experience, every category below distills what buyers actually need to evaluate early: material choices, electrical/safety standards, packaging formats, and carton volume drivers.",
           "Original supplier spreadsheets and presentations remain private so confidential contacts, wholesale prices, and short-lived quote sheets are never published on the public web. Every buyer inquiry receives fresh, comparable quotations tailored to exact specifications and order volume.",
         ],
       },
@@ -937,7 +937,7 @@ export const SOURCING_SUBPAGES: SourcingSubpage[] = [
     title: "Sourcing Workflow, FAQ & Quote Request",
     h1: "Sourcing workflow, FAQ, and quote request",
     eyebrow: "Product Sourcing · Workflow & Quote",
-    lead: "A clear seven-stage path from product brief to freight handoff — backed by a BBA in Supply Chain Management, 10+ years of sourcing experience, and customer sign-off at every spending gate.",
+    lead: "A clear seven-stage path from product brief to freight handoff — backed by a BBA in Supply Chain Management, hands-on sourcing experience, and customer sign-off at every spending gate.",
     photo: {
       src: "/images/services/sourcing-sample-inspection.jpg",
       alt: "Quality inspection specialist evaluating a suitcase sample with measurement tools and printed checklist",
@@ -963,7 +963,7 @@ export const SOURCING_SUBPAGES: SourcingSubpage[] = [
     faqs: [
       {
         q: "Who is my point of contact throughout the engagement?",
-        a: "Ali Arshad directly — combining a BBA in Supply Chain Management and more than 10 years of stated sourcing experience with transparent written comparisons at every milestone.",
+        a: "Ali Arshad directly — combining a BBA in Supply Chain Management and hands-on product sourcing experience with transparent written comparisons at every milestone.",
       },
       {
         q: "Can you pair product sourcing with a custom storefront, 3D visuals, or inventory tools?",
@@ -980,7 +980,7 @@ export function getSourcingSubpage(slug: string): SourcingSubpage | undefined {
 export const SOURCING_OVERVIEW_FAQS: FaqItem[] = [
   {
     q: "What supply-chain background backs this service?",
-    a: "A Bachelor of Business Administration (BBA) in Supply Chain Management paired with more than 10 years of stated hands-on sourcing experience across multi-SKU consumer and commercial categories.",
+    a: "A Bachelor of Business Administration (BBA) in Supply Chain Management paired with hands-on product sourcing experience across multi-SKU consumer and commercial categories.",
   },
   {
     q: "Which product categories have catalog-backed experience?",

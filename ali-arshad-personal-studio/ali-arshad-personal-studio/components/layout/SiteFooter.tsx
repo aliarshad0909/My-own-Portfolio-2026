@@ -52,8 +52,8 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav className="site-footer__col" aria-label="Service Funnels">
-          <h2 className="site-footer__heading">Service Funnels</h2>
+        <nav className="site-footer__col" aria-label="Services">
+          <h2 className="site-footer__heading">Services</h2>
           <ul className="site-footer__links">
             {FUNNEL_LINKS.map((item) => (
               <li key={item.href}>

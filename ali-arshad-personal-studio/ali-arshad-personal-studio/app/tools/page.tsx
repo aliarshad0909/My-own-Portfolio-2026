@@ -13,7 +13,7 @@ type ToolEntry = (typeof TOOLS)[number];
 export const metadata: Metadata = pageMetadata({
   title: "Calculator Centre: 12 Business & Sourcing Tools",
   description:
-    "Twelve free browser calculators grouped by funnel: product sourcing landed cost, MOQ & FX, software & automation ROI, and GPU workload scoping.",
+    "Twelve free browser calculators for product sourcing landed cost, MOQ and FX, software and automation ROI, and single-host GPU workload scoping.",
   path: "/tools",
 });
 
@@ -29,10 +29,10 @@ type ToolGroup = {
 const TOOL_GROUPS: readonly ToolGroup[] = [
   {
     id: "sourcing-tools",
-    eyebrow: "Funnel 01 · Product Sourcing & Import",
+    eyebrow: "Product Sourcing & Import",
     title: "Sourcing, landed-cost & international freight calculators",
     funnelHref: "/services/product-sourcing",
-    funnelLabel: "Open Product Sourcing Hub →",
+    funnelLabel: "Open Product Sourcing →",
     slugs: [
       "landed-cost-calculator",
       "supplier-comparison-calculator",
@@ -43,10 +43,10 @@ const TOOL_GROUPS: readonly ToolGroup[] = [
   },
   {
     id: "software-tools",
-    eyebrow: "Funnel 02 · Software, SaaS & Automation",
+    eyebrow: "Software, SaaS & Automation",
     title: "Build scoping, automation ROI & business economics calculators",
     funnelHref: "/services/web-development",
-    funnelLabel: "Open Software & Automation →",
+    funnelLabel: "Open Software & AI →",
     slugs: [
       "web-project-estimator",
       "automation-roi-calculator",
@@ -58,10 +58,10 @@ const TOOL_GROUPS: readonly ToolGroup[] = [
   },
   {
     id: "gpu-tools",
-    eyebrow: "Funnel 04 · Small-Scale GPU & Linux Compute",
+    eyebrow: "GPU & Linux Compute",
     title: "Single-host workload & VRAM fit scoping",
     funnelHref: "/services/gpu-compute",
-    funnelLabel: "Open GPU & Compute Hub →",
+    funnelLabel: "Open GPU & Compute →",
     slugs: ["gpu-quote-estimator"],
   },
 ];
@@ -80,8 +80,8 @@ export default function ToolsPage() {
       />
       <PageHero
         eyebrow="Calculator Centre · 12 Free Browser Tools"
-        title="Practical tools grouped by customer funnel."
-        lead="Run landed-cost checks, compare supplier quotes, model automation payback, or scope a single-host compute workload — free, transparent, and zero email gates."
+        title="Practical calculators for clear business math."
+        lead="Model landed cost, compare supplier quotes, check automation payback, or scope a workstation compute run — free, transparent, and zero email gates."
       />
 
       <div className="container section section--tight-top">

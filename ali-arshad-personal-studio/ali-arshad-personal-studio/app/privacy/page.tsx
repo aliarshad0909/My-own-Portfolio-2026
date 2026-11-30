@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE, activeSocials } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy Notice: How Form & Website Data Is Handled",
+  title: "Privacy Notice & Website Data Handling",
   description:
-    "Plain-English disclosure describing what information the contact and studio collaborator forms on aliarshad.co collect, how submissions are delivered, and how browser tools and games operate.",
+    "Plain-English disclosure of what contact and collaborator forms on aliarshad.co collect, how messages are delivered, and what stays in your browser.",
   path: "/privacy",
 });
 

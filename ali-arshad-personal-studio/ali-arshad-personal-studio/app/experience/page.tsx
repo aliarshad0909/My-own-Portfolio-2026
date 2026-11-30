@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Experience & Certifications",
   description:
-    "Ali Arshad's career so far: a BBA in Supply Chain Management, brand management for US brands, creative production, software development and AI automation, with verified HubSpot Academy and Google Ads (Skillshop) certifications.",
+    "Ali Arshad's background: BBA in Supply Chain Management, brand management, creative production, software engineering, and HubSpot & Google certifications.",
   path: "/experience",
 });
 
@@ -27,7 +27,7 @@ const ARC: { thread: keyof typeof THREADS; icon: IconName; story: string }[] = [
   {
     thread: "business",
     icon: "globe",
-    story: "It started with a BBA in Supply Chain Management and more than 10 years of stated product sourcing experience: understanding how goods, suppliers, and landed costs actually move without silent bottlenecks.",
+    story: "It started with a BBA in Supply Chain Management and hands-on product sourcing experience: understanding how goods, suppliers, and landed costs actually move without silent bottlenecks.",
   },
   {
     thread: "creative",
@@ -208,7 +208,7 @@ export default function ExperiencePage() {
                 })}
               </div>
               <p className="fine-print">
-                The full stack behind each project is listed on its own page: see <Link href="/case-studies">the case studies</Link>.
+                The full stack behind each project is listed on its own page: see <Link href="/case-studies" prefetch={false}>the case studies</Link>.
               </p>
             </div>
           </div>
