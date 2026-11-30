@@ -7,9 +7,9 @@ import { STUDIO_PRODUCTS } from "@/lib/products/catalog";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product Directory — SaaS & AI Software Demonstrations",
+  title: "Product Directory — SaaS & AI Studio Demos",
   description:
-    "Explore full-stack SaaS and AI demonstration applications built by Ali Arshad, including live public sandboxes for PipelineOS CRM and StockFlow Inventory + Mobile.",
+    "Explore full-stack SaaS and AI demonstration apps built by Ali Arshad, including live public sandboxes for PipelineOS CRM and StockFlow Inventory.",
   path: "/products",
 });
 

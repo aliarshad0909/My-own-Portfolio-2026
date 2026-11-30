@@ -107,12 +107,13 @@ export function CreativeDemoShowcase({
                 <div className="creative-demo-card__actions">
                   <Link
                     href={`/contact?service=${encodeURIComponent(demo.contactService)}`}
+                    prefetch={false}
                     className="btn btn--secondary btn--sm"
                   >
                     <span>Request similar scope</span>
                     <Icon name="arrow-up-right" size={14} className="btn__icon" />
                   </Link>
-                  <Link href={demo.serviceHref} className="arrow-link">
+                  <Link href={demo.serviceHref} prefetch={false} className="arrow-link">
                     <span>{demo.serviceLabel}</span>
                     <Icon name="arrow-right" size={14} />
                   </Link>

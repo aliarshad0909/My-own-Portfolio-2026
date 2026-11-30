@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 import { shouldRender } from "@/lib/seo/publication";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resources: Guides on Software, AI, Brand & Sourcing",
+  title: "Resources: Software, AI, Brand & Sourcing",
   description:
-    "Plain-English guides, comparisons, and checklists covering n8n automation, AI agents, Next.js SEO, custom web costs, brand systems, and landed-cost sourcing.",
+    "Plain-English guides and checklists covering n8n automation, AI agents, Next.js SEO, custom web costs, brand systems, and landed-cost sourcing.",
   path: "/resources",
 });
 
@@ -44,7 +44,7 @@ export default function ResourcesPage() {
                 Browse 46 curated, attribution-safe downloads in the Ali Arshad Studio Creator Resource Library.
               </p>
             </div>
-            <Link href="/creator-library" className="btn btn--primary btn--sm">
+            <Link href="/creator-library" prefetch={false} className="btn btn--primary btn--sm">
               <span>Open Creator Resource Library</span>
               <Icon name="arrow-up-right" size={14} className="btn__icon" />
             </Link>

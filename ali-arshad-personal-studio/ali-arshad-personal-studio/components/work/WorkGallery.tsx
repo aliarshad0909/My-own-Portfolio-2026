@@ -311,8 +311,9 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
         <div className="work-collection-bands">
           {groupedCollections.map(({ collection, items }) => {
             const isExpanded = Boolean(expandedCollections[collection.id]);
-            const topCards = items.slice(0, collection.previewLimit);
-            const restItems = items.slice(collection.previewLimit);
+            const previewCap = Math.min(2, collection.previewLimit);
+            const topCards = items.slice(0, previewCap);
+            const restItems = items.slice(previewCap);
 
             return (
               <section

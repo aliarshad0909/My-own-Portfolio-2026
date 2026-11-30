@@ -1,3 +1,4 @@
+import "@/styles/creator-library.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,9 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = getCreatorResource(slug);
   if (!item) return {};
+  const rawTitle = `${item.title} — Creator Library`;
+  const title = rawTitle.length <= 47 ? rawTitle : `${item.title.slice(0, 44).trimEnd()}…`;
+  const rawDesc = `${item.summary} (${item.fileFormat}, ${item.sizeLabel}, ${item.licenseLabel}).`;
+  const description = rawDesc.length <= 155 ? rawDesc : `${rawDesc.slice(0, 152).trimEnd()}…`;
   return pageMetadata({
-    title: `${item.title} — Free Download | Creator Library`,
-    description: `${item.summary} Format: ${item.fileFormat} (${item.sizeLabel}). License: ${item.licenseLabel}.`,
+    title,
+    description,
     path: `${CREATOR_LIBRARY_PATH}/${item.slug}`,
   });
 }
@@ -87,7 +92,7 @@ export default async function CreatorResourceDetailPage({ params }: Props) {
 
       <section className="section section--tight" aria-labelledby="resource-title">
         <div className="container">
-          <Link href={CREATOR_LIBRARY_PATH} className="back-link">
+          <Link href={CREATOR_LIBRARY_PATH} prefetch={false} className="back-link">
             <span aria-hidden="true">←</span>
             <span>Back to Creator Resource Library</span>
           </Link>
@@ -244,11 +249,11 @@ export default async function CreatorResourceDetailPage({ params }: Props) {
             </div>
             <div className="location-pill-list">
               {item.relatedServices.map((href) => (
-                <Link key={href} href={href} className="location-pill location-pill--all">
+                <Link key={href} href={href} prefetch={false} className="location-pill location-pill--all">
                   {SERVICE_LINK_LABELS[href] ?? href} →
                 </Link>
               ))}
-              <Link href="/contact?service=Creative%20Production" className="location-pill">
+              <Link href="/contact?service=Creative%20Production" prefetch={false} className="location-pill">
                 Start a Creative Project
               </Link>
             </div>
@@ -268,7 +273,7 @@ export default async function CreatorResourceDetailPage({ params }: Props) {
             <ul className="hub-card-grid">
               {related.map((r) => (
                 <li key={r.slug}>
-                  <Link href={`${CREATOR_LIBRARY_PATH}/${r.slug}`} className="hub-link-card">
+                  <Link href={`${CREATOR_LIBRARY_PATH}/${r.slug}`} prefetch={false} className="hub-link-card">
                     <span className="hub-link-card__kind">
                       {r.category} · {r.sizeLabel}
                     </span>

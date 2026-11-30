@@ -10,9 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 import { shouldRender } from "@/lib/seo/publication";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industries: Ecommerce, SaaS Startups & Logistics Operations",
+  title: "Industries: Ecommerce, SaaS & Logistics",
   description:
-    "Web engineering, AI automation, operational dashboards and sourcing tooling framed for ecommerce brands, SaaS startups and logistics teams — each backed by working demos.",
+    "Web engineering, AI automation, dashboards, and sourcing systems tailored for ecommerce brands, SaaS startups, and logistics teams — backed by demos.",
   path: "/industries",
 });
 

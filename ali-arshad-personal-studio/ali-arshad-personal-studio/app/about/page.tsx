@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Ali Arshad — Independent Personal Studio",
   description:
-    "Meet the independent operator behind Ali Arshad Personal Studio: BBA in Supply Chain Management combining product sourcing, software, AI automation, and creative work.",
+    "Meet Ali Arshad: BBA in Supply Chain Management running an independent studio across product sourcing, software, AI automation, and creative work.",
   path: "/about",
 });
 
@@ -131,8 +131,8 @@ export default function AboutPage() {
           <div className="prose reveal">
             <p>
               My background began in business and global supply chains. I studied for a Bachelor of Business Administration with a major in Supply
-              Chain Management at Bahria University Islamabad and bring more than 10 years of stated hands-on product sourcing experience — focusing
-              on how organizations move physical goods, information, and capital through a process without silent bottlenecks.
+              Chain Management at Bahria University Islamabad and bring hands-on product sourcing experience — focusing on how organizations move
+              physical goods, information, and capital through a process without silent bottlenecks.
             </p>
             <p>
               Over time my interests expanded into software development, creative production and intelligent automation. None of that replaced the
@@ -169,7 +169,7 @@ export default function AboutPage() {
                 <h3 className="pillar__title">{p.title}</h3>
                 <p className="pillar__lead">{p.lead}</p>
                 <p className="pillar__text">{p.text}</p>
-                <Link href={p.href} className="pillar__proof">
+                <Link href={p.href} prefetch={false} className="pillar__proof">
                   <span>{p.proof}</span>
                   <Icon name="arrow-up-right" size={15} />
                 </Link>

@@ -1,3 +1,4 @@
+import "@/styles/games.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,9 +26,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const game = getGame(slug);
   if (!game) return {};
+  const rawTitle = `${game.title} — Browser Game`;
+  const title = rawTitle.length <= 47 ? rawTitle : `${game.title.slice(0, 44).trimEnd()}…`;
+  const rawDesc = `${game.summary} Original playable browser experiment by Ali Arshad.`;
+  const description = rawDesc.length <= 155 ? rawDesc : `${rawDesc.slice(0, 152).trimEnd()}…`;
   return pageMetadata({
-    title: `${game.title} — ${game.category} | Interactive Experiment`,
-    description: `${game.summary} Original playable browser experiment by Ali Arshad.`,
+    title,
+    description,
     path: `/games/${game.slug}`,
   });
 }

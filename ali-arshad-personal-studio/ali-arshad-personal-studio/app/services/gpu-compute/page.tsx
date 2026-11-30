@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { GpuNodeVisual3D } from "@/components/services/GpuNodeVisual3D";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
-import { EditorialMedia } from "@/components/ui/EditorialMedia";
 import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
@@ -28,7 +27,7 @@ import { isIndexable } from "@/lib/seo/publication";
 import { singleServiceSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GPU & Linux Compute — Small-Scale Single-Host Access",
+  title: "GPU & Linux Compute — Single-Host Access",
   description:
     "Small-capacity, quote-led GPU and Linux workstation access for Blender 3D rendering, dev/test environments, batch jobs, and bounded AI evaluation.",
   path: GPU_COMPUTE_PATH,
@@ -94,13 +93,9 @@ export default function GpuComputePage() {
             Practical GPU &amp; Linux compute, <span className="accent">scoped honestly per workload</span>
           </>
         }
-        lead="Modest, operator-run compute time for 3D rendering, temporary Linux dev/test environments, batch processing, and bounded AI evaluation — with direct technical review instead of hyperscaler guesswork."
+        lead="Modest single-host workstation time for Blender 3D rendering, temporary Linux dev/test boxes, batch jobs, and bounded AI evaluation — with hardware specs, availability, and custom pricing confirmed in writing per request."
         aside={<GpuNodeVisual3D />}
       >
-        <p className="measure muted">
-          This is a small, limited-capacity single-host offer run directly by Ali Arshad — not an AWS or Oracle-scale cloud platform. Exact
-          hardware specifications, current availability, storage limits, and pricing are verified and confirmed in writing per request.
-        </p>
         <div className="hero__actions">
           <ButtonLink href="/tools/gpu-quote-estimator">Scope workload &amp; request quote</ButtonLink>
           <ButtonLink href={contactHref} variant="secondary" icon={null}>
@@ -152,13 +147,13 @@ export default function GpuComputePage() {
         </div>
       </section>
 
-      {/* Realistic Documentary Visual Pair + Selective Interactive 3D Operational Boundary Card */}
-      <section className="section section--surface" aria-labelledby="gpu-visuals-title">
+      {/* Operational Boundary & Shared Responsibility */}
+      <section className="section section--surface section--tight" aria-labelledby="gpu-visuals-title">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">How the environment works in practice</p>
-            <h2 className="section-title" id="gpu-visuals-title">
-              Real terminal workflow, transparent hardware boundaries
+            <h2 className="section-title section-title--sm" id="gpu-visuals-title">
+              Shared responsibility, clear hardware boundaries
             </h2>
             <p className="section-sub">
               Whether you connect over key-based SSH or hand off a Blender/batch job for operator execution, both sides agree on exact
@@ -166,23 +161,7 @@ export default function GpuComputePage() {
             </p>
           </div>
 
-          <div className="editorial-pair">
-            <EditorialMedia
-              src="/images/services/gpu-workstation-console.jpg"
-              alt="Software engineer working at a dark desk using a Linux SSH terminal console on a matte monitor"
-              badge="Illustrative editorial photo"
-              caption="Key-based SSH shell, scoped container workspace, or operator-run batch delivery agreed during kickoff."
-              priority
-            />
-            <EditorialMedia
-              src="/images/services/gpu-server-hardware.jpg"
-              alt="Close-up editorial photograph of a matte-black workstation chassis with brushed-aluminum GPU heatsink and NVMe storage bay"
-              badge="Illustrative editorial photo"
-              caption="Single-host studio compute — exact current CPU, GPU VRAM, host RAM, and disk quota verified before every booking."
-            />
-          </div>
-
-          <div className="panel" style={{ marginTop: "28px" }}>
+          <div className="panel">
             <div className="tilt3d-card__head">
               <span className="badge badge--demo">Shared Responsibility</span>
               <h3 className="card-title" style={{ marginTop: "8px" }}>
@@ -305,7 +284,7 @@ export default function GpuComputePage() {
           </ul>
 
           <div style={{ marginTop: "20px" }}>
-            <Link href={`${GPU_COMPUTE_PATH}/workloads`} className="arrow-link">
+            <Link href={`${GPU_COMPUTE_PATH}/workloads`} prefetch={false} className="arrow-link">
               <span>See full supported vs. unsupported workload limits</span>
               <Icon name="arrow-right" size={15} />
             </Link>

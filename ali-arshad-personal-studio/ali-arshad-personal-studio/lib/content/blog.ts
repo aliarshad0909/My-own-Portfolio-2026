@@ -110,7 +110,7 @@ export const BLOG_POSTS: BlogPost[] = [
       caption: "Illustrative editorial scene — physical sample inspection and landed-cost normalization catch hidden trade-offs before bulk deposits move.",
     },
     editorialNote:
-      "Grounded in Ali Arshad's BBA in Supply Chain Management, 10+ years of stated sourcing experience, and the non-confidential reference specifications documented in our public Product Sourcing Catalogue.",
+      "Grounded in Ali Arshad's BBA in Supply Chain Management, hands-on product sourcing experience, and the non-confidential reference specifications documented in our public Product Sourcing Catalogue.",
     sections: [
       {
         heading: "The trap: two quotes that look identical until the container ships",

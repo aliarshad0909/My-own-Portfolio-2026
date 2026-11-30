@@ -450,7 +450,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
       },
       {
         q: "What supply-chain background is this grounded in?",
-        a: "A Bachelor of Business Administration (BBA) specializing in Supply Chain Management paired with more than 10 years of stated hands-on sourcing experience, supported directly by the catalog-backed Product Sourcing showcase and the Lantern supplier-sourcing software demonstration.",
+        a: "A Bachelor of Business Administration (BBA) specializing in Supply Chain Management paired with hands-on product sourcing experience, supported directly by the catalog-backed Product Sourcing showcase and the Lantern supplier-sourcing software demonstration.",
       },
       {
         q: "Why compare suppliers on landed cost instead of unit price?",

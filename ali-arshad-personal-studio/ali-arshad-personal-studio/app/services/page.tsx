@@ -23,9 +23,9 @@ function hubsForPillar(pillarId: string): ServiceHub[] {
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services: Sourcing, Software, Creative & GPU Compute",
+  title: "Services: Sourcing, Software, Creative & GPU",
   description:
-    "Explore Ali Arshad Personal Studio's five focused funnels — Product Sourcing, Software & AI Automation, Creative Production, Small-Scale GPU Compute, and Creator Library.",
+    "Product sourcing, custom software and AI automation, creative production, single-host GPU compute, and free creator downloads — led by Ali Arshad.",
   path: "/services",
 });
 
@@ -46,7 +46,7 @@ type FunnelCard = {
 const SERVICE_FUNNELS: FunnelCard[] = [
   {
     id: "funnel-sourcing",
-    eyebrow: "Funnel 01 · Supply Chain",
+    eyebrow: "01 · Supply Chain",
     icon: "briefcase",
     title: "Product Sourcing & Procurement",
     delivery: "Direct by Ali Arshad · BBA Supply Chain",
@@ -66,14 +66,14 @@ const SERVICE_FUNNELS: FunnelCard[] = [
   },
   {
     id: "funnel-software",
-    eyebrow: "Funnel 02 · Engineering",
+    eyebrow: "02 · Engineering",
     icon: "code",
     title: "Software, Web Apps, AI Agents & n8n",
     delivery: "Direct by Ali Arshad",
     bestFor:
       "Founders and operations teams replacing spreadsheets with custom Next.js/PostgreSQL apps, storefronts, grounded AI agents, or self-hosted n8n workflows.",
     primaryHref: "/services/web-development",
-    primaryLabel: "Open Software & Automation",
+    primaryLabel: "Open Software & AI",
     proofHref: "/products/pipelineos-crm",
     proofLabel: "PipelineOS CRM & StockFlow Live Sandboxes",
     links: [
@@ -86,7 +86,7 @@ const SERVICE_FUNNELS: FunnelCard[] = [
   },
   {
     id: "funnel-creative",
-    eyebrow: "Funnel 03 · Media & Brand",
+    eyebrow: "03 · Media & Brand",
     icon: "clapperboard",
     title: "Creative Production, Video, 3D & Brand",
     delivery: "Direct by Ali Arshad",
@@ -106,7 +106,7 @@ const SERVICE_FUNNELS: FunnelCard[] = [
   },
   {
     id: "funnel-gpu",
-    eyebrow: "Funnel 04 · Workstation Compute",
+    eyebrow: "04 · Workstation Compute",
     icon: "layers",
     title: "Small-Scale GPU & Linux Compute",
     delivery: "Quote-Led · Single-Host Capacity",
@@ -125,7 +125,7 @@ const SERVICE_FUNNELS: FunnelCard[] = [
   },
   {
     id: "funnel-library",
-    eyebrow: "Funnel 05 · Free Downloads",
+    eyebrow: "05 · Free Downloads",
     icon: "play",
     title: "Creator Resource Library",
     delivery: "Direct Downloads · Zero Email Gates",
@@ -177,32 +177,29 @@ export default function ServicesPage() {
         ]}
       />
       <PageHero
-        eyebrow="Services · Five Separate Customer Funnels"
+        eyebrow="Services"
         title={
           <>
-            Choose the practice that <span className="accent">matches your goal</span>
+            Choose the area that <span className="accent">matches your goal</span>
           </>
         }
-        lead="Every discipline lives in its own focused path with relevant proof, calculators, and scope boundaries — no overlapping agency menus or unrelated cross-selling."
+        lead="Select your discipline below to review dedicated guides, working proof, relevant tools, and clear scope boundaries."
       >
         <div className="hero__actions">
           <ButtonLink href="/contact">Start a Project</ButtonLink>
-          <ButtonLink href="/project-planner" variant="secondary" icon={null}>
-            Visual Project Planner
-          </ButtonLink>
           <ButtonLink href="/work" variant="secondary" icon={null}>
             Inspect Portfolio Work
           </ButtonLink>
         </div>
       </PageHero>
 
-      {/* Primary 5-Funnel Directory */}
+      {/* Primary Service Directory */}
       <section className="section section--tight" id="compare-services" aria-labelledby="compare-services-title">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">Direct paths by need</p>
             <h2 className="section-title section-title--sm" id="compare-services-title">
-              Five focused destinations — enter directly where you need help
+              Five studio areas — start directly where you need help
             </h2>
           </div>
 
@@ -335,7 +332,7 @@ export default function ServicesPage() {
 
       <ContactCTA
         standalone
-        title="Not sure which funnel fits? Work backward from your goal."
+        title="Not sure where to start? Work backward from your goal."
         text="Share what you are trying to source, build, automate, or produce — you will receive a direct scope read and honest next steps."
         button="Start a conversation"
         secondaryHref="/project-planner"

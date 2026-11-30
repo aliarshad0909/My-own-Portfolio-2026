@@ -1,3 +1,4 @@
+import "@/styles/creator-library.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CreatorLibraryBrowser } from "@/components/creator-library/CreatorLibraryBrowser";
@@ -18,7 +19,7 @@ import { pageMetadata } from "@/lib/seo";
 import { siteBaseUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Creator Resource Library — 46 Free Packs & 508 SFX",
+  title: "Creator Library — 46 Free Packs & 508 SFX",
   description: `Download ${CREATOR_LIBRARY_STATS.totalResources} verified creator packs — Blender scenes, After Effects & Premiere templates, transitions, ${CREATOR_LIBRARY_STATS.totalOculusSounds} Oculus SFX (CC BY 4.0), and studio originals.`,
   path: CREATOR_LIBRARY_PATH,
 });
@@ -63,10 +64,7 @@ export default function CreatorLibraryPage() {
             <Icon name="arrow-right" size={16} className="btn__icon" />
           </a>
           <ButtonLink href="/services/creative-production" variant="secondary" icon={null}>
-            Video &amp; Motion Services
-          </ButtonLink>
-          <ButtonLink href="/services/creative-production#motion-examples" variant="secondary" icon={null}>
-            Watch 13 Portfolio Videos
+            Creative Production &amp; Reels
           </ButtonLink>
         </div>
       </PageHero>

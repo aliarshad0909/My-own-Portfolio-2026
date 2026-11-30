@@ -1,11 +1,11 @@
 # Ali Arshad — Personal Studio
 
 > Independent creative and technical studio operated directly by Ali Arshad (https://www.aliarshad.co).
-> Organized into five separate customer funnels: (1) Product Sourcing & Procurement Coordination (1,436-model OEM reference catalogue + BBA in Supply Chain Management + 10+ years sourcing experience), (2) Software, Web Apps, Dashboards, n8n Automation & AI Agents, (3) Creative Production, Video Editing, Motion, 3D & Brand Systems (13 playable videos + 3 ElevenLabs voiceover cues + 4 studio visual demos), (4) Small-Scale Quote-Led Single-Host GPU & Linux Compute, and (5) Creator Resource Library (46 direct CDN packages & 508 indexed Oculus Audio Pack 01 sound effects).
+> Organized into five focused areas: (1) Product Sourcing & Procurement Coordination (1,436-model OEM reference catalogue + BBA in Supply Chain Management), (2) Software, Web Apps, Dashboards, n8n Automation & AI Agents, (3) Creative Production, Video Editing, Motion, 3D & Brand Systems (13 playable videos + 3 ElevenLabs voiceover cues + 4 studio visual demos), (4) Small-Scale Quote-Led Single-Host GPU & Linux Compute, and (5) Creator Resource Library (46 direct CDN packages & 508 indexed Oculus Audio Pack 01 sound effects).
 
 ## Studio Identity & Delivery Model
 
-- **Founder & Principal**: Ali Arshad — Independent Studio Operator (BBA in Supply Chain Management, Bahria University Islamabad; 10+ years stated sourcing experience).
+- **Founder & Principal**: Ali Arshad — Independent Studio Operator (BBA in Supply Chain Management, Bahria University Islamabad; hands-on product sourcing, software engineering, and creative production).
 - **Canonical Website**: https://www.aliarshad.co
 - **Delivery Model**: 100% remote studio working with US and international teams on scheduled time-zone overlap, plain-language written scopes, staged preview milestones, and full client ownership of repositories, workflows, and accounts.
 - **Physical Presence**: Independent studio of one — no physical regional branch offices, factory ownership, licensed customs brokerage, or W-2 agency headcount claimed. When specialist depth is needed, vetted independent collaborators connect through https://www.aliarshad.co/studio-network.

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog-meta";
 
-type FunnelCard = {
+type AreaCard = {
   id: string;
   num: string;
   icon: IconName;
@@ -16,18 +16,18 @@ type FunnelCard = {
   secondaryLabel?: string;
 };
 
-const FUNNEL_CARDS: FunnelCard[] = [
+const STUDIO_AREAS: AreaCard[] = [
   {
     id: "product-sourcing",
     num: "01",
     icon: "globe",
-    badge: "BBA Supply Chain · 10+ Years",
+    badge: "BBA · Supply Chain",
     title: "Product Sourcing",
     summary:
-      "Supplier discovery, comparable quotes, sample evaluation, quality checks, export packing, and EXW-to-DDP landed-cost clarity.",
-    proof: `${SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()}-model OEM catalogue with individual PDFs + Landed Cost & MOQ tools.`,
+      "For importers and product brands needing comparable factory quotes, physical samples, quality checks, and landed-cost clarity.",
+    proof: `${SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()}-model OEM reference catalogue with PDFs & landed-cost tools.`,
     href: "/services/product-sourcing",
-    cta: "Enter Product Sourcing",
+    cta: "Product Sourcing",
     secondaryHref: "/services/product-sourcing/catalog",
     secondaryLabel: "Search Catalogue",
   },
@@ -35,27 +35,27 @@ const FUNNEL_CARDS: FunnelCard[] = [
     id: "software-automation",
     num: "02",
     icon: "code",
-    badge: "Next.js · n8n · AI Agents",
+    badge: "Next.js · n8n · AI",
     title: "Software & AI Automation",
     summary:
-      "Custom Next.js web apps, storefronts, operational dashboards, self-hostable n8n workflows, and grounded AI agents with human hand-off.",
-    proof: "Live PipelineOS CRM & StockFlow Inventory sandboxes plus 14 architecture case studies.",
+      "For founders and operations teams replacing manual spreadsheets with custom web apps, storefronts, n8n workflows, or scoped AI agents.",
+    proof: "Live PipelineOS CRM & StockFlow Inventory sandboxes plus 14 case studies.",
     href: "/services/web-development",
-    cta: "Explore Software & AI",
+    cta: "Software & AI",
     secondaryHref: "/services/n8n-automation",
-    secondaryLabel: "n8n & AI Agents",
+    secondaryLabel: "n8n & Agents",
   },
   {
     id: "creative-production",
     num: "03",
     icon: "clapperboard",
-    badge: "Video · Motion · Brand · 3D",
+    badge: "Video · Motion · Brand",
     title: "Creative Production",
     summary:
-      "Long-form & 9:16 social video editing, motion graphics, brand identity systems, Photoshop/Illustrator craft, and social setup.",
-    proof: "8 authorized portfolio edits, 5 studio motion/narrative demos, 4 visual demos & 3 VO cues.",
+      "For brands needing channel-ready video edits, short-form reels, motion graphics, brand systems, and social setup.",
+    proof: "8 cleared portfolio edits, 5 studio demos, 4 visual demos & 3 voiceover cues.",
     href: "/services/creative-production",
-    cta: "Explore Creative Production",
+    cta: "Creative Production",
     secondaryHref: "/services/branding",
     secondaryLabel: "Brand & Social",
   },
@@ -63,13 +63,13 @@ const FUNNEL_CARDS: FunnelCard[] = [
     id: "gpu-compute",
     num: "04",
     icon: "layers",
-    badge: "Small-Scale · Quote-Led",
+    badge: "Single-Host · Quote-Led",
     title: "GPU & Linux Compute",
     summary:
-      "Modest, operator-run single-host workstation compute for Blender rendering, Linux dev/test, batch encoding, and bounded AI evaluation.",
-    proof: "Transparent single-host limits, security boundaries, and a zero-invented-rate scope estimator.",
+      "For technical teams needing modest, operator-run workstation time for Blender renders, Linux dev/test, or bounded batch jobs.",
+    proof: "Clear single-host boundaries and a scope estimator with zero invented rates.",
     href: "/services/gpu-compute",
-    cta: "Review GPU Compute",
+    cta: "GPU & Compute",
     secondaryHref: "/tools/gpu-quote-estimator",
     secondaryLabel: "Scope Workload",
   },
@@ -77,19 +77,19 @@ const FUNNEL_CARDS: FunnelCard[] = [
     id: "creator-library",
     num: "05",
     icon: "play",
-    badge: "Free Downloads · Attribution Clear",
+    badge: "Free Downloads",
     title: "Creator Resource Library",
     summary:
-      "Dedicated hub for Blender scenes, After Effects & Premiere templates, transitions, and 508 indexed Oculus Audio Pack 01 sound effects.",
-    proof: "46 direct CDN downloads separating 5 studio originals from 41 curated third-party packs.",
+      "For editors and 3D artists looking for Blender scenes, After Effects & Premiere templates, transitions, and 508 Oculus sound effects.",
+    proof: "46 direct downloads separating 5 studio originals from 41 curated packs.",
     href: "/creator-library",
-    cta: "Open Resource Library",
+    cta: "Open Library",
   },
 ];
 
 /**
- * Concise homepage funnel router helping visitors immediately choose the single
- * relevant area for their need without mixing unrelated services or filler cards.
+ * Concise homepage route chooser guiding each visitor straight to the relevant
+ * service area or download library.
  */
 export function ServiceShowcaseHome() {
   return (
@@ -97,18 +97,18 @@ export function ServiceShowcaseHome() {
       <div className="container">
         <div className="section-head section-head--row">
           <div>
-            <p className="eyebrow eyebrow--plain">Choose your area</p>
+            <p className="eyebrow eyebrow--plain">How I can help</p>
             <h2 className="section-title" id="home-funnels-title">
-              Five focused destinations — pick only what fits your need
+              Choose the area that fits your project
             </h2>
           </div>
           <p className="section-sub section-sub--inline">
-            Each section below stays dedicated to its own audience, proof, and next step. No overlapping agency menus or unrelated detours.
+            Start in the section that matches your goal to review relevant examples, tools, and scope details.
           </p>
         </div>
 
         <div className="funnel-grid">
-          {FUNNEL_CARDS.map((card) => (
+          {STUDIO_AREAS.map((card) => (
             <article key={card.id} className="panel funnel-card">
               <div className="funnel-card__top">
                 <span className="funnel-card__num" aria-hidden="true">
@@ -145,7 +145,7 @@ export function ServiceShowcaseHome() {
 
         <div className="funnel-directory-foot">
           <p className="fine-print">
-            Comparing multiple needs or unsure where your project fits?{" "}
+            Comparing more than one area?{" "}
             <Link href="/services" prefetch={false} className="text-link">
               View all services side by side →
             </Link>

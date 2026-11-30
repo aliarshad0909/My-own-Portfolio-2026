@@ -54,12 +54,12 @@ export function VideoShowcasePlayer({
       { key: "all", label: "All Clips", count: videos.length },
       {
         key: "Authorized Portfolio Edit",
-        label: "Portfolio & Client Edits",
+        label: "Client & Portfolio Edits",
         count: portfolioCount,
       },
       {
         key: "Studio Motion Demo",
-        label: "Studio Demos",
+        label: "Studio Originals & Demos",
         count: studioDemoCount,
       },
       {
@@ -106,13 +106,9 @@ export function VideoShowcasePlayer({
     <div className="video-showcase">
       {portfolioCount > 0 && studioDemoCount > 0 ? (
         <p className="fine-print" style={{ marginBottom: "14px" }}>
-          <strong>Provenance labels:</strong>{" "}
-          <span>
-            <strong>Authorized Portfolio Edit ({portfolioCount})</strong> = cleared client/portfolio deliverables preserving original credits.{" "}
-          </span>
-          <span>
-            <strong>Studio Motion Demo ({studioDemoCount})</strong> = first-party studio reels authored directly by Ali Arshad.
-          </span>
+          <strong>Provenance:</strong>{" "}
+          <strong>Client &amp; Portfolio Edits ({portfolioCount})</strong> preserve original client credits;{" "}
+          <strong>Studio Originals &amp; Demos ({studioDemoCount})</strong> are produced directly by Ali Arshad.
         </p>
       ) : null}
 

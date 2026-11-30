@@ -33,7 +33,7 @@ export function TrackedLink({ href, event, props, external = false, className, a
   }
 
   return (
-    <Link href={href} className={className} aria-label={ariaLabel} onClick={onClick}>
+    <Link href={href} prefetch={false} className={className} aria-label={ariaLabel} onClick={onClick}>
       {children}
     </Link>
   );

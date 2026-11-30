@@ -13,10 +13,8 @@ import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
 import { FUNNEL_SUBNAVS } from "@/lib/site";
 import {
-  INCOTERMS_TABLE,
   PRODUCT_SOURCING_CONTACT_SERVICE,
   PRODUCT_SOURCING_PATH,
-  SOURCING_CATEGORIES,
   SOURCING_OVERVIEW_FAQS,
   SOURCING_RESPONSIBILITY_SPLIT,
   SOURCING_SUBPAGES,
@@ -46,7 +44,7 @@ export default function ProductSourcingPage() {
         data={singleServiceSchema({
           name: "Product Sourcing & Supply Chain Coordination",
           description:
-            "End-to-end sourcing coordination grounded in a BBA in Supply Chain Management and 10+ years of sourcing experience: supplier research, comparable quotes, sample evaluation, quality checkpoints, packing prep, and Incoterms clarity.",
+            "End-to-end sourcing coordination grounded in a BBA in Supply Chain Management and hands-on product sourcing experience: supplier research, comparable quotes, sample evaluation, quality checkpoints, packing prep, and Incoterms clarity.",
           path: PRODUCT_SOURCING_PATH,
           serviceType: "Product Sourcing & Procurement Coordination",
         })}
@@ -60,13 +58,13 @@ export default function ProductSourcingPage() {
       />
 
       <PageHero
-        eyebrow="Product Sourcing · BBA in Supply Chain · 10+ Years Experience"
+        eyebrow="Product Sourcing · BBA in Supply Chain"
         title={
           <>
             Product sourcing &amp; supplier coordination, <span className="accent">grounded in real numbers</span>
           </>
         }
-        lead="From initial product brief and comparable supplier quotations to sample evaluation, agreed quality checks, export packing, and honest Incoterms modeling — led directly by Ali Arshad."
+        lead="From product briefs and comparable supplier quotes to sample evaluation, quality checkpoints, export packing, and honest Incoterms modeling — led directly by Ali Arshad."
         aside={
           <EditorialMedia
             src="/images/sourcing-catalog/luggage-collection.webp"
@@ -128,6 +126,25 @@ export default function ProductSourcingPage() {
           </div>
 
           <SourcingCatalogShowcase compact />
+
+          <div style={{ marginTop: "22px", display: "flex", flexWrap: "wrap", gap: "18px", alignItems: "center" }}>
+            <Link href={SOURCING_CATALOG_PATH} prefetch={false} className="arrow-link">
+              <span>Search all {SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()} catalog products &amp; PDFs</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
+            <Link href={`${PRODUCT_SOURCING_PATH}/categories`} prefetch={false} className="arrow-link">
+              <span>Compare all 7 sourcing categories &amp; QC checklists</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
+            <Link href="/case-studies/lantern-sourcing-platform" prefetch={false} className="arrow-link">
+              <span>Lantern Sourcing Case Study</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
+            <Link href="/blog/product-sourcing-landed-cost-catalog-checklist" prefetch={false} className="arrow-link">
+              <span>Read: Why factory unit price misleads buyers</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -190,61 +207,8 @@ export default function ProductSourcingPage() {
         </div>
       </section>
 
-      {/* Supported Categories Summary */}
-      <section className="section" aria-labelledby="sourcing-cats-title">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow eyebrow--plain">Product categories &amp; specification checklists</p>
-            <h2 className="section-title" id="sourcing-cats-title">
-              Categories backed by reference catalogs &amp; custom research
-            </h2>
-            <p className="section-sub">
-              Clearly distinguishing categories backed by reference manufacturer catalogs from categories scoped via fresh custom supplier research.
-            </p>
-          </div>
-
-          <div className="card-grid card-grid--3">
-            {SOURCING_CATEGORIES.map((cat) => (
-              <article key={cat.id} className="panel feature-card">
-                <span className={`badge ${cat.pathType === "Reference catalog experience" ? "badge--verified" : "badge--demo"}`}>
-                  {cat.pathType}
-                </span>
-                <h3 className="card-title">{cat.name}</h3>
-                <p>{cat.summary}</p>
-                <ul className="check-list" style={{ marginTop: "6px" }}>
-                  {cat.typicalChecks.map((chk) => (
-                    <li key={chk}>
-                      <Icon name="check" size={15} />
-                      <span>{chk}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="fine-print" style={{ marginTop: "auto", paddingTop: "8px" }}>
-                  {cat.caveat}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div style={{ marginTop: "22px", display: "flex", flexWrap: "wrap", gap: "18px", alignItems: "center" }}>
-            <Link href={SOURCING_CATALOG_PATH} prefetch={false} className="arrow-link">
-              <span>Search all {SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()} catalog products &amp; PDFs</span>
-              <Icon name="arrow-right" size={15} />
-            </Link>
-            <Link href="/case-studies/lantern-sourcing-platform" prefetch={false} className="arrow-link">
-              <span>Inspect Lantern Sourcing Case Study</span>
-              <Icon name="arrow-right" size={15} />
-            </Link>
-            <Link href="/blog/product-sourcing-landed-cost-catalog-checklist" prefetch={false} className="arrow-link">
-              <span>Read: Why factory unit price misleads buyers</span>
-              <Icon name="arrow-right" size={15} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* 9 Focused Sourcing Subpages */}
-      <section className="section section--surface" aria-labelledby="sourcing-guides-title">
+      <section className="section" aria-labelledby="sourcing-guides-title">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">Deep-dive sourcing guides</p>
@@ -270,8 +234,8 @@ export default function ProductSourcingPage() {
         </div>
       </section>
 
-      {/* Calculators & Incoterms Preview */}
-      <section className="section" aria-labelledby="sourcing-tools-title">
+      {/* Calculators */}
+      <section className="section section--surface" aria-labelledby="sourcing-tools-title">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">Interactive sourcing calculators &amp; live FX</p>
@@ -298,41 +262,11 @@ export default function ProductSourcingPage() {
             ))}
           </ul>
 
-          <div className="panel" style={{ marginTop: "28px" }}>
-            <div className="panel__head">
-              <div>
-                <p className="eyebrow eyebrow--plain">Incoterms snapshot</p>
-                <h3 className="card-title">Understanding EXW, FOB, CIF, DAP &amp; DDP before comparing quotes</h3>
-              </div>
-              <Link href={`${PRODUCT_SOURCING_PATH}/freight-incoterms`} prefetch={false} className="arrow-link">
-                <span>Full Freight &amp; Incoterms Guide</span>
-                <Icon name="arrow-right" size={15} />
-              </Link>
-            </div>
-            <div className="decision-table-wrap">
-              <table className="decision-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Term</th>
-                    <th scope="col">Seller handles</th>
-                    <th scope="col">Buyer handles</th>
-                    <th scope="col">Practical caveat</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {INCOTERMS_TABLE.map((row) => (
-                    <tr key={row.term}>
-                      <th scope="row">
-                        {row.term} <small className="muted" style={{ display: "block", fontWeight: 400 }}>{row.fullName}</small>
-                      </th>
-                      <td>{row.sellerHandles}</td>
-                      <td>{row.buyerHandles}</td>
-                      <td>{row.practicalNote}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <div style={{ marginTop: "20px" }}>
+            <Link href={`${PRODUCT_SOURCING_PATH}/freight-incoterms`} prefetch={false} className="arrow-link">
+              <span>Compare EXW, FOB, CIF, DAP &amp; DDP in the Freight &amp; Incoterms Guide</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
           </div>
         </div>
       </section>
@@ -342,7 +276,6 @@ export default function ProductSourcingPage() {
         eyebrow="Common questions"
         title="Product sourcing: practical questions"
         items={SOURCING_OVERVIEW_FAQS}
-        surface
       />
 
       <ContactCTA

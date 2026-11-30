@@ -22,7 +22,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 {last ? (
                   <span aria-current="page">{c.name}</span>
                 ) : (
-                  <Link href={c.path}>{c.name}</Link>
+                  <Link href={c.path} prefetch={false}>{c.name}</Link>
                 )}
               </li>
             );

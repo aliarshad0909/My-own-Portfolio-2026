@@ -15,9 +15,9 @@ import { shouldRender } from "@/lib/seo/publication";
 import { NATIONWIDE_SERVICES, serviceAreaMatrix } from "@/lib/seo/service-areas";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Where I Work: Remote Digital Studio Serving All 50 US States",
+  title: "Where I Work: Remote Studio Across the US",
   description:
-    "An independent remote studio partnering with businesses across all 50 US states and D.C. Web development, n8n automation, AI agents, branding and sourcing — with zero fabricated local offices.",
+    "Independent remote studio partnering with businesses across all 50 US states and D.C. Web apps, n8n automation, AI agents, brand, and sourcing.",
   path: "/locations",
 });
 
