@@ -17,9 +17,9 @@ const PUBLISHED_OFFERS = SERVICE_HUBS.filter((h) => isIndexable(h.publicationSta
 }));
 
 export const metadata: Metadata = pageMetadata({
-  title: `${SITE.name}: Product Sourcing, Software, AI & Creative Studio`,
+  title: `${SITE.name}: Product Sourcing, Software & Creative Studio`,
   description:
-    "Independent studio by Ali Arshad: product sourcing, custom Next.js software, AI automation, creative production, GPU compute, and creator downloads.",
+    "Work directly with Ali Arshad on product sourcing, custom software, automation, and creative production.",
   path: "/",
 });
 

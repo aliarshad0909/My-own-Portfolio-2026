@@ -4,12 +4,9 @@ import { ArrowLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { LIVE_PRODUCT_SLUGS, PROJECTS, type Project } from "@/lib/projects";
-import { SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog-meta";
 
 /**
- * Curated homepage proof section: two live interactive software sandboxes
- * paired with direct links to the sourcing catalogue, creative reel, and
- * full portfolio archive.
+ * Curated homepage proof section with two live interactive software demos.
  */
 export function FeaturedWork() {
   const liveProducts = LIVE_PRODUCT_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
@@ -21,9 +18,9 @@ export function FeaturedWork() {
       <div className="container">
         <div className="section-head section-head--row">
           <div>
-            <p className="eyebrow eyebrow--plain">Selected proof</p>
+            <p className="eyebrow eyebrow--plain">Live software demos</p>
             <h2 className="section-title section-title--sm" id="featured-work-title">
-              Test working builds before reaching out
+              Try the software
             </h2>
           </div>
           <ArrowLink href="/work">Full work archive</ArrowLink>
@@ -46,7 +43,6 @@ export function FeaturedWork() {
                   sizes="(min-width: 1024px) 580px, 94vw"
                   className="demo-card__img"
                 />
-                <span className="demo-card__media-pill">Live Sandbox</span>
               </Link>
 
               <div className="demo-card__body">
@@ -83,24 +79,8 @@ export function FeaturedWork() {
           ))}
         </div>
 
-        <div className="panel home-proof-strip" style={{ marginTop: "20px" }}>
-          <span className="label">More proof:</span>
-          <div className="location-pill-list">
-            <Link href="/services/product-sourcing/catalog" prefetch={false} className="location-pill">
-              {SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()}-Model Sourcing Catalogue →
-            </Link>
-            <Link href="/services/creative-production#motion-examples" prefetch={false} className="location-pill">
-              13 Playable Videos &amp; 4 Visual Demos →
-            </Link>
-            <Link href="/case-studies" prefetch={false} className="location-pill">
-              14 Technical Case Studies →
-            </Link>
-          </div>
-        </div>
-
         <p className="fine-print fw__note">
-          Software sandboxes and case studies are studio demonstrations built with fictional data — not paid client deployments. Cleared portfolio
-          video edits preserve their original credits.
+          PipelineOS and StockFlow are studio demonstrations with fictional data. Portfolio video edits retain their original credits.
         </p>
       </div>
     </section>

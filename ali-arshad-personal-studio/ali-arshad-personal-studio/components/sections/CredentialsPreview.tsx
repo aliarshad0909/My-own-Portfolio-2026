@@ -11,12 +11,12 @@ export function CredentialsPreview() {
       <div className="container">
         <div className="panel panel--lg cred-strip">
           <div>
-            <p className="eyebrow eyebrow--plain">Independent studio · Verified credentials</p>
+            <p className="eyebrow eyebrow--plain">Independent studio</p>
             <h2 className="section-title section-title--sm" id="home-creds-title">
               Direct work with Ali Arshad
             </h2>
             <p className="section-sub">
-              One accountable contact across core scopes, bringing in vetted specialists via the{" "}
+              Ali leads the work. Specialists join only when the agreed scope needs them, through the{" "}
               <Link href="/studio-network" prefetch={false} className="text-link">
                 Studio Network
               </Link>{" "}

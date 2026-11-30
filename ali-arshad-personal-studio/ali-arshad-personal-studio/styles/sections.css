@@ -8721,14 +8721,6 @@ section,
   flex-wrap: wrap;
 }
 
-.funnel-card__num {
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--coral);
-}
-
 .funnel-card__head {
   display: flex;
   align-items: center;
@@ -8744,11 +8736,9 @@ section,
 
 .funnel-card__proof {
   margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-soft);
-  background: var(--surface);
-  line-height: 1.48;
+  padding-left: 10px;
+  border-left: 2px solid var(--coral-line);
+  line-height: 1.4;
 }
 
 .funnel-card__links {
@@ -8770,6 +8760,58 @@ section,
 .funnel-directory-foot {
   margin-top: 20px;
   text-align: center;
+}
+
+.home-specialty {
+  max-width: 920px;
+  margin: 28px auto 0;
+}
+
+.home-specialty > p {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.home-specialty ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+.home-specialty__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text);
+  transition: color var(--fast) ease, border-color var(--fast) ease;
+}
+
+.home-specialty__link:hover,
+.home-specialty__link:focus-visible {
+  color: var(--coral);
+  border-color: var(--coral-line);
+}
+
+.home-specialty__link span {
+  display: grid;
+  gap: 4px;
+}
+
+.home-specialty__link small {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+  .home-specialty ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }
 
 .tools-group + .tools-group {

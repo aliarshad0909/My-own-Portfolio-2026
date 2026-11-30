@@ -7,12 +7,10 @@ const DISCIPLINES: { icon: IconName; label: string; href: string }[] = [
   { icon: "globe", label: "Product Sourcing", href: "/services/product-sourcing" },
   { icon: "code", label: "Software & AI", href: "/services/web-development" },
   { icon: "clapperboard", label: "Creative Production", href: "/services/creative-production" },
-  { icon: "layers", label: "GPU & Linux Compute", href: "/services/gpu-compute" },
 ];
 
 /**
- * Calm editorial hero introducing Ali Arshad Personal Studio and guiding
- * visitors directly to the right service area or project inquiry.
+ * Direct, customer-led introduction with clear routes into the studio's work.
  */
 export function Hero() {
   return (
@@ -21,18 +19,16 @@ export function Hero() {
       <div className="container hero__inner hero__inner--portrait">
         <div className="hero__copy enter">
           <p className="eyebrow">
-            {SITE.name} — {SITE.descriptor}
+            {SITE.name} · Work directly with Ali Arshad
           </p>
 
           <h1 className="hero__title" id="hero-title">
-            <span className="hero__line">Product sourcing,</span>
-            <span className="hero__line hero__line--accent">software, AI &amp; creative</span>
-            <span className="hero__line">under one roof.</span>
+            <span className="hero__line">Need to source,</span>
+            <span className="hero__line hero__line--accent">build, or create?</span>
           </h1>
 
           <p className="hero__lead">
-            Work directly with Ali Arshad — an independent studio covering catalog-backed product sourcing, custom web apps and AI automation,
-            video and brand production, and small-scale GPU compute.
+            I work directly with you on product sourcing, practical software, and creative production. Specialists join when a project needs them.
           </p>
 
           <div className="hero__actions">
