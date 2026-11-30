@@ -3,7 +3,7 @@
 import { useState, type PointerEvent } from "react";
 
 /**
- * Selective, ultra-lightweight CSS 3D visual emblem for the RTX GPU Compute service.
+ * Selective, ultra-lightweight CSS 3D visual emblem for the Small-Scale GPU & Linux Compute service.
  * Pure CSS perspective (<2 KB JS, zero Three.js/WebGL cost), static fallback on
  * mobile viewports and under `prefers-reduced-motion: reduce`.
  * Never displays invented hardware specs or live telemetry.
@@ -44,9 +44,9 @@ export function GpuNodeVisual3D() {
         </div>
         <div className="gpu-node3d__layer gpu-node3d__layer--front">
           <span className="gpu-node3d__dot" />
-          <span className="gpu-node3d__tag">01 · CONSULTATION-LED RTX COMPUTE</span>
-          <strong className="gpu-node3d__title">Scoped Hourly Allocation</strong>
-          <span className="gpu-node3d__sub">AI Inference · Model Testing · Cycles 3D Rendering</span>
+          <span className="gpu-node3d__tag">01 · SMALL-SCALE SINGLE-HOST COMPUTE</span>
+          <strong className="gpu-node3d__title">Scoped Workload Allocation</strong>
+          <span className="gpu-node3d__sub">Blender 3D · Linux Dev/Test · Batch &amp; AI</span>
         </div>
       </div>
     </div>

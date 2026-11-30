@@ -57,6 +57,7 @@ const nextConfig: NextConfig = {
       { source: "/creator-library/thumbs/:path*", headers: immutableMediaHeaders },
       { source: "/creator-library/previews/:path*", headers: immutableMediaHeaders },
       { source: "/creator-library/audio/:path*", headers: immutableMediaHeaders },
+      { source: "/data/:path*", headers: pdfDownloadHeaders },
       { source: "/downloads/:path*", headers: pdfDownloadHeaders },
       { source: "/admin", headers: adminNoIndexHeaders },
       { source: "/admin/:path*", headers: adminNoIndexHeaders },

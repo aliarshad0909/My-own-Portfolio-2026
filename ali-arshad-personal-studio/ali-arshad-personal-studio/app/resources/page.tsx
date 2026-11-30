@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 import { shouldRender } from "@/lib/seo/publication";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resources: Guides on n8n, AI Agents, Next.js, Ecommerce & Sourcing",
+  title: "Resources: Guides on Software, AI, Brand & Sourcing",
   description:
-    "Plain-English guides, comparisons and checklists covering n8n automation, AI agents, Next.js SEO, custom web costs, brand systems and landed-cost sourcing.",
+    "Plain-English guides, comparisons, and checklists covering n8n automation, AI agents, Next.js SEO, custom web costs, brand systems, and landed-cost sourcing.",
   path: "/resources",
 });
 
@@ -76,7 +76,7 @@ export default function ResourcesPage() {
                 <ul className="hub-card-grid">
                   {items.map((r) => (
                     <li key={r.slug}>
-                      <Link href={`/resources/${r.slug}`} className="hub-link-card">
+                      <Link href={`/resources/${r.slug}`} prefetch={false} className="hub-link-card">
                         <span className="hub-link-card__kind">{r.readMinutes} min read</span>
                         <span className="hub-link-card__title">
                           <span>{r.title}</span>

@@ -288,7 +288,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                 <p className="section-sub">{activeCollection.summary}</p>
                 <p className="fine-print">{activeCollection.deliveryNote}</p>
               </div>
-              <Link href={activeCollection.serviceHref} className="btn btn--secondary btn--sm">
+              <Link href={activeCollection.serviceHref} prefetch={false} className="btn btn--secondary btn--sm">
                 <span>{activeCollection.serviceLabel}</span>
                 <Icon name="arrow-up-right" size={15} />
               </Link>
@@ -337,7 +337,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                   </div>
 
                   <div className="work-collection-band__actions">
-                    <Link href={collection.serviceHref} className="location-pill location-pill--all">
+                    <Link href={collection.serviceHref} prefetch={false} className="location-pill location-pill--all">
                       {collection.serviceLabel} →
                     </Link>
                     <button
@@ -385,6 +385,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                           <li key={item.slug}>
                             <Link
                               href={item.playUrl ? `/work/${item.slug}` : `/work/${item.slug}`}
+                              prefetch={false}
                               className="work-compare-row"
                             >
                               <div className="work-compare-row__main">

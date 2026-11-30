@@ -2,137 +2,130 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { StatusBadge, TypeBadge } from "@/components/ui/StatusBadge";
-import { PROJECTS, projectHref, type Project } from "@/lib/projects";
+import { TrackedLink } from "@/components/ui/TrackedLink";
+import { LIVE_PRODUCT_SLUGS, PROJECTS, type Project } from "@/lib/projects";
+import { SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog-meta";
 
 /**
- * Restrained homepage selection of four additional demonstrations spanning
- * e-commerce, AI agents, workflow automation, and business dashboards.
- * PipelineOS and StockFlow are featured directly above in LiveProductDemos;
- * all 14 projects remain browsable at /work and /case-studies.
+ * Concise, cross-funnel proof showcase on the homepage:
+ * 1) Two live interactive software sandboxes (PipelineOS CRM & StockFlow Inventory)
+ * 2) Two quick proof cards for Product Sourcing & Creative Production
+ * Replaces two overlapping homepage sections so visitors verify real work fast.
  */
-const PRIORITY_SLUGS = [
-  "tessera-clayworks-storefront",
-  "tideline-support-agent",
-  "inbound-lead-qualification-workflow",
-  "northwind-analytics-dashboard",
-] as const;
-
-function shortHook(p: Project): string {
-  const c = p.caseStudy?.challenge;
-  if (!c) return p.summary;
-  const end = c.indexOf(". ");
-  return end === -1 ? c : `${c.slice(0, end)}.`;
-}
-
-function caseHref(p: Project): string {
-  return projectHref(p);
-}
-
 export function FeaturedWork() {
-  const projects = PRIORITY_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
+  const liveProducts = LIVE_PRODUCT_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
     (p): p is Project => p !== undefined,
   );
-  if (projects.length === 0) return null;
-
-  const [lead, ...gridProjects] = projects;
 
   return (
-    <section className="section section--surface" aria-labelledby="featured-work-title">
+    <section className="section section--surface" id="live-product-demonstrations" aria-labelledby="featured-work-title">
       <div className="container">
-        <div className="section-head section-head--row reveal">
+        <div className="section-head section-head--row">
           <div>
-            <p className="eyebrow eyebrow--plain">Selected work</p>
+            <p className="eyebrow eyebrow--plain">Verify the work directly</p>
             <h2 className="section-title" id="featured-work-title">
-              More studio case studies
+              Test live builds &amp; inspect proof before reaching out
             </h2>
           </div>
-          <ArrowLink href="/work">View all {PROJECTS.length} projects</ArrowLink>
+          <ArrowLink href="/work">Browse full work archive</ArrowLink>
         </div>
 
-        {/* Lead spotlight card */}
-        <article className="fw fw--lead reveal">
-          <Link href={caseHref(lead)} className="fw__media" tabIndex={-1} aria-hidden="true">
-            <Image
-              src={lead.cover.src}
-              alt=""
-              width={lead.cover.width}
-              height={lead.cover.height}
-              sizes="(min-width: 1024px) 620px, 92vw"
-              className="fw__img"
-            />
-          </Link>
-
-          <div className="fw__body">
-            <div className="fw__badges">
-              <TypeBadge type={lead.projectType} />
-              <StatusBadge status={lead.status} />
-            </div>
-            <h3 className="fw__title">
-              <Link href={caseHref(lead)}>{lead.title}</Link>
-            </h3>
-            <p className="fw__cat">
-              {lead.categories.join(" · ")}
-              {lead.year ? ` · ${lead.year}` : ""}
-            </p>
-            <p className="fw__challenge">{shortHook(lead)}</p>
-            <ul className="fw__stack" aria-label="Capabilities and stack">
-              {lead.technologies.slice(0, 4).map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <span className="fw__go">
-              View Case Study
-              <Icon name="arrow-up-right" size={16} />
-            </span>
-          </div>
-        </article>
-
-        {/* Three-project balanced studio grid */}
-        <div className="fw-grid">
-          {gridProjects.map((p) => (
-            <article key={p.slug} className="fw-card reveal">
-              <Link href={caseHref(p)} className="fw-card__media" tabIndex={-1} aria-hidden="true">
+        <div className="demo-grid">
+          {liveProducts.map((product) => (
+            <article key={product.slug} className="demo-card">
+              <Link
+                href={`/case-studies/${product.slug}`}
+                prefetch={false}
+                className="demo-card__media"
+                aria-label={`Read the ${product.title} case study`}
+              >
                 <Image
-                  src={p.cover.src}
-                  alt=""
-                  width={p.cover.width}
-                  height={p.cover.height}
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
-                  className="fw-card__img"
+                  src={product.cover.src}
+                  alt={product.cover.alt}
+                  width={product.cover.width}
+                  height={product.cover.height}
+                  sizes="(min-width: 1024px) 580px, 94vw"
+                  className="demo-card__img"
                 />
+                <span className="demo-card__media-pill">Live Interactive Sandbox</span>
               </Link>
 
-              <div className="fw-card__body">
-                <div className="fw-card__top">
-                  <span className="fw-card__cat">{p.categories[0]}</span>
-                  <StatusBadge status={p.status} />
+              <div className="demo-card__body">
+                <div className="demo-card__badges">
+                  <span className="badge badge--live">Live Sandbox</span>
+                  <span className="badge badge--type">Studio Demonstration</span>
                 </div>
-
-                <h3 className="fw-card__title">
-                  <Link href={caseHref(p)}>{p.title}</Link>
+                <h3 className="demo-card__title">
+                  <Link href={`/case-studies/${product.slug}`} prefetch={false}>
+                    {product.title}
+                  </Link>
                 </h3>
-
-                <p className="fw-card__desc">{p.summary}</p>
-
-                <ul className="tag-list fw-card__tags" aria-label="Key capabilities">
-                  {p.tags.slice(0, 3).map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-
-                <span className="fw-card__cta">
-                  <span>View Case Study</span>
-                  <Icon name="arrow-up-right" size={15} />
-                </span>
+                <p className="demo-card__desc">{product.summary}</p>
+                <div className="demo-card__actions">
+                  {product.liveUrl ? (
+                    <TrackedLink
+                      href={product.liveUrl}
+                      external
+                      event="demo_launch"
+                      props={{ product: product.slug, placement: "homepage" }}
+                      className="btn btn--primary btn--sm"
+                    >
+                      <span>Launch Live Demo</span>
+                      <Icon name="arrow-up-right" size={15} className="btn__icon" />
+                    </TrackedLink>
+                  ) : null}
+                  <Link href={`/case-studies/${product.slug}`} prefetch={false} className="btn btn--secondary btn--sm">
+                    <span>Case Study</span>
+                    <Icon name="arrow-right" size={14} className="btn__icon" />
+                  </Link>
+                </div>
               </div>
             </article>
           ))}
         </div>
 
+        <ul className="hub-card-grid" style={{ marginTop: "20px" }}>
+          <li>
+            <Link href="/services/product-sourcing/catalog" prefetch={false} className="hub-link-card">
+              <span className="hub-link-card__kind">Product Sourcing Proof</span>
+              <span className="hub-link-card__title">
+                <span>{SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()}-Model OEM Reference Catalogue &amp; PDFs</span>
+                <Icon name="arrow-up-right" size={16} />
+              </span>
+              <span className="hub-link-card__desc">
+                Search 7 product categories with individual branded PDFs, documented specs, and landed-cost calculators.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/services/creative-production#motion-examples" prefetch={false} className="hub-link-card">
+              <span className="hub-link-card__kind">Creative Production Proof</span>
+              <span className="hub-link-card__title">
+                <span>13 Playable Videos, 4 Visual Demos &amp; 3 Voiceover Cues</span>
+                <Icon name="arrow-up-right" size={16} />
+              </span>
+              <span className="hub-link-card__desc">
+                Review authorized client/portfolio edits separately from studio motion demos, Photoshop, Illustrator, and 3D work.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/case-studies" prefetch={false} className="hub-link-card">
+              <span className="hub-link-card__kind">Engineering Case Studies</span>
+              <span className="hub-link-card__title">
+                <span>14 Technical Architecture Write-Ups &amp; 12 Software Demos</span>
+                <Icon name="arrow-up-right" size={16} />
+              </span>
+              <span className="hub-link-card__desc">
+                Inspect real code architecture across storefronts, n8n workflows, grounded AI agents, and analytics dashboards.
+              </span>
+            </Link>
+          </li>
+        </ul>
+
         <p className="fine-print fw__note">
-          Every project above is an original studio demonstration built to verify real architecture and execution: the brands and data are fictional,
-          and none is presented as a paid client deployment.
+          Disclosure: Software sandboxes and case studies are studio demonstrations built under fictional brands and seeded data — never presented as
+          paid client deployments. Authorized portfolio video edits preserve their original credits.
         </p>
       </div>
     </section>

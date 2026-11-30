@@ -87,23 +87,23 @@ export function FreelanceConnect() {
               </ul>
 
               <div className="cta-band__quicklinks">
-                <Link href="/tools" className="connect-tools-card cta-band__quicklink">
+                <Link href="/tools" prefetch={false} className="connect-tools-card cta-band__quicklink">
                   <span className="connect-tools-card__icon" aria-hidden="true">
                     <Icon name="calculator" size={19} />
                   </span>
                   <span className="connect-tools-card__text">
-                    <strong>10 Business Calculators</strong>
-                    <small>Web scope, automation ROI, landed cost &amp; margin</small>
+                    <strong>12 Free Business &amp; Sourcing Calculators</strong>
+                    <small>Landed cost, MOQ, FX, web scope &amp; automation ROI</small>
                   </span>
                   <Icon name="arrow-right" size={15} className="connect-tools-card__arrow" />
                 </Link>
-                <Link href="/games" className="connect-tools-card cta-band__quicklink">
+                <Link href="/project-planner" prefetch={false} className="connect-tools-card cta-band__quicklink">
                   <span className="connect-tools-card__icon" aria-hidden="true">
-                    <Icon name="play" size={19} />
+                    <Icon name="layers" size={19} />
                   </span>
                   <span className="connect-tools-card__text">
-                    <strong>20 Playable Browser Games</strong>
-                    <small>Original interactive studio experiments</small>
+                    <strong>Visual Project Planner</strong>
+                    <small>Shape an exploratory brief before our call</small>
                   </span>
                   <Icon name="arrow-right" size={15} className="connect-tools-card__arrow" />
                 </Link>

@@ -8,9 +8,37 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { Icon } from "@/components/ui/Icon";
 import { NAV_ITEMS, SITE } from "@/lib/site";
 
-const DESKTOP_NAV = "(min-width: 860px)";
+const DESKTOP_NAV = "(min-width: 1024px)";
 
-const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+const FUNNEL_PREFIXES: Record<string, readonly string[]> = {
+  "/services/product-sourcing": ["/services/product-sourcing", "/services/global-sourcing"],
+  "/services/web-development": [
+    "/services/web-development",
+    "/services/ecommerce-development",
+    "/services/business-dashboards",
+    "/services/n8n-automation",
+    "/services/ai-agents",
+  ],
+  "/services/creative-production": [
+    "/services/creative-production",
+    "/services/branding",
+    "/services/social-media-management",
+    "/services/linkedin-outreach",
+  ],
+  "/services/gpu-compute": ["/services/gpu-compute"],
+  "/creator-library": ["/creator-library"],
+  "/work": ["/work", "/case-studies", "/products"],
+  "/about": ["/about", "/experience"],
+};
+
+const isActive = (pathname: string, href: string) => {
+  if (href === "/") return pathname === "/";
+  const prefixes = FUNNEL_PREFIXES[href];
+  if (prefixes) {
+    return prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
 
 export function SiteHeader() {
   const pathname = usePathname() ?? "/";

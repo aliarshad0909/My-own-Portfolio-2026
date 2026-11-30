@@ -708,7 +708,7 @@
   }
 }
 
-@media (min-width: 860px) {
+@media (min-width: 1024px) {
   .site-nav {
     display: block;
   }

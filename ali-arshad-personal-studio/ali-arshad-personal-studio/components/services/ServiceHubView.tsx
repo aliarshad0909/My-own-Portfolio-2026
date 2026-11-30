@@ -1,15 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArticleSocialBar } from "@/components/blog/ArticleSocialBar";
+import { FunnelSubnav } from "@/components/layout/FunnelSubnav";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { CreativeDemoShowcase } from "@/components/creative/CreativeDemoShowcase";
-import { ServiceMotion } from "@/components/services/ServiceMotion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { InteractiveArchitecture } from "@/components/services/InteractiveArchitecture";
 import { ServiceDemoShowcase } from "@/components/services/ServiceDemoShowcase";
-import { WorkflowScenarios } from "@/components/services/WorkflowScenarios";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ArrowLink, ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { EditorNote } from "@/components/ui/EditorNote";
 import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
@@ -22,12 +20,11 @@ import { getIndustry } from "@/lib/content/industries";
 import { getResource } from "@/lib/content/resources";
 import { APPROVED_PUBLIC_VIDEOS, CLIENT_VIDEO_RIGHTS_NOTICE } from "@/lib/creative-videos";
 import { visibleCredentials } from "@/lib/credentials";
-import { locationsForServiceHub } from "@/lib/geo/location-connections";
 import { getProject, projectHref, type Project } from "@/lib/projects";
 import { isIndexable, shouldRender } from "@/lib/seo/publication";
 import { getHubEnrichment, type ServiceHubEnrichment } from "@/lib/seo/service-enrichment";
 import type { ServiceHub } from "@/lib/seo/service-hubs";
-import { activeSocials, siteBaseUrl } from "@/lib/site";
+import { FUNNEL_SUBNAVS } from "@/lib/site";
 import { singleServiceSchema } from "@/lib/structured-data";
 
 const HUB_TO_BLOG_SLUGS: Record<string, string[]> = {
@@ -36,10 +33,29 @@ const HUB_TO_BLOG_SLUGS: Record<string, string[]> = {
   "business-dashboards": ["engineering-pipelineos-stockflow-sandboxes", "how-one-remote-studio-scopes-ships-software"],
   "ai-agents": ["mcp-tool-use-guardrails-business-ai-agents", "when-self-hosted-n8n-beats-saas-automation"],
   "n8n-automation": ["when-self-hosted-n8n-beats-saas-automation", "mcp-tool-use-guardrails-business-ai-agents"],
-  "creative-production": ["reproducible-blender-bpy-rigs-ffmpeg-pipelines", "single-host-gpu-compute-when-consultation-beats-cloud"],
+  "creative-production": ["reproducible-blender-bpy-rigs-ffmpeg-pipelines", "designing-accessible-dark-mode-brand-systems"],
   branding: ["designing-accessible-dark-mode-brand-systems", "how-one-remote-studio-scopes-ships-software"],
   "global-sourcing": ["product-sourcing-landed-cost-catalog-checklist", "how-one-remote-studio-scopes-ships-software"],
 };
+
+function funnelSubnavForHub(slug: string) {
+  if (
+    slug === "web-development" ||
+    slug === "ecommerce-development" ||
+    slug === "business-dashboards" ||
+    slug === "n8n-automation" ||
+    slug === "ai-agents"
+  ) {
+    return { label: "Software & Automation navigation", items: FUNNEL_SUBNAVS.software };
+  }
+  if (slug === "creative-production" || slug === "branding") {
+    return { label: "Creative & Brand navigation", items: FUNNEL_SUBNAVS.creative };
+  }
+  if (slug === "global-sourcing") {
+    return { label: "Product Sourcing navigation", items: FUNNEL_SUBNAVS.sourcing };
+  }
+  return null;
+}
 
 function contactHrefFor(serviceTitle: string) {
   return `/contact?service=${encodeURIComponent(serviceTitle)}`;
@@ -224,20 +240,6 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
       </section>
     ) : null;
 
-  const scenariosSection = (surface = false) =>
-    enrichment.scenarios ? (
-      <section className={`section ${surface ? "section--surface" : ""}`.trim()} aria-label={enrichment.scenarios.title}>
-        <div className="container">
-          <WorkflowScenarios
-            eyebrow={enrichment.scenarios.eyebrow}
-            title={enrichment.scenarios.title}
-            lead={enrichment.scenarios.lead}
-            scenarios={enrichment.scenarios.items}
-          />
-        </div>
-      </section>
-    ) : null;
-
   const deliverablesSection = (surface = false) => (
     <section className={`section ${surface ? "section--surface" : ""}`.trim()} aria-labelledby={`${hub.slug}-deliverables`}>
       <div className="container">
@@ -330,34 +332,6 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
       </section>
     ) : null;
 
-  const industriesSection = (surface = false) => (
-    <section className={`section ${surface ? "section--surface" : ""}`.trim()} aria-labelledby={`${hub.slug}-industries`}>
-      <div className="container">
-        <div className="section-head">
-          <p className="eyebrow eyebrow--plain">Industry applications</p>
-          <h2 className="section-title" id={`${hub.slug}-industries`}>
-            {enrichment.industriesHeading}
-          </h2>
-          <p className="section-sub">{enrichment.industriesLead}</p>
-        </div>
-        <div className="hub-industries">
-          {enrichment.industries.map((ind) => (
-            <article key={ind.title} className="hub-industry-card">
-              <span className="hub-industry-card__sector">{ind.sector}</span>
-              <h3 className="hub-industry-card__title">{ind.title}</h3>
-              <p className="hub-industry-card__text">{ind.detail}</p>
-              {ind.href ? (
-                <div className="hub-industry-card__link">
-                  <ArrowLink href={ind.href}>Explore {ind.sector.toLowerCase()}</ArrowLink>
-                </div>
-              ) : null}
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-
   const demoSection = (surface = true) => (
     <section className={`section ${surface ? "section--surface" : ""}`.trim()} aria-label="Portfolio demonstrations">
       <div className="container">
@@ -448,7 +422,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           <ul className="hub-card-grid">
             {visibleSpokes.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${hub.slug}/${s.slug}`} className="hub-link-card">
+                <Link href={`/services/${hub.slug}/${s.slug}`} prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">
                     {isIndexable(s.publicationState) ? "Specialization" : `Preview (${s.publicationState})`}
                   </span>
@@ -478,39 +452,6 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
         href: `/blog/${bp.slug}`,
       })),
   ];
-  const locationMatches = locationsForServiceHub(hub.slug, 8);
-
-  const locationsSection =
-    locationMatches.states.length > 0 ? (
-      <section className="section section--tight" aria-labelledby={`${hub.slug}-locations`}>
-        <div className="container">
-          <div className="panel location-fit-strip">
-            <p className="eyebrow eyebrow--plain">Remote US coverage</p>
-            <h2 className="section-title section-title--sm" id={`${hub.slug}-locations`}>
-              Markets where {hub.h1.toLowerCase()} fits local operations
-            </h2>
-            <p className="section-sub" style={{ marginTop: "6px" }}>
-              Delivered remotely nationwide with scheduled US time-zone overlap — no physical regional branch offices claimed.
-            </p>
-            <div className="location-pill-list" style={{ marginTop: "14px" }}>
-              {locationMatches.states.map((st) => (
-                <Link key={st.slug} href={`/locations/${st.slug}`} className="location-pill">
-                  {st.name}
-                </Link>
-              ))}
-              {locationMatches.cities.map((c) => (
-                <Link key={`${c.stateSlug}-${c.slug}`} href={`/locations/${c.stateSlug}/${c.slug}`} className="location-pill location-pill--metro">
-                  {c.name}
-                </Link>
-              ))}
-              <Link href="/locations" className="location-pill location-pill--all">
-                All 50 states + D.C. →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    ) : null;
 
   const relatedSection =
     visibleRelatedLinks.length > 0 ? (
@@ -525,7 +466,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           <ul className="hub-card-grid">
             {visibleRelatedLinks.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hub-link-card">
+                <Link href={item.href} prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">{item.kind}</span>
                   <span className="hub-link-card__title">
                     <span>{item.title}</span>
@@ -540,6 +481,8 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
       </section>
     ) : null;
 
+  const subnav = funnelSubnavForHub(hub.slug);
+
   // Vary information hierarchy cleanly per service discipline instead of using one mechanical sequence.
   const renderBody = () => {
     switch (enrichment.layoutVariant) {
@@ -550,11 +493,9 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             {scopeNotice}
             {problemsSection(false)}
             {architectureSection(true)}
-            {scenariosSection(false)}
-            {deliverablesSection(true)}
-            {integrationsSection(false)}
-            {decisionSection(true)}
-            {industriesSection(false)}
+            {deliverablesSection(false)}
+            {integrationsSection(true)}
+            {decisionSection(false)}
             {demoSection(true)}
             {toolSection}
             {processSection(false)}
@@ -569,8 +510,6 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             {problemsSection(true)}
             {deliverablesSection(false)}
             {integrationsSection(true)}
-            {scenariosSection(false)}
-            {industriesSection(true)}
             {toolSection}
             {processSection(false)}
             {spokesSection}
@@ -595,9 +534,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             />
             {decisionSection(false)}
             {deliverablesSection(true)}
-            {scenariosSection(false)}
-            {integrationsSection(true)}
-            {industriesSection(false)}
+            {integrationsSection(false)}
             {processSection(true)}
             {spokesSection}
           </>
@@ -610,9 +547,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             {problemsSection(true)}
             {deliverablesSection(false)}
             {decisionSection(true)}
-            {scenariosSection(false)}
-            {integrationsSection(true)}
-            {industriesSection(false)}
+            {integrationsSection(false)}
             {toolSection}
             {processSection(true)}
             {spokesSection}
@@ -626,9 +561,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             {demoSection(true)}
             {problemsSection(false)}
             {deliverablesSection(true)}
-            {scenariosSection(false)}
-            {integrationsSection(true)}
-            {industriesSection(false)}
+            {integrationsSection(false)}
             {processSection(true)}
             {spokesSection}
           </>
@@ -650,9 +583,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             {credentialsSection}
             {problemsSection(true)}
             {deliverablesSection(false)}
-            {scenariosSection(true)}
-            {integrationsSection(false)}
-            {industriesSection(true)}
+            {integrationsSection(true)}
             {processSection(false)}
             {spokesSection}
           </>
@@ -661,16 +592,33 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
         return (
           <>
             {factsStrip}
+            {hub.slug === "global-sourcing" ? (
+              <div className="container" style={{ marginTop: "1.25rem" }}>
+                <div className="panel home-directory-strip">
+                  <div>
+                    <p className="eyebrow eyebrow--plain">Flagship Product Sourcing Hub</p>
+                    <p className="section-sub" style={{ marginTop: "4px" }}>
+                      Looking for the full 1,436-model OEM product catalogue, downloadable product PDFs, and 9 sourcing guides?
+                    </p>
+                  </div>
+                  <div className="location-pill-list">
+                    <Link href="/services/product-sourcing" prefetch={false} className="btn btn--primary btn--sm">
+                      <span>Product Sourcing Hub</span>
+                    </Link>
+                    <Link href="/services/product-sourcing/catalog" prefetch={false} className="btn btn--secondary btn--sm">
+                      <span>Search 1,436 Models</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ) : null}
             {scopeNotice}
             {architectureSection(false)}
             {toolSection}
             {problemsSection(true)}
             {deliverablesSection(false)}
             {demoSection(true)}
-            {scenariosSection(false)}
-            {industriesSection(true)}
-            {integrationsSection(false)}
-            {processSection(true)}
+            {processSection(false)}
             {spokesSection}
           </>
         );
@@ -682,48 +630,31 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             <section className="section section--surface" id="motion-examples" aria-labelledby="creative-motion-demos">
               <div className="container">
                 <div className="section-head">
-                  <p className="eyebrow eyebrow--plain">Playable Video Portfolio &amp; Studio Demos · 13 Clips · Lazy-Loaded</p>
+                  <p className="eyebrow eyebrow--plain">
+                    Playable Video Portfolio &amp; Studio Demos · {APPROVED_PUBLIC_VIDEOS.length} Clips · Lazy-Loaded
+                  </p>
                   <h2 className="section-title" id="creative-motion-demos">
-                    Authorized video edits, short-form reels &amp; studio narrative/motion demos
+                    Authorized video edits, short-form reels &amp; studio motion demos
                   </h2>
                   <p className="section-sub">
-                    Filter by format or work type and click play on any poster to stream the web-optimized H.264 clip on demand — zero video bytes download until you press play.
+                    Filter between authorized portfolio/client edits and first-party studio demos, then click play on any poster to stream on demand — zero video bytes download until you press play.
                   </p>
                 </div>
-                <VideoShowcasePlayer videos={APPROVED_PUBLIC_VIDEOS} enableFilters notice={CLIENT_VIDEO_RIGHTS_NOTICE} />
+                <VideoShowcasePlayer
+                  videos={APPROVED_PUBLIC_VIDEOS}
+                  enableFilters
+                  initialVisibleCount={6}
+                  notice={CLIENT_VIDEO_RIGHTS_NOTICE}
+                />
               </div>
             </section>
-            <AudioShowcasePlayer id="audio-voiceover-samples" section="all" surface={false} />
-            <section className="section section--tight" aria-labelledby="creative-library-callout">
-              <div className="container">
-                <div className="panel home-directory-strip">
-                  <div>
-                    <p className="eyebrow eyebrow--plain">Free Downloads · Ali Arshad Studio</p>
-                    <h2 className="card-title" id="creative-library-callout" style={{ marginTop: "4px" }}>
-                      Creator Resource Library — 46 Free Downloads &amp; 508 Oculus Sound Effects
-                    </h2>
-                    <p className="fine-print" style={{ marginTop: "4px" }}>
-                      Download curated Blender 3D scenes, After Effects &amp; Premiere templates, transitions, CC BY 4.0 Oculus SFX packs, lossless voiceover WAVs, and starter libraries.
-                    </p>
-                  </div>
-                  <div className="location-pill-list">
-                    <Link href="/creator-library" className="btn btn--primary btn--sm">
-                      <span>Open Creator Library</span>
-                      <Icon name="arrow-up-right" size={14} className="btn__icon" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </section>
+            <AudioShowcasePlayer id="audio-voiceover-samples" section="all" surface={false} compact />
             <CreativeDemoShowcase id="creative-demonstrations" surface />
-            {architectureSection(false)}
-            {demoSection(true)}
-            {problemsSection(false)}
-            {deliverablesSection(true)}
-            {scenariosSection(false)}
+            {demoSection(false)}
+            {problemsSection(true)}
+            {deliverablesSection(false)}
             {integrationsSection(true)}
-            {industriesSection(false)}
-            {processSection(true)}
+            {processSection(false)}
             {spokesSection}
           </>
         );
@@ -765,6 +696,8 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
         </div>
       </PageHero>
 
+      {subnav ? <FunnelSubnav label={subnav.label} items={subnav.items} currentPath={path} /> : null}
+
       {!isIndexable(hub.publicationState) ? (
         <EditorNote>
           This hub is {hub.publicationState}. It renders on previews as noindex
@@ -774,8 +707,6 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
 
       {renderBody()}
 
-      <ServiceMotion hubSlug={hub.slug} />
-
       <Faq
         id={`faq-${hub.slug}`}
         eyebrow="Common questions"
@@ -784,21 +715,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
         surface
       />
 
-      {locationsSection}
-
       {relatedSection}
-
-      <section className="section section--tight" aria-label="Follow and share this service">
-        <div className="container">
-          <ArticleSocialBar
-            articleUrl={`${siteBaseUrl().origin}${path}`}
-            articleTitle={`${hub.h1} — Ali Arshad Personal Studio`}
-            socials={activeSocials()}
-            shareHeading="Share this service overview"
-            shareCopy={`Comparing options for ${hub.h1.toLowerCase()} with your team? Share a direct link:`}
-          />
-        </div>
-      </section>
 
       <ContactCTA
         standalone

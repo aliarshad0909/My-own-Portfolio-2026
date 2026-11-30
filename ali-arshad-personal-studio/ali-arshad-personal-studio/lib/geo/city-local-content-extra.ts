@@ -95,7 +95,7 @@ const SEEDS: ExtraCitySeed[] = [
     key: "pennsylvania/pittsburgh",
     city: "Pittsburgh",
     stateCode: "PA",
-    headline: "AI Engineering, Robotics-Adjacent Web Tools & RTX Scoping for Pittsburgh, PA",
+    headline: "AI Engineering, Robotics-Adjacent Web Tools & GPU Compute Scoping for Pittsburgh, PA",
     angle: "Pittsburgh's engineering, robotics-research, and advanced-manufacturing ecosystem appreciates inspectable, test-verified TypeScript and Python systems.",
     audience: "Technical software startups, engineering suppliers, and industrial operators across Southwestern Pennsylvania.",
     tz: "Eastern Time (ET) — straightforward morning and midday overlap for architecture walkthroughs.",
@@ -106,7 +106,7 @@ const SEEDS: ExtraCitySeed[] = [
     serviceFit: [
       { service: "AI agents & automation", href: "/services/ai-agents", text: "Build deterministic retrieval and intake agents backed by automated evaluation tests." },
       { service: "Web & software development", href: "/services/web-development", text: "Engineer clean Next.js frontends, internal dashboards, and API integration bridges." },
-      { service: "RTX GPU compute rental", href: "/services/gpu-compute", text: "Consult on scoped RTX inference evaluations or Blender 3D industrial renders." },
+      { service: "Small-scale GPU & Linux compute", href: "/services/gpu-compute", text: "Consult on scoped single-host GPU inference evaluations or Blender 3D industrial renders." },
     ],
     projects: ["tideline-support-agent", "kestrel-voice-sales-agent", "pipelineos-crm"],
   },
@@ -258,7 +258,7 @@ const SEEDS: ExtraCitySeed[] = [
     serviceFit: [
       { service: "Web & software development", href: "/services/web-development/mvp", text: "Take B2B SaaS MVPs and custom CRMs from written spec to tested PostgreSQL deployment." },
       { service: "n8n workflow automation", href: "/services/n8n-automation/lead-qualification", text: "Automate inbound lead scoring, CRM routing, and onboarding notifications." },
-      { service: "RTX GPU compute rental", href: "/services/gpu-compute", text: "Consult on dedicated RTX evaluation runs or 3D visualization rendering." },
+      { service: "Small-scale GPU & Linux compute", href: "/services/gpu-compute", text: "Consult on single-host GPU evaluation runs or 3D visualization rendering." },
     ],
     projects: ["pipelineos-crm", "inbound-lead-qualification-workflow", "tideline-support-agent"],
   },

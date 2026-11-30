@@ -5,7 +5,6 @@ import { personSchema, profilePageSchema, type FaqItem } from "@/lib/structured-
 import Image from "next/image";
 import Link from "next/link";
 import { ContactCTA } from "@/components/sections/ContactCTA";
-import { MeetAliInterviewCard } from "@/components/sections/MeetAliInterviewCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArrowLink } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/Button";
@@ -17,9 +16,9 @@ import { EXPERIENCE } from "@/lib/experience";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About the Studio",
+  title: "About Ali Arshad — Independent Personal Studio",
   description:
-    "Ali Arshad is an independent creative and digital studio of one: a BBA in Supply Chain Management turned multidisciplinary practice across creative production, software development and automation.",
+    "Meet the independent operator behind Ali Arshad Personal Studio: BBA in Supply Chain Management combining product sourcing, software, AI automation, and creative work.",
   path: "/about",
 });
 
@@ -120,8 +119,6 @@ export default function AboutPage() {
           </ButtonLink>
         </div>
       </PageHero>
-
-      <MeetAliInterviewCard />
 
       <section className="section" aria-labelledby="background-title">
         <div className="container split">

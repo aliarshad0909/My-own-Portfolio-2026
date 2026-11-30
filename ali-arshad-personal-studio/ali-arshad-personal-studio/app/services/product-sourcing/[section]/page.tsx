@@ -21,7 +21,7 @@ import {
   SOURCING_TOOLS,
   getSourcingSubpage,
 } from "@/lib/sourcing";
-import { SOURCING_CATALOG_PATH, SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog";
+import { SOURCING_CATALOG_PATH, SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog-meta";
 import { singleServiceSchema } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -101,16 +101,17 @@ export default async function ProductSourcingSubpage({
 
       <nav className="container subhub-nav" aria-label="Product Sourcing topics">
         <div className="location-pill-list">
-          <Link href={PRODUCT_SOURCING_PATH} className="location-pill">
+          <Link href={PRODUCT_SOURCING_PATH} prefetch={false} className="location-pill">
             Overview
           </Link>
-          <Link href={SOURCING_CATALOG_PATH} className="location-pill">
+          <Link href={SOURCING_CATALOG_PATH} prefetch={false} className="location-pill">
             Full Catalogue ({SOURCING_CATALOG_STATS.totalUniqueProducts})
           </Link>
           {SOURCING_SUBPAGES.map((sub) => (
             <Link
               key={sub.slug}
               href={`${PRODUCT_SOURCING_PATH}/${sub.slug}`}
+              prefetch={false}
               className={`location-pill ${sub.slug === page.slug ? "location-pill--all" : ""}`}
               aria-current={sub.slug === page.slug ? "page" : undefined}
             >
@@ -253,7 +254,7 @@ export default async function ProductSourcingSubpage({
             <ul className="hub-card-grid">
               {SOURCING_TOOLS.map((tool) => (
                 <li key={tool.href}>
-                  <Link href={tool.href} className="hub-link-card">
+                  <Link href={tool.href} prefetch={false} className="hub-link-card">
                     <span className="hub-link-card__kind">Calculator</span>
                     <span className="hub-link-card__title">
                       <span>{tool.title}</span>

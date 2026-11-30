@@ -66,8 +66,4 @@ Published downloadable packages: **46** | Indexed Oculus Audio Pack 01 SFX: **50
 | `Unconfirmed 703037.crdownload` | 102.2 MB | `CE84657DED2B9602` | Incomplete Chrome browser download (.crdownload) — corrupted/partial file. |
 | `Unconfirmed 896487.crdownload` | 59.0 MB | `334B55A5F3A437CA` | Incomplete Chrome browser download (.crdownload) — corrupted/partial file. |
 
-## 3. First-Party Personal Studio Introduction Video (Published as Portfolio Showcase — Not a Third-Party Download)
-
-| Original Source File | Master Size | Public Web Asset | Live Placements |
-| --- | ---: | --- | --- |
-| `E:\My-own-Portfolio-2026\video editing\ALI_ARSHAD_PREMIUM_V3_MASTER.mp4` (preserved untouched) | 243.1 MB (`1920×1080`, `2:19`) | `/videos/meet-ali-interview.mp4` (`23.6 MB`, 1080p H.264 `+faststart`) + `/images/videos/meet-ali-interview-poster.webp` + verbatim `/videos/meet-ali-interview.vtt` | `/about#meet-ali-interview` (Meet Ali feature), `/` (Meet Ali compact teaser), `/services/creative-production#motion-examples` (14-video portfolio showcase), and featured studio showcase card on `/creator-library` |
+> Note: Ali's private personal introduction video master (`E:\My-own-Portfolio-2026\video editing\ALI_ARSHAD_PREMIUM_V3_MASTER.mp4`) is preserved untouched in its local source folder and is not published on the public website.

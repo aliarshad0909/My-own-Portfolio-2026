@@ -65,33 +65,73 @@ export const activeSocials = (): SocialLink[] => SITE.socials.filter((s) => s.ur
 
 export type NavItem = { label: string; href: string };
 
-/** Primary header navigation — balanced access to portfolio, services, interactive lab, blog, and contact. */
+/** Primary desktop header navigation — direct access to the core funnels and studio proof. */
 export const NAV_ITEMS: NavItem[] = [
+  { label: "Sourcing", href: "/services/product-sourcing" },
+  { label: "Software & AI", href: "/services/web-development" },
+  { label: "Creative", href: "/services/creative-production" },
+  { label: "GPU", href: "/services/gpu-compute" },
+  { label: "Library", href: "/creator-library" },
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Games", href: "/games" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
-/** Secondary quick links shown in the mobile drawer below the primary links. */
-export const MOBILE_SECONDARY_ITEMS: NavItem[] = [
-  { label: "GPU & Compute", href: "/services/gpu-compute" },
+/** Primary service funnels shown at the top of the mobile navigation drawer. */
+export const MOBILE_FUNNEL_ITEMS: NavItem[] = [
   { label: "Product Sourcing", href: "/services/product-sourcing" },
-  { label: "Product Sourcing Catalogue", href: "/services/product-sourcing/catalog" },
-  { label: "Social Media Setup", href: "/services/social-media-management" },
-  { label: "LinkedIn Outreach", href: "/services/linkedin-outreach" },
-  { label: "Visual Project Planner", href: "/project-planner" },
-  { label: "Live Product Directory", href: "/products" },
-  { label: "Calculator Centre", href: "/tools" },
+  { label: "Sourcing Catalogue (1,436 Models)", href: "/services/product-sourcing/catalog" },
+  { label: "Software & AI Automation", href: "/services/web-development" },
+  { label: "Creative Production & Brand", href: "/services/creative-production" },
+  { label: "GPU & Linux Compute", href: "/services/gpu-compute" },
   { label: "Creator Resource Library", href: "/creator-library" },
-  { label: "Guides & Resources", href: "/resources" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Studio Network", href: "/studio-network" },
-  { label: "Experience", href: "/experience" },
-  { label: "Privacy", href: "/privacy" },
 ];
+
+/** Supporting destinations shown below the primary funnels in the mobile drawer. */
+export const MOBILE_SECONDARY_ITEMS: NavItem[] = [
+  { label: "All Services Overview", href: "/services" },
+  { label: "Work & Portfolio", href: "/work" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Live Software Demos", href: "/products" },
+  { label: "Calculator Centre (12 Tools)", href: "/tools" },
+  { label: "Studio Blog", href: "/blog" },
+  { label: "Buyer Guides & Resources", href: "/resources" },
+  { label: "Visual Project Planner", href: "/project-planner" },
+  { label: "About Ali Arshad", href: "/about" },
+  { label: "Experience & Certifications", href: "/experience" },
+  { label: "Studio Network", href: "/studio-network" },
+  { label: "Games Lab (Experiments)", href: "/games" },
+  { label: "Privacy Notice", href: "/privacy" },
+];
+
+/** Dedicated in-funnel sub-navigation menus keeping each buyer journey focused and self-contained. */
+export const FUNNEL_SUBNAVS = {
+  sourcing: [
+    { label: "Sourcing Overview", href: "/services/product-sourcing" },
+    { label: "Catalogue (1,436)", href: "/services/product-sourcing/catalog" },
+    { label: "Categories", href: "/services/product-sourcing/categories" },
+    { label: "Suppliers", href: "/services/product-sourcing/suppliers" },
+    { label: "Quote Comparison", href: "/services/product-sourcing/quote-comparison" },
+    { label: "Freight & Incoterms", href: "/services/product-sourcing/freight-incoterms" },
+    { label: "Landed Cost Tool", href: "/tools/landed-cost-calculator" },
+  ],
+  software: [
+    { label: "Web & SaaS Apps", href: "/services/web-development" },
+    { label: "E-Commerce", href: "/services/ecommerce-development" },
+    { label: "Dashboards", href: "/services/business-dashboards" },
+    { label: "n8n Automation", href: "/services/n8n-automation" },
+    { label: "AI Agents", href: "/services/ai-agents" },
+    { label: "Live Software Demos", href: "/products" },
+  ],
+  creative: [
+    { label: "Creative Production", href: "/services/creative-production" },
+    { label: "Video Editing", href: "/services/creative-production/video-editing" },
+    { label: "Short-Form Social", href: "/services/creative-production/social-video" },
+    { label: "Motion Graphics", href: "/services/creative-production/motion" },
+    { label: "Brand Identity", href: "/services/branding" },
+    { label: "Social Setup", href: "/services/social-media-management" },
+    { label: "LinkedIn Outreach", href: "/services/linkedin-outreach" },
+  ],
+} as const;
 
 /** Core top-level pages included in the XML sitemap regardless of header nav trimming. */
 export const CORE_SITEMAP_PAGES: string[] = [

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FunnelSubnav } from "@/components/layout/FunnelSubnav";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SourcingCatalogBrowser } from "@/components/sourcing/SourcingCatalogBrowser";
@@ -18,12 +19,13 @@ import {
   SOURCING_CATALOG_INDEX,
   SOURCING_CATALOG_PATH,
   SOURCING_CATALOG_STATS,
+  SOURCING_CATALOG_SUBCATEGORIES,
 } from "@/lib/sourcing-catalog";
-import { siteBaseUrl } from "@/lib/site";
+import { FUNNEL_SUBNAVS, siteBaseUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product Sourcing Catalogue — Searchable Models & PDFs",
-  description: `Search and filter ${SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()} deduplicated OEM product models and series across kitchen appliances, hard-shell luggage, mobile accessories, LED lighting, toys, custom apparel/sportswear, and fashion jewelry — each with its own branded downloadable PDF.`,
+  title: "Product Sourcing Catalogue — 1,436 OEM Models & PDFs",
+  description: `Search ${SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()} deduplicated OEM product models across 7 sourcing categories with downloadable spec PDFs and fresh quote coordination.`,
   path: SOURCING_CATALOG_PATH,
 });
 
@@ -84,6 +86,12 @@ export default function ProductSourcingCatalogPage() {
         </div>
       </PageHero>
 
+      <FunnelSubnav
+        label="Product Sourcing navigation"
+        items={FUNNEL_SUBNAVS.sourcing}
+        currentPath={SOURCING_CATALOG_PATH}
+      />
+
       <section className="container" aria-label="Catalogue availability and coordinator disclosure">
         <p className="notice notice--wide">
           <Icon name="alert" size={18} />
@@ -109,7 +117,12 @@ export default function ProductSourcingCatalogPage() {
             </p>
           </div>
 
-          <SourcingCatalogBrowser items={SOURCING_CATALOG_INDEX} />
+          <SourcingCatalogBrowser
+            initialItems={SOURCING_CATALOG_INDEX.slice(0, 24)}
+            totalCount={SOURCING_CATALOG_STATS.totalUniqueProducts}
+            categoryCounts={SOURCING_CATALOG_STATS.categoryCounts}
+            initialSubcategories={SOURCING_CATALOG_SUBCATEGORIES}
+          />
         </div>
       </section>
 
@@ -125,7 +138,7 @@ export default function ProductSourcingCatalogPage() {
           <ul className="hub-card-grid">
             {SOURCING_TOOLS.map((tool) => (
               <li key={tool.href}>
-                <Link href={tool.href} className="hub-link-card">
+                <Link href={tool.href} prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">Free Calculator</span>
                   <span className="hub-link-card__title">
                     <span>{tool.title}</span>
@@ -136,7 +149,7 @@ export default function ProductSourcingCatalogPage() {
               </li>
             ))}
             <li>
-              <Link href="/blog/product-sourcing-landed-cost-catalog-checklist" className="hub-link-card">
+              <Link href="/blog/product-sourcing-landed-cost-catalog-checklist" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Studio Dispatch</span>
                 <span className="hub-link-card__title">
                   <span>Why Factory Unit Price Misleads Buyers</span>

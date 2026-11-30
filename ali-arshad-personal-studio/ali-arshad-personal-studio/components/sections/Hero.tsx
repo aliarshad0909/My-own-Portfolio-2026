@@ -5,16 +5,16 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { SITE } from "@/lib/site";
 
-const DISCIPLINES: { icon: IconName; label: string }[] = [
-  { icon: "code", label: "SaaS, Web & E-Commerce" },
-  { icon: "bot", label: "AI Agents & Automation" },
-  { icon: "clapperboard", label: "Creative & Brand Production" },
+const DISCIPLINES: { icon: IconName; label: string; href: string }[] = [
+  { icon: "globe", label: "Product Sourcing", href: "/services/product-sourcing" },
+  { icon: "code", label: "Software & AI Automation", href: "/services/web-development" },
+  { icon: "clapperboard", label: "Creative Production", href: "/services/creative-production" },
+  { icon: "layers", label: "Small-Scale GPU Compute", href: "/services/gpu-compute" },
 ];
 
 /**
- * Conversion-focused editorial hero for Ali Arshad Personal Studio.
- * Composes Ali's existing studio portrait alongside the unboxed sculpted 3D "A"
- * logo directly in open obsidian-and-coral visual space (no card, no caption).
+ * Concise editorial hero introducing Ali Arshad Personal Studio and guiding
+ * visitors immediately to the right service funnel or inquiry step.
  */
 export function Hero() {
   return (
@@ -30,14 +30,14 @@ export function Hero() {
           <ChangingFocus />
 
           <h1 className="hero__title" id="hero-title">
-            <span className="hero__line">Custom software,</span>
-            <span className="hero__line hero__line--accent">AI automation &amp; creative</span>
-            <span className="hero__line">built in one studio.</span>
+            <span className="hero__line">Product sourcing,</span>
+            <span className="hero__line hero__line--accent">software, AI &amp; creative</span>
+            <span className="hero__line">in one focused studio.</span>
           </h1>
 
           <p className="hero__lead">
-            I help US and international businesses ship Next.js web applications, practical workflow automation, and sharp brand visuals — working
-            directly with one accountable builder instead of layered agency hand-offs.
+            Work directly with Ali Arshad across four clear practices — catalog-backed product sourcing, custom Next.js &amp; AI automation systems,
+            video and brand production, and small-scale quote-led GPU compute.
           </p>
 
           <div className="hero__actions">
@@ -50,29 +50,26 @@ export function Hero() {
               <span>Start a Project</span>
               <Icon name="arrow-up-right" size={18} className="btn__icon" />
             </TrackedLink>
+            <a href="#service-funnels" className="btn btn--secondary btn--md">
+              <span>Choose Your Service</span>
+            </a>
             <TrackedLink
               href="/work"
               event="cta_click"
-              props={{ placement: "hero", label: "Explore Curated Work" }}
+              props={{ placement: "hero", label: "Inspect Proof & Work" }}
               className="btn btn--secondary btn--md"
             >
-              <span>Explore Curated Work</span>
-            </TrackedLink>
-            <TrackedLink
-              href="/#live-product-demonstrations"
-              event="cta_click"
-              props={{ placement: "hero", label: "Try Live Product Demos" }}
-              className="btn btn--secondary btn--md"
-            >
-              <span>Try Live Demos</span>
+              <span>Inspect Proof</span>
             </TrackedLink>
           </div>
 
-          <ul className="hero__disciplines" aria-label="Core studio capabilities">
+          <ul className="hero__disciplines" aria-label="Focused service areas">
             {DISCIPLINES.map((d) => (
               <li key={d.label}>
-                <Icon name={d.icon} size={17} />
-                <span>{d.label}</span>
+                <TrackedLink href={d.href} event="cta_click" props={{ placement: "hero-discipline", label: d.label }} className="hero__discipline-link">
+                  <Icon name={d.icon} size={16} />
+                  <span>{d.label}</span>
+                </TrackedLink>
               </li>
             ))}
           </ul>

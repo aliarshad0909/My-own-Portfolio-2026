@@ -10,7 +10,7 @@ import {
   SOURCING_LOOKBOOK_PDF_PATH,
   type SourcingCatalogExample,
 } from "@/lib/sourcing";
-import { MASTER_CATALOG_PDF_PATH, SOURCING_CATALOG_PATH, SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog";
+import { MASTER_CATALOG_PDF_PATH, SOURCING_CATALOG_PATH, SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog-meta";
 
 const FILTER_OPTIONS: { id: "all" | SourcingCatalogExample["categoryId"]; label: string }[] = [
   { id: "all", label: "All Categories" },
@@ -100,11 +100,12 @@ export function SourcingCatalogShowcase({ compact = false }: Props) {
               <p className="fine-print sourcing-item-card__attr">{item.attributionNote}</p>
 
               <div className="sourcing-item-card__actions">
-                <Link href={item.calculatorHref} className="btn btn--secondary btn--sm">
+                <Link href={item.calculatorHref} prefetch={false} className="btn btn--secondary btn--sm">
                   <span>{item.calculatorLabel}</span>
                 </Link>
                 <Link
                   href={`${contactHref}&summary=${encodeURIComponent(`Sourcing Quote Request — ${item.title} (${item.categoryLabel})\nDestination country:\nTarget quantity:\nPackaging / customization notes:`)}`}
+                  prefetch={false}
                   className="text-link"
                 >
                   Request quote →
@@ -139,7 +140,7 @@ export function SourcingCatalogShowcase({ compact = false }: Props) {
             <span>Master Catalogue (PDF)</span>
             <Icon name="arrow-up-right" size={15} className="btn__icon" />
           </a>
-          <Link href={SOURCING_CATALOG_PATH} className="btn btn--secondary btn--sm">
+          <Link href={SOURCING_CATALOG_PATH} prefetch={false} className="btn btn--secondary btn--sm">
             <span>Search all {SOURCING_CATALOG_STATS.totalUniqueProducts} products</span>
           </Link>
           <a

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FunnelSubnav } from "@/components/layout/FunnelSubnav";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { CreativeDemoShowcase } from "@/components/creative/CreativeDemoShowcase";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,6 +12,7 @@ import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
+import { FUNNEL_SUBNAVS } from "@/lib/site";
 import { singleServiceSchema, type FaqItem } from "@/lib/structured-data";
 
 export const SOCIAL_MEDIA_PATH = "/services/social-media-management";
@@ -160,6 +162,12 @@ export default function SocialMediaManagementPage() {
         </div>
       </PageHero>
 
+      <FunnelSubnav
+        label="Creative & Brand navigation"
+        items={FUNNEL_SUBNAVS.creative}
+        currentPath={SOCIAL_MEDIA_PATH}
+      />
+
       <section className="section section--tight" aria-labelledby="sm-deliverables-title">
         <div className="container">
           <div className="section-head">
@@ -257,15 +265,15 @@ export default function SocialMediaManagementPage() {
                 edits, and landing page stay aligned under Ali Arshad Personal Studio.
               </p>
               <div className="hero__actions" style={{ marginTop: "18px" }}>
-                <Link href="/services/branding" className="arrow-link">
+                <Link href="/services/branding" prefetch={false} className="arrow-link">
                   <span>Brand Identity Systems</span>
                   <Icon name="arrow-right" size={15} />
                 </Link>
-                <Link href="/services/creative-production" className="arrow-link">
-                  <span>13 Video Edits &amp; 3 Voiceover Samples</span>
+                <Link href="/services/creative-production" prefetch={false} className="arrow-link">
+                  <span>13 Playable Videos &amp; 3 Voiceover Samples</span>
                   <Icon name="arrow-right" size={15} />
                 </Link>
-                <Link href="/services/linkedin-outreach" className="arrow-link">
+                <Link href="/services/linkedin-outreach" prefetch={false} className="arrow-link">
                   <span>LinkedIn Outreach &amp; Sales Dev</span>
                   <Icon name="arrow-right" size={15} />
                 </Link>
