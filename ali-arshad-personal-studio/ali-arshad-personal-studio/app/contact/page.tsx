@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata({
   title: "Contact: Start a Project",
   description:
-    "Start a project with Ali Arshad. Reach out directly via Upwork or LinkedIn, shape an exploratory brief with the Visual Project Planner, or use the project inquiry form once connected.",
+    "Contact Ali Arshad to discuss a project. Reach him on Upwork or LinkedIn, use the Visual Project Planner, or send a project inquiry.",
   path: "/contact",
 });
 

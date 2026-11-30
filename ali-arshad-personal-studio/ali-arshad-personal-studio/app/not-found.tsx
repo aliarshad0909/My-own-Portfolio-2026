@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 
-export const metadata: Metadata = { title: "Page not found: Ali Arshad", robots: { index: false } };
+export const metadata: Metadata = {
+  title: "Page not found | Ali Arshad",
+  description: "This page could not be found. Return to Ali Arshad’s portfolio or browse selected work and services.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

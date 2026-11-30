@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, truncateMetadataText } from "@/lib/seo";
 import {
   PRODUCT_SOURCING_CONTACT_SERVICE,
   PRODUCT_SOURCING_PATH,
@@ -28,6 +28,23 @@ export function generateStaticParams() {
   return ALL_SOURCING_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
+function catalogSeoTitle(product: (typeof ALL_SOURCING_PRODUCTS)[number]): string {
+  const model = product.modelCode.trim();
+  let name = product.title.replace(/\s*[—–-]\s*(?:Model|Style|Item)\s+[^—–]+$/i, "").trim();
+  if (model && name.toLowerCase().endsWith(model.toLowerCase())) {
+    name = name.slice(0, -model.length).replace(/[\s—–-]+$/, "").trim();
+  }
+  const title = model ? `${model} — ${name}` : name;
+  // Leave room for pageMetadata's " | Ali Arshad" suffix.
+  return truncateMetadataText(title, 47);
+}
+
+function catalogSeoDescription(product: (typeof ALL_SOURCING_PRODUCTS)[number]): string {
+  const productName = truncateMetadataText(product.title, 55);
+  const specNote = product.hasSpecSheet ? "Specs listed" : "Specs available on request";
+  return `Catalogue ${product.modelCode}: ${productName}. ${specNote}; confirm MOQ, price and lead time.`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -37,8 +54,8 @@ export async function generateMetadata({
   const prod = getSourcingProduct(slug);
   if (!prod) return {};
   return pageMetadata({
-    title: `${prod.title} — Sourcing Catalogue`,
-    description: `${prod.summary} ${prod.availabilityStatus}`,
+    title: catalogSeoTitle(prod),
+    description: catalogSeoDescription(prod),
     path: prod.pagePath,
     // Index spec-documented entries; keep visual-only no-spec plates noindex so search engines never flag thin pages.
     index: prod.hasSpecSheet,

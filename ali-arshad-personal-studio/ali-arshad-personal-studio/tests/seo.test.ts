@@ -7,6 +7,7 @@ import {
   evidenceGaps,
   getKeyword,
 } from "@/lib/seo/keyword-registry";
+import { pageMetadata, SEO_DESCRIPTION_MAX_CHARS, SEO_TITLE_MAX_CHARS, truncateMetadataText } from "@/lib/seo-metadata";
 import { PUBLICATION_STATES, isIndexable } from "@/lib/seo/publication";
 import { brokenLinks, isKnownRoute } from "@/lib/seo/routes";
 import { US_STATES } from "@/lib/geo/states";
@@ -51,6 +52,32 @@ describe("keyword registry: no self-competition", () => {
   it("gives every row a unique id", () => {
     const ids = KEYWORD_REGISTRY.map((k) => k.id);
     assert.equal(new Set(ids).size, ids.length, "duplicate registry ids");
+  });
+});
+
+describe("search result metadata limits", () => {
+  it("shortens titles and descriptions without splitting normal words", () => {
+    const metadata = pageMetadata({
+      title: "A product name with a long model description and unnecessary feature detail",
+      description: "A useful opening sentence that explains the page clearly. " + "Extra supporting details. ".repeat(12),
+      path: "/services/product-sourcing/catalog/example-product",
+    });
+
+    assert.ok(String(metadata.title).length <= SEO_TITLE_MAX_CHARS);
+    assert.ok(String(metadata.description).length <= SEO_DESCRIPTION_MAX_CHARS);
+    assert.ok(String(metadata.title).endsWith(" | Ali Arshad"));
+    assert.ok(!String(metadata.title).includes("detail |"));
+    assert.ok(String(metadata.description).endsWith("…"));
+  });
+
+  it("keeps short and already-branded metadata unchanged", () => {
+    const title = "Direct work with Ali Arshad";
+    const description = "A concise description that fits.";
+    const metadata = pageMetadata({ title, description, path: "/about" });
+
+    assert.equal(metadata.title, title);
+    assert.equal(metadata.description, description);
+    assert.equal(truncateMetadataText("A short title", 20), "A short title");
   });
 });
 
