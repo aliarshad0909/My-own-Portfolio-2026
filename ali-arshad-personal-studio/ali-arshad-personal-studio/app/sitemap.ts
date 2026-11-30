@@ -8,8 +8,8 @@ import { indexableSeoRoutes } from "@/lib/seo/sitemap-routes";
 
 /** Stable release timestamps so sitemap lastmod reflects real content revisions rather than build-time clock drift. */
 const LASTMOD = {
-  core: new Date("2026-11-27T00:00:00.000Z"),
-  services: new Date("2026-11-27T00:00:00.000Z"),
+  core: new Date("2026-11-30T00:00:00.000Z"),
+  services: new Date("2026-11-30T00:00:00.000Z"),
   studies: new Date("2026-11-20T00:00:00.000Z"),
   games: new Date("2026-11-18T00:00:00.000Z"),
 } as const;

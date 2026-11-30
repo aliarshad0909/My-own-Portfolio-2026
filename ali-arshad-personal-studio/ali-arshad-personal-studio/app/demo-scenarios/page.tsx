@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Fictional Demo Customer Scenarios (Not Real Clients)",
   description:
-    "Three transparently fictional demo organizations illustrating how Ali Arshad Personal Studio services, demos, and workflows apply to retail, B2B supply, and remote SaaS operations.",
+    "Four transparently fictional demo organizations illustrating how Ali Arshad Personal Studio services, demos, and workflows apply to retail, B2B supply, healthcare ops, and remote SaaS.",
   path: "/demo-scenarios",
   index: false,
 });
@@ -28,7 +28,7 @@ export default function FictionalScenariosIndexPage() {
       <PageHero
         eyebrow="Illustrative Walkthroughs · Not Real Clients"
         title="Fictional demo customer scenarios"
-        lead="Inspect three completely invented organizations — complete with synthetic regional map markers and AI-illustrated fictional team hierarchies — showing how studio software and workflows fit real operating models."
+        lead="Inspect four completely invented organizations — complete with synthetic regional map markers and AI-illustrated fictional team hierarchies — showing how studio software and workflows fit real operating models."
       >
         <div className="hero__actions">
           <ButtonLink href="/project-planner">Launch Visual Project Planner</ButtonLink>

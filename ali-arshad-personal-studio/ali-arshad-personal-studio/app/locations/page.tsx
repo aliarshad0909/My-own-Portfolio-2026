@@ -216,14 +216,14 @@ export default function LocationsPage() {
               </li>
             ))}
             <li>
-              <Link href="/services/gpu-compute" className="hub-link-card">
-                <span className="hub-link-card__kind">Consultation-led · Remote RTX</span>
+              <Link href="/services/gpu-compute" prefetch={false} className="hub-link-card">
+                <span className="hub-link-card__kind">Quote-led · Single-host compute</span>
                 <span className="hub-link-card__title">
-                  <span>RTX GPU compute rental</span>
+                  <span>Small-scale GPU &amp; Linux compute</span>
                   <Icon name="arrow-up-right" size={16} />
                 </span>
                 <span className="hub-link-card__desc">
-                  Submit AI inference, model testing, or 3D rendering requirements for capacity verification and a custom hourly quote.
+                  Submit 3D rendering, Linux dev/test, batch processing, or bounded inference requirements for capacity verification and a custom quote.
                 </span>
               </Link>
             </li>

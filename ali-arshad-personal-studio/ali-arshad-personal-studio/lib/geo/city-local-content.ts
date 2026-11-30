@@ -52,7 +52,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [0, 1],
       },
       {
-        text: "Working remotely as an independent studio lets Austin founders consolidate Next.js application builds, CRM tooling, n8n workflow automation, and consultation-scoped RTX GPU evaluation runs under one technical point of contact, with no physical Austin office claimed or needed.",
+        text: "Working remotely as an independent studio lets Austin founders consolidate Next.js application builds, CRM tooling, n8n workflow automation, and consultation-scoped single-host GPU evaluation runs under one technical point of contact, with no physical Austin office claimed or needed.",
       },
     ],
     serviceFit: [
@@ -67,9 +67,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Deploy scoped support and inbound qualification agents wired cleanly into existing CRMs with human hand-off.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Scope consultation-led RTX compute windows for AI inference benchmarks, model tests, or Blender Cycles product renders.",
+        text: "Scope consultation-led single-host GPU compute windows for AI inference benchmarks, model tests, or Blender Cycles product renders.",
       },
     ],
     recommendedProjectSlugs: ["pipelineos-crm", "inbound-lead-qualification-workflow", "tideline-support-agent"],
@@ -253,7 +253,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [1],
       },
       {
-        text: "An independent remote studio gives NYC founders and operators senior Next.js engineering, self-hostable n8n automation, brand design systems, and consultation-scoped RTX GPU compute reviews without big-agency retainers.",
+        text: "An independent remote studio gives NYC founders and operators senior Next.js engineering, self-hostable n8n automation, brand design systems, and consultation-scoped single-host GPU compute reviews without big-agency retainers.",
       },
     ],
     serviceFit: [
@@ -273,9 +273,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Build documented visual identity systems, measured WCAG contrast palettes, and production-ready web/email assets.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Book consultation-led RTX server runs for AI model evaluation or 3D creative rendering without long cloud commitments.",
+        text: "Book consultation-led single-host GPU server runs for AI model evaluation or 3D creative rendering without long cloud commitments.",
       },
     ],
     recommendedProjectSlugs: ["pipelineos-crm", "inbound-lead-qualification-workflow", "halcyon-brand-system"],
@@ -312,7 +312,7 @@ const CITY_RECORDS: CityLocalContent[] = [
   },
   {
     key: "california/san-francisco",
-    headline: "AI Agents, Product Engineering & RTX Compute for San Francisco Teams",
+    headline: "AI Agents, Product Engineering & GPU Compute for San Francisco Teams",
     angle:
       "San Francisco's technical software and AI startup ecosystem demands auditable agents, fast Next.js product layers, and honest engineering rigor — never superficial chatbot demos.",
     audience:
@@ -329,7 +329,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [1],
       },
       {
-        text: "Delivered remotely, this studio builds inspectable AI agents with explicit confidence floors, full-stack Next.js/PostgreSQL web interfaces, and consultation-led RTX GPU compute runs sized honestly to confirmed server capacity.",
+        text: "Delivered remotely, this studio builds inspectable AI agents with explicit confidence floors, full-stack Next.js/PostgreSQL web interfaces, and consultation-led single-host GPU compute runs sized honestly to confirmed server capacity.",
       },
     ],
     serviceFit: [
@@ -344,7 +344,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Ship production Next.js frontends, customer dashboards, and internal ops tools around core AI products.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
         text: "Evaluate AI inference batches or prototype model tests through a direct technical consultation and custom hourly quote.",
       },
@@ -394,7 +394,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [1, 2],
       },
       {
-        text: "Working remotely, one studio can pair custom Next.js storefronts and supplier landed-cost tooling with reproducible Blender 3D visualization, ffmpeg web-video preparation, and consultation-led RTX GPU rendering.",
+        text: "Working remotely, one studio can pair custom Next.js storefronts and supplier landed-cost tooling with reproducible Blender 3D visualization, ffmpeg web-video preparation, and consultation-led single-host GPU rendering.",
       },
     ],
     serviceFit: [
@@ -409,9 +409,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Produce web-optimized video encodes, motion graphics, and scripted Blender 3D product scenes aligned with brand tokens.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Scope dedicated RTX rendering windows for Blender Cycles stills, product turntables, or batch media processing.",
+        text: "Scope single-host GPU rendering windows for Blender Cycles stills, product turntables, or batch media processing.",
       },
       {
         service: "Global sourcing & supply chain",
@@ -423,7 +423,7 @@ const CITY_RECORDS: CityLocalContent[] = [
     faqs: [
       {
         q: "Are you an on-location studio in Los Angeles?",
-        a: "No — all creative production, storefront engineering, and RTX render consultations are delivered remotely. No physical LA office or production stage is implied.",
+        a: "No — all creative production, storefront engineering, and GPU render consultations are delivered remotely. No physical LA office or production stage is implied.",
       },
       {
         q: "Are finished Blender renders or showreels already live on this site?",
@@ -490,7 +490,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Structure supplier quote scoring, reorder calculations, and landed-cost comparisons.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
         text: "Scope dedicated GPU compute runs for industrial/logistics forecasting prototypes or AI document extraction tests.",
       },
@@ -546,7 +546,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [0, 1],
       },
       {
-        text: "Technical buyers in Seattle scrutinize code quality and maintainability. This remote studio delivers self-hostable n8n automations with unit-tested Code nodes, grounded AI agents, custom Next.js apps, and consultation-led RTX compute windows.",
+        text: "Technical buyers in Seattle scrutinize code quality and maintainability. This remote studio delivers self-hostable n8n automations with unit-tested Code nodes, grounded AI agents, custom Next.js apps, and consultation-led single-host GPU compute windows.",
       },
     ],
     serviceFit: [
@@ -566,9 +566,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Engineer fast custom storefronts connected directly to inventory and fulfillment workflows.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Run consultation-scoped AI inference tests or 3D visualization renders on dedicated RTX hardware.",
+        text: "Run consultation-scoped AI inference tests or 3D visualization renders on confirmed single-host GPU hardware.",
       },
     ],
     recommendedProjectSlugs: ["inbound-lead-qualification-workflow", "tideline-support-agent", "stockflow-inventory"],
@@ -616,7 +616,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [1],
       },
       {
-        text: "For Boston teams working with structured operational data, research portals, or non-regulated evaluation prototypes, a remote studio can build auditable React dashboards, custom web apps, and scoped non-regulated RTX GPU test runs (noting explicitly that certified HIPAA/enterprise compliance is outside scope).",
+        text: "For Boston teams working with structured operational data, research portals, or non-regulated evaluation prototypes, a remote studio can build auditable React dashboards, custom web apps, and scoped non-regulated single-host GPU test runs (noting explicitly that certified HIPAA/enterprise compliance is outside scope).",
       },
     ],
     serviceFit: [
@@ -631,7 +631,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Build clean Next.js web applications, research portals, and internal tooling with strict TypeScript boundaries.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
         text: "Consult on non-regulated AI model testing, evaluation sweeps, or 3D scientific/product visualization rendering.",
       },
@@ -681,7 +681,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [1],
       },
       {
-        text: "Delivered remotely with Mountain Time alignment, custom Next.js software, operational dashboards, n8n workflows, and consultation-led RTX compute windows help lean Front Range firms execute without hiring multi-discipline teams.",
+        text: "Delivered remotely with Mountain Time alignment, custom Next.js software, operational dashboards, n8n workflows, and consultation-led single-host GPU compute windows help lean Front Range firms execute without hiring multi-discipline teams.",
       },
     ],
     serviceFit: [
@@ -701,9 +701,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Connect intake forms, CRMs, spreadsheets, and notifications reliably across distributed teams.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Scope dedicated RTX runs for AI inference testing, simulation prototypes, or 3D engineering visualization.",
+        text: "Scope single-host GPU runs for AI inference testing, simulation prototypes, or 3D engineering visualization.",
       },
     ],
     recommendedProjectSlugs: ["pipelineos-crm", "northwind-analytics-dashboard", "kestrel-voice-sales-agent"],
@@ -751,7 +751,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [0, 1],
       },
       {
-        text: "As a remote independent studio, we deliver tested n8n workflows, inventory/analytics platforms, ffmpeg/Blender creative pipelines, and consultation-led RTX GPU rendering without pretending to operate a local Atlanta branch.",
+        text: "As a remote independent studio, we deliver tested n8n workflows, inventory/analytics platforms, ffmpeg/Blender creative pipelines, and consultation-led single-host GPU rendering without pretending to operate a local Atlanta branch.",
       },
     ],
     serviceFit: [
@@ -771,9 +771,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Prepare channel-ready video cuts, motion graphics, and scripted Blender 3D product visuals.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Book consultation-scoped RTX render or batch media/AI runs without paying for idle cloud instances.",
+        text: "Book consultation-scoped single-host GPU render or batch media/AI runs without paying for idle cloud instances.",
       },
     ],
     recommendedProjectSlugs: ["inbound-lead-qualification-workflow", "stockflow-inventory", "motion-production-pipeline"],
@@ -821,7 +821,7 @@ const CITY_RECORDS: CityLocalContent[] = [
         sources: [1],
       },
       {
-        text: "Working remotely, this studio helps Phoenix suppliers, distributors, and B2B teams replace manual spreadsheets with custom Next.js portals, operational dashboards, n8n workflows, and consultation-scoped RTX GPU tests.",
+        text: "Working remotely, this studio helps Phoenix suppliers, distributors, and B2B teams replace manual spreadsheets with custom Next.js portals, operational dashboards, n8n workflows, and consultation-scoped single-host GPU tests.",
       },
     ],
     serviceFit: [
@@ -841,9 +841,9 @@ const CITY_RECORDS: CityLocalContent[] = [
         text: "Streamline repetitive quote intake, support triage, and document workflows with human escalation.",
       },
       {
-        service: "RTX GPU compute rental",
+        service: "Small-scale GPU & Linux compute",
         href: "/services/gpu-compute",
-        text: "Evaluate AI inference or 3D industrial/product visualization renders via consultation-led RTX access.",
+        text: "Evaluate AI inference or 3D industrial/product visualization renders via quote-led single-host GPU access.",
       },
     ],
     recommendedProjectSlugs: ["meridian-inventory-operations", "stockflow-inventory", "pipelineos-crm"],

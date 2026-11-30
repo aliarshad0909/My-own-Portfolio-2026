@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FunnelSubnav } from "@/components/layout/FunnelSubnav";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -9,6 +10,7 @@ import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
+import { FUNNEL_SUBNAVS } from "@/lib/site";
 import { singleServiceSchema, type FaqItem } from "@/lib/structured-data";
 
 export const LINKEDIN_OUTREACH_PATH = "/services/linkedin-outreach";
@@ -158,6 +160,12 @@ export default function LinkedInOutreachPage() {
         </div>
       </PageHero>
 
+      <FunnelSubnav
+        label="Creative & Brand navigation"
+        items={FUNNEL_SUBNAVS.creative}
+        currentPath={LINKEDIN_OUTREACH_PATH}
+      />
+
       <section className="container" aria-label="Approval and compliance notice">
         <p className="notice notice--wide">
           <Icon name="alert" size={18} />
@@ -250,7 +258,7 @@ export default function LinkedInOutreachPage() {
           </div>
           <ul className="hub-card-grid">
             <li>
-              <Link href="/services/social-media-management" className="hub-link-card">
+              <Link href="/services/social-media-management" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Related service</span>
                 <span className="hub-link-card__title">
                   <span>Social Media Setup &amp; Management</span>
@@ -260,7 +268,7 @@ export default function LinkedInOutreachPage() {
               </Link>
             </li>
             <li>
-              <Link href="/services/n8n-automation" className="hub-link-card">
+              <Link href="/services/n8n-automation" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Related service</span>
                 <span className="hub-link-card__title">
                   <span>n8n Workflow &amp; CRM Automation</span>
@@ -270,7 +278,7 @@ export default function LinkedInOutreachPage() {
               </Link>
             </li>
             <li>
-              <Link href="/products/pipelineos-crm" className="hub-link-card">
+              <Link href="/products/pipelineos-crm" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Live Studio Demo</span>
                 <span className="hub-link-card__title">
                   <span>PipelineOS CRM Sandbox</span>

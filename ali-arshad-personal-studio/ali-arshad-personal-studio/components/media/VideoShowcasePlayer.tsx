@@ -5,40 +5,62 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import type { ShowcaseVideoItem } from "@/lib/creative-videos";
 
-type FilterKey = "all" | "Authorized Portfolio Edit" | "Studio Motion Demo" | "Short-Form Social" | "Video Editing" | "Motion Graphics";
+type FilterKey =
+  | "all"
+  | "Authorized Portfolio Edit"
+  | "Studio Motion Demo"
+  | "Short-Form Social"
+  | "Video Editing"
+  | "Motion Graphics";
 
 type Props = {
   videos: ShowcaseVideoItem[];
   notice?: string;
   enableFilters?: boolean;
+  /** Cap initial visible cards so large showcases stay scannable until expanded. */
+  initialVisibleCount?: number;
 };
 
 /**
  * Lazy-loaded, click-to-play video showcase.
  *
- * Performance & accessibility rules:
- *  - Renders an optimized WebP poster first; zero video bytes are requested
- *    until a visitor clicks Play or presses Enter/Space.
- *  - Never autoplays on page load, honoring `prefers-reduced-motion` and mobile data budgets.
- *  - Preserves deliverable credits/attribution and attaches WebVTT caption tracks when present.
+ * Performance & provenance rules:
+ *  - Clearly distinguishes Authorized Portfolio / Client Edits from first-party Studio Motion Demos.
+ *  - Renders an optimized WebP poster first; zero video bytes download until Play is clicked.
+ *  - Never autoplays on page load and attaches WebVTT caption tracks when available.
  */
-export function VideoShowcasePlayer({ videos, notice, enableFilters = false }: Props) {
+export function VideoShowcasePlayer({
+  videos,
+  notice,
+  enableFilters = false,
+  initialVisibleCount = 6,
+}: Props) {
   const [playingIds, setPlayingIds] = useState<Record<string, boolean>>({});
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
+  const [expanded, setExpanded] = useState(false);
+
+  const portfolioCount = useMemo(
+    () => videos.filter((v) => v.workType === "Authorized Portfolio Edit").length,
+    [videos],
+  );
+  const studioDemoCount = useMemo(
+    () => videos.filter((v) => v.workType === "Studio Motion Demo").length,
+    [videos],
+  );
 
   const filterOptions = useMemo(() => {
     if (!enableFilters || videos.length <= 4) return [];
     const opts: { key: FilterKey; label: string; count: number }[] = [
-      { key: "all", label: "All Videos", count: videos.length },
+      { key: "all", label: "All Clips", count: videos.length },
       {
         key: "Authorized Portfolio Edit",
         label: "Portfolio & Client Edits",
-        count: videos.filter((v) => v.workType === "Authorized Portfolio Edit").length,
+        count: portfolioCount,
       },
       {
         key: "Studio Motion Demo",
-        label: "Studio Motion Demos",
-        count: videos.filter((v) => v.workType === "Studio Motion Demo").length,
+        label: "Studio Demos",
+        count: studioDemoCount,
       },
       {
         key: "Short-Form Social",
@@ -57,9 +79,9 @@ export function VideoShowcasePlayer({ videos, notice, enableFilters = false }: P
       },
     ];
     return opts.filter((o) => o.count > 0);
-  }, [enableFilters, videos]);
+  }, [enableFilters, videos, portfolioCount, studioDemoCount]);
 
-  const visibleVideos = useMemo(() => {
+  const filteredVideos = useMemo(() => {
     if (activeFilter === "all") return videos;
     if (activeFilter === "Authorized Portfolio Edit" || activeFilter === "Studio Motion Demo") {
       return videos.filter((v) => v.workType === activeFilter);
@@ -70,6 +92,10 @@ export function VideoShowcasePlayer({ videos, notice, enableFilters = false }: P
     return videos.filter((v) => v.service === activeFilter);
   }, [videos, activeFilter]);
 
+  const shouldCollapse =
+    enableFilters && !expanded && initialVisibleCount > 0 && filteredVideos.length > initialVisibleCount;
+  const visibleVideos = shouldCollapse ? filteredVideos.slice(0, initialVisibleCount) : filteredVideos;
+
   if (videos.length === 0) return null;
 
   const activate = (id: string) => {
@@ -78,6 +104,18 @@ export function VideoShowcasePlayer({ videos, notice, enableFilters = false }: P
 
   return (
     <div className="video-showcase">
+      {portfolioCount > 0 && studioDemoCount > 0 ? (
+        <p className="fine-print" style={{ marginBottom: "14px" }}>
+          <strong>Provenance labels:</strong>{" "}
+          <span>
+            <strong>Authorized Portfolio Edit ({portfolioCount})</strong> = cleared client/portfolio deliverables preserving original credits.{" "}
+          </span>
+          <span>
+            <strong>Studio Motion Demo ({studioDemoCount})</strong> = first-party studio reels authored directly by Ali Arshad.
+          </span>
+        </p>
+      ) : null}
+
       {filterOptions.length > 0 ? (
         <div className="sourcing-catalog__bar video-showcase__filters" role="tablist" aria-label="Filter video showcase">
           {filterOptions.map((opt) => {
@@ -89,7 +127,10 @@ export function VideoShowcasePlayer({ videos, notice, enableFilters = false }: P
                 role="tab"
                 aria-selected={active}
                 className={`location-pill ${active ? "location-pill--all" : ""}`.trim()}
-                onClick={() => setActiveFilter(opt.key)}
+                onClick={() => {
+                  setActiveFilter(opt.key);
+                  setExpanded(false);
+                }}
               >
                 {opt.label} ({opt.count})
               </button>
@@ -178,6 +219,18 @@ export function VideoShowcasePlayer({ videos, notice, enableFilters = false }: P
           );
         })}
       </div>
+
+      {shouldCollapse ? (
+        <div style={{ marginTop: "20px", display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            className="btn btn--secondary btn--md"
+            onClick={() => setExpanded(true)}
+          >
+            <span>Show all {filteredVideos.length} videos in this view</span>
+          </button>
+        </div>
+      ) : null}
 
       {notice ? (
         <p className="notice notice--wide" style={{ marginTop: "18px" }}>

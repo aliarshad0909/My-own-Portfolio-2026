@@ -9,10 +9,9 @@ import {
   CREATOR_LIBRARY_PATH,
   OCULUS_SOUNDS,
 } from "@/lib/creator-library";
-import { APPROVED_PUBLIC_VIDEOS, CREATIVE_SHOWCASE_VIDEOS } from "@/lib/creative-videos";
+import { APPROVED_PUBLIC_VIDEOS } from "@/lib/creative-videos";
 import { GPU_TOPIC_PAGES } from "@/lib/gpu-compute";
 import { SERVICE_OPTIONS } from "@/lib/inquiry";
-import { INTERVIEW_FEATURE } from "@/lib/interview-feature";
 import { PROJECTS, caseStudies, hasDedicatedCaseStudy, isIndexable as isProjectIndexable, projectHref } from "@/lib/projects";
 import { isKnownRoute } from "@/lib/seo/routes";
 import {
@@ -29,7 +28,9 @@ import {
   INDEXABLE_SOURCING_PRODUCTS,
   MASTER_CATALOG_PDF_PATH,
   SOURCING_CATALOG_INDEX,
+  SOURCING_CATALOG_INDEX_PUBLIC_URL,
   SOURCING_CATALOG_PATH,
+  SOURCING_CATALOG_STATS,
 } from "@/lib/sourcing-catalog";
 import { evaluateGpuQuoteScope } from "@/lib/tools/gpu-estimator";
 import { landedCost } from "@/lib/tools/landed-cost";
@@ -219,8 +220,8 @@ describe("New Service Hubs, Routes & Privacy Truthfulness", () => {
     assert.ok(statSync(pdfFull).size < 1_000_000, "lookbook PDF should stay lightweight (<1 MB)");
   });
 
-  it("publishes all 14 authorized portfolio and studio videos, Meet Ali personal intro, and 3 ElevenLabs audio cues on disk", () => {
-    assert.equal(APPROVED_PUBLIC_VIDEOS.length, 14, "expected 14 published videos (8 authorized portfolio edits + 6 studio intro/narrative/motion demos)");
+  it("publishes 13 authorized portfolio and studio videos, 3 ElevenLabs audio cues, and removes public Meet Ali intro assets", () => {
+    assert.equal(APPROVED_PUBLIC_VIDEOS.length, 13, "expected 13 published videos (8 authorized portfolio edits + 5 studio narrative/motion demos)");
     assert.equal(
       APPROVED_PUBLIC_VIDEOS.filter((v) => v.workType === "Authorized Portfolio Edit").length,
       8,
@@ -228,14 +229,17 @@ describe("New Service Hubs, Routes & Privacy Truthfulness", () => {
     );
     assert.equal(
       APPROVED_PUBLIC_VIDEOS.filter((v) => v.workType === "Studio Motion Demo").length,
-      6,
-      "expected 6 studio-authored intro, narrative and motion demos",
+      5,
+      "expected 5 studio-authored narrative and motion demos",
     );
-    assert.equal(INTERVIEW_FEATURE.status, "ready", "Meet Ali personal studio intro should be live");
-    assert.ok(existsSync(path.join(process.cwd(), "public", INTERVIEW_FEATURE.videoSrc)), "missing Meet Ali web MP4");
-    assert.ok(existsSync(path.join(process.cwd(), "public", INTERVIEW_FEATURE.posterSrc)), "missing Meet Ali poster WebP");
-    assert.ok(existsSync(path.join(process.cwd(), "public", INTERVIEW_FEATURE.captionsSrc)), "missing Meet Ali WebVTT captions");
-    assert.ok(INTERVIEW_FEATURE.transcript.startsWith("I'm Ali Arshad."), "Meet Ali verbatim transcript must be populated");
+    assert.equal(
+      APPROVED_PUBLIC_VIDEOS.some((v) => /meet-ali/i.test(v.id) || /meet-ali/i.test(v.src)),
+      false,
+      "Meet Ali personal intro must not be published on the public site",
+    );
+    assert.equal(existsSync(path.join(process.cwd(), "public/videos/meet-ali-interview.mp4")), false, "Meet Ali web MP4 must be removed from public/");
+    assert.equal(existsSync(path.join(process.cwd(), "public/videos/meet-ali-interview.vtt")), false, "Meet Ali captions must be removed from public/");
+    assert.equal(existsSync(path.join(process.cwd(), "public/images/videos/meet-ali-interview-poster.webp")), false, "Meet Ali poster must be removed from public/");
     for (const v of APPROVED_PUBLIC_VIDEOS) {
       assert.ok(existsSync(path.join(process.cwd(), "public", v.src)), `missing video asset: ${v.src}`);
       assert.ok(existsSync(path.join(process.cwd(), "public", v.poster)), `missing video poster: ${v.poster}`);
@@ -289,6 +293,17 @@ describe("New Service Hubs, Routes & Privacy Truthfulness", () => {
   it("ships complete 1,436-model Product Sourcing Catalogue across 7 categories with Master PDF, individual PDFs, and zero privacy leaks", () => {
     assert.equal(ALL_SOURCING_PRODUCTS.length, 1436, "expected 1,436 deduplicated sourcing products/series");
     assert.equal(SOURCING_CATALOG_INDEX.length, 1436, "client search index must match full catalog count");
+    assert.equal(SOURCING_CATALOG_STATS.totalUniqueProducts, ALL_SOURCING_PRODUCTS.length, "client-safe stats must match full catalog count");
+    assert.equal(SOURCING_CATALOG_STATS.withSpecSheet, INDEXABLE_SOURCING_PRODUCTS.length, "client-safe spec count must match indexable products");
+    assert.equal(
+      SOURCING_CATALOG_STATS.totalVariantCodes,
+      ALL_SOURCING_PRODUCTS.reduce((acc, p) => acc + p.variantCodes.length, 0),
+      "client-safe variant count must match full catalog",
+    );
+    assert.ok(
+      existsSync(path.join(process.cwd(), "public", SOURCING_CATALOG_INDEX_PUBLIC_URL)),
+      "public lazy-fetched catalog index JSON must exist",
+    );
     assert.ok(INDEXABLE_SOURCING_PRODUCTS.length >= 900, "expected spec-documented catalog pages (incl. apparel) to be indexable");
     assert.equal(isKnownRoute(SOURCING_CATALOG_PATH), true);
 

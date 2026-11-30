@@ -619,9 +619,9 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
       },
       {
         kind: "Service",
-        title: "RTX GPU Compute Rental",
-        description: "Consultation-led RTX server access for AI inference tests, evaluation sweeps, and model experiments.",
-        href: "/services/gpu-compute",
+        title: "Business Dashboards & Analytics",
+        description: "Operational dashboards and audit trails that give your team clear visibility into agent hand-offs and outcomes.",
+        href: "/services/business-dashboards",
       },
     ],
     cta: {
@@ -824,10 +824,10 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
         href: "/industries/logistics",
       },
       {
-        sector: "Importers & Private Label",
-        title: "Commerce connected to landed-cost & sourcing",
-        detail: "Pair storefront margin visibility with real supplier landed-cost tooling.",
-        href: "/services/global-sourcing",
+        sector: "Operations-Led Brands",
+        title: "Storefronts tied directly to inventory ledgers",
+        detail: "Pair storefront margin visibility with real-time operational reporting and reorder alerts.",
+        href: "/services/business-dashboards",
       },
     ],
     demoHeading: "Complete demonstration: Tessera Clayworks storefront",
@@ -1192,9 +1192,9 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
       },
       {
         kind: "Service",
-        title: "Global Sourcing Coordination",
-        description: "Pair inventory visibility with landed-cost and supplier comparison tooling.",
-        href: "/services/global-sourcing",
+        title: "Ecommerce Development",
+        description: "Connect live inventory ledgers and margin analytics directly to a custom Next.js storefront.",
+        href: "/services/ecommerce-development",
       },
     ],
     cta: {
@@ -1754,9 +1754,9 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
       },
       {
         kind: "Service",
-        title: "Business Dashboards",
-        description: "Build custom inventory ledgers and purchasing visibility on top of your sourcing workflow.",
-        href: "/services/business-dashboards",
+        title: "Product Sourcing & 1,436-Model Catalogue",
+        description: "Search our full deduplicated OEM reference directory with individual downloadable PDFs and sourcing guides.",
+        href: "/services/product-sourcing",
       },
       {
         kind: "Service",
@@ -1788,7 +1788,7 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
       darkDiagram: true,
     },
     scopeNotice:
-      "Transparency note: All 14 playable videos (8 authorized portfolio & client video edits with preserved credits plus 6 first-party studio introduction, narrative, and motion demos) and 3 transcribed ElevenLabs voiceover samples are embedded below (lazy-loaded with WebP posters and WebVTT captions), kept distinct from the verified ffmpeg web-video pipeline (28 tests) and scripted Blender/bpy scene builder (20 tests).",
+      "Transparency note: All 13 playable videos (8 authorized portfolio & client video edits with preserved credits plus 5 first-party studio narrative and motion demos) and 3 transcribed ElevenLabs voiceover samples are embedded below (lazy-loaded with WebP posters and WebVTT captions), kept distinct from the verified ffmpeg web-video pipeline (28 tests) and scripted Blender/bpy scene builder (20 tests).",
     facts: [
       { label: "Video & motion", value: "Short-form edits, motion & social ads" },
       { label: "3D pipeline", value: "Reproducible Blender / Python scenes" },
@@ -2038,11 +2038,11 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
     demoLead:
       "The playable Studio Motion Demos above show finished motion output. Separately, the engineering case study below documents the automated ffmpeg/ffprobe encoding CLI (28 tests) used to prepare fast web and social video deliverables.",
     pendingMedia: {
-      heading: "External client footage & 3D renders status",
+      heading: "Media provenance & 3D render note",
       lines: [
-        "Three Studio Motion Demos authored directly by Ali Arshad are playable above with lazy-loaded WebP posters.",
-        "External client video edits are kept private until explicit written client and talent display permission is confirmed — never published without clearance.",
-        "The scripted Blender/bpy scene builder (20 tests) is ready for per-engagement renders; finished Cycles renders will be added once generated.",
+        "Eight authorized portfolio and client video edits plus five first-party studio narrative/motion demos (13 clips total) are playable above with lazy-loaded WebP posters and WebVTT captions.",
+        "Three transcribed ElevenLabs voiceover samples and four studio-created visual demonstrations are clearly separated and labelled by provenance.",
+        "The scripted Blender/bpy scene builder (20 tests) is ready for per-engagement renders; bespoke 3D product turntables are rendered to spec per client brief.",
       ],
     },
     processHeading: "How a creative production engagement runs",
@@ -2082,9 +2082,9 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
       },
       {
         kind: "Service",
-        title: "Ecommerce Development",
-        description: "Embed fast-loading product video and campaign visuals into a custom storefront.",
-        href: "/services/ecommerce-development",
+        title: "Social Media Setup & Management",
+        description: "Turn short-form Reels edits and brand visuals into a cohesive Instagram launch grid and publishing rhythm.",
+        href: "/services/social-media-management",
       },
       {
         kind: "Guide",

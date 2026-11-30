@@ -11,9 +11,9 @@ import { pageMetadata } from "@/lib/seo";
 import { blogListSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Studio Blog: Engineering Build Logs, AI Notes & Creative Workflows",
+  title: "Studio Blog: Engineering, AI & Sourcing Dispatches",
   description:
-    "Original dispatches from Ali Arshad Personal Studio covering AI developments, TypeScript & PostgreSQL build logs, n8n workflows, WCAG design systems, browser games, and transparent client delivery.",
+    "Original build logs and technical notes from Ali Arshad covering TypeScript apps, n8n workflows, AI agents, product sourcing, and Blender pipelines.",
   path: "/blog",
 });
 

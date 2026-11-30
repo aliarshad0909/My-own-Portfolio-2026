@@ -43,7 +43,7 @@ export default function ProductsDirectoryPage() {
         text="Every product in this directory can serve as an architectural reference for a custom-built platform scoped to your exact business operations."
         button="Discuss Your Software Build"
         secondaryHref="/tools"
-        secondaryLabel="Open 10 Business Calculators"
+        secondaryLabel="Open 12 Business Calculators"
       />
     </>
   );

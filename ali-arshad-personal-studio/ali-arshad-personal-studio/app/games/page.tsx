@@ -82,19 +82,19 @@ export default function GamesIndexPage() {
           </div>
           <ul className="hub-card-grid">
             <li>
-              <Link href="/services" className="hub-link-card">
+              <Link href="/services" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Services</span>
                 <span className="hub-link-card__title">
-                  <span>All 6 studio services &amp; 26 niches</span>
+                  <span>Explore Studio Services</span>
                   <Icon name="arrow-up-right" size={16} />
                 </span>
                 <span className="hub-link-card__desc">
-                  Web engineering, n8n workflow automation, AI agents, dashboards, branding, and creative production.
+                  Product sourcing, custom software &amp; automation, creative production, and quote-led GPU compute.
                 </span>
               </Link>
             </li>
             <li>
-              <Link href="/work" className="hub-link-card">
+              <Link href="/work" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Portfolio</span>
                 <span className="hub-link-card__title">
                   <span>Curated Portfolio across 7 Collections</span>
@@ -106,7 +106,7 @@ export default function GamesIndexPage() {
               </Link>
             </li>
             <li>
-              <Link href="/blog/building-20-browser-games-typescript" className="hub-link-card">
+              <Link href="/blog/building-20-browser-games-typescript" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Build log</span>
                 <span className="hub-link-card__title">
                   <span>Read the 20-game engineering build log</span>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { CreatorLibraryBrowser } from "@/components/creator-library/CreatorLibraryBrowser";
 import { ContactCTA } from "@/components/sections/ContactCTA";
@@ -15,13 +14,12 @@ import {
   CREATOR_LIBRARY_PATH,
   CREATOR_LIBRARY_STATS,
 } from "@/lib/creator-library";
-import { INTERVIEW_FEATURE } from "@/lib/interview-feature";
 import { pageMetadata } from "@/lib/seo";
 import { siteBaseUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Creator Resource Library — Free Blender Scenes, AE Templates & 508 SFX",
-  description: `Browse and download ${CREATOR_LIBRARY_STATS.totalResources} curated creator resources — Blender 3D scenes & CC0 models, After Effects & Premiere templates, transitions, all ${CREATOR_LIBRARY_STATS.totalOculusSounds} Oculus Audio Pack 01 sound effects (CC BY 4.0), lossless voiceover cues, and starter packs.`,
+  title: "Creator Resource Library — 46 Free Packs & 508 SFX",
+  description: `Download ${CREATOR_LIBRARY_STATS.totalResources} verified creator packs — Blender scenes, After Effects & Premiere templates, transitions, ${CREATOR_LIBRARY_STATS.totalOculusSounds} Oculus SFX (CC BY 4.0), and studio originals.`,
   path: CREATOR_LIBRARY_PATH,
 });
 
@@ -57,7 +55,7 @@ export default function CreatorLibraryPage() {
             Creator <span className="accent">Resource Library</span>
           </>
         }
-        lead={`Free, verified downloads for video editors, motion designers, and 3D artists — spanning Blender splash & CC0 scenes, After Effects & Premiere templates, transitions, all ${CREATOR_LIBRARY_STATS.totalOculusSounds} Oculus Audio Pack 01 sound effects, voiceover cues, stock plates, and an all-in-one editing starter library.`}
+        lead={`Free, verified downloads for video editors, motion designers, and 3D artists — clearly separating Ali Arshad Studio originals from curated third-party Blender scenes, After Effects & Premiere templates, transitions, and all ${CREATOR_LIBRARY_STATS.totalOculusSounds} Oculus Audio Pack 01 sound effects.`}
       >
         <div className="hero__actions">
           <a href="#browse-library" className="btn btn--primary btn--md">
@@ -68,10 +66,7 @@ export default function CreatorLibraryPage() {
             Video &amp; Motion Services
           </ButtonLink>
           <ButtonLink href="/services/creative-production#motion-examples" variant="secondary" icon={null}>
-            Watch 14 Portfolio Videos
-          </ButtonLink>
-          <ButtonLink href={`/about#${INTERVIEW_FEATURE.anchorId}`} variant="secondary" icon={null}>
-            Meet Ali ({INTERVIEW_FEATURE.durationLabel})
+            Watch 13 Portfolio Videos
           </ButtonLink>
         </div>
       </PageHero>
@@ -113,10 +108,9 @@ export default function CreatorLibraryPage() {
           <Icon name="alert" size={18} />
           <span>
             <strong>Curated library &amp; creator attribution notice:</strong> This hub is curated and hosted by{" "}
-            <strong>Ali Arshad Personal Studio</strong>, but third-party assets (including Oculus Audio Pack 01 by Oculus VR, LLC under CC BY 4.0,
-            Poly Haven CC0 3D models, Graphic Foundry CC0 After Effects files, Blender Foundation / Erindale Woodford scenes, Mixkit templates, and
-            editorial photography) are <strong>not claimed as Ali Arshad&rsquo;s original creations</strong>. Original creator credits, intact project
-            files, and license files are preserved on every resource page.
+            <strong>Ali Arshad Personal Studio</strong>, clearly separating Ali&rsquo;s own studio originals from third-party assets (including Oculus
+            Audio Pack 01 by Oculus VR, LLC under CC BY 4.0, Poly Haven CC0 3D models, Graphic Foundry CC0 After Effects files, Blender Foundation /
+            Erindale Woodford scenes, Mixkit templates, and editorial photography). Third-party files are <strong>never claimed as Ali&rsquo;s original creations</strong>; original creator credits and licenses stay intact on every item.
           </span>
         </p>
       </section>
@@ -126,11 +120,10 @@ export default function CreatorLibraryPage() {
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">Search, preview &amp; download</p>
             <h2 className="section-title section-title--sm" id="browse-library-title">
-              Filter by category, software format, or creator source
+              Filter by source origin, category, or software format
             </h2>
             <p className="section-sub">
-              Every card links to a dedicated detail page with full SHA-256 verification, verified compatibility notes, original creator credit,
-              included file breakdown, and a direct intact download.
+              Every card links to a dedicated detail page with SHA-256 verification, verified compatibility notes, original creator credit, included file breakdown, and a direct download.
             </p>
           </div>
 
@@ -164,59 +157,7 @@ export default function CreatorLibraryPage() {
         </div>
       </section>
 
-      {/* Featured First-Party Studio Work: Meet Ali Personal Intro */}
-      <section className="section section--tight" aria-labelledby="library-meet-ali-title">
-        <div className="container">
-          <div className="panel meet-ali-teaser">
-            <Link
-              href={`/about#${INTERVIEW_FEATURE.anchorId}`}
-              className="meet-ali-teaser__media"
-              aria-label={`Watch ${INTERVIEW_FEATURE.title}`}
-            >
-              <Image
-                src={INTERVIEW_FEATURE.posterSrc}
-                alt={INTERVIEW_FEATURE.posterAlt}
-                width={1280}
-                height={720}
-                loading="eager"
-                unoptimized
-                sizes="(min-width: 768px) 168px, 148px"
-                className="meet-ali-teaser__img"
-              />
-              <span className="meet-ali-teaser__play" aria-hidden="true">
-                <Icon name="play" size={16} />
-              </span>
-            </Link>
-            <div className="meet-ali-teaser__copy">
-              <div className="meet-ali-teaser__meta">
-                <span className="eyebrow eyebrow--plain" style={{ marginBottom: 0 }}>
-                  First-Party Studio Showcase
-                </span>
-                <span className="badge badge--verified">{INTERVIEW_FEATURE.durationLabel} · 1080p HD</span>
-              </div>
-              <h2 className="card-title" id="library-meet-ali-title">
-                {INTERVIEW_FEATURE.title}
-              </h2>
-              <p className="fine-print">
-                See Ali&rsquo;s own Premiere Pro, After Effects, and motion graphics showcase introducing the personal studio behind this library —
-                complete with verbatim English captions and transcript.
-              </p>
-            </div>
-            <div className="meet-ali-teaser__actions">
-              <Link href={`/about#${INTERVIEW_FEATURE.anchorId}`} className="btn btn--primary btn--sm">
-                <span>Watch on About</span>
-                <Icon name="play" size={14} className="btn__icon" />
-              </Link>
-              <Link href="/services/creative-production#motion-examples" className="arrow-link meet-ali-teaser__about">
-                <span>All 14 portfolio videos</span>
-                <Icon name="arrow-up-right" size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Natural Connection to Studio Services */}
+      {/* Natural Connection to Creative Studio Services */}
       <section className="section section--tight" aria-labelledby="library-services-title">
         <div className="container">
           <div className="section-head">
@@ -228,7 +169,7 @@ export default function CreatorLibraryPage() {
 
           <ul className="hub-card-grid">
             <li>
-              <Link href="/services/creative-production/video-editing" className="hub-link-card">
+              <Link href="/services/creative-production/video-editing" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Video Editing</span>
                 <span className="hub-link-card__title">
                   <span>Brand &amp; Creator Video Editing</span>
@@ -240,7 +181,7 @@ export default function CreatorLibraryPage() {
               </Link>
             </li>
             <li>
-              <Link href="/services/creative-production/motion" className="hub-link-card">
+              <Link href="/services/creative-production/motion" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Motion Graphics</span>
                 <span className="hub-link-card__title">
                   <span>Custom Motion Graphics &amp; Explainers</span>
@@ -252,26 +193,14 @@ export default function CreatorLibraryPage() {
               </Link>
             </li>
             <li>
-              <Link href="/services/creative-production" className="hub-link-card">
+              <Link href="/services/creative-production" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Creative Production Hub</span>
                 <span className="hub-link-card__title">
-                  <span>14 Playable Videos, 3 VO Cues &amp; 4 Visual Demos</span>
+                  <span>13 Playable Videos, 3 VO Cues &amp; 4 Visual Demos</span>
                   <Icon name="arrow-up-right" size={16} />
                 </span>
                 <span className="hub-link-card__desc">
-                  Inspect Ali&rsquo;s personal studio intro, finished client edits, studio motion reels, Photoshop retouching, Illustrator vectors, and 3D concepts.
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/gpu-compute" className="hub-link-card">
-                <span className="hub-link-card__kind">GPU &amp; Render Compute</span>
-                <span className="hub-link-card__title">
-                  <span>Quote-Led Single-Host Blender &amp; Linux Compute</span>
-                  <Icon name="arrow-up-right" size={16} />
-                </span>
-                <span className="hub-link-card__desc">
-                  Need dedicated workstation compute to render heavy Blender scenes or batch ffmpeg encodes? Request a scoped quote.
+                  Inspect cleared portfolio video edits, studio motion reels, Photoshop retouching, Illustrator vectors, and 3D concepts.
                 </span>
               </Link>
             </li>

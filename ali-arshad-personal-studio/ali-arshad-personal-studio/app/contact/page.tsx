@@ -149,7 +149,7 @@ export default function ContactPage() {
                     <small>Capabilities</small>
                     <em className="contact__inline-links" style={{ fontStyle: "normal" }}>
                       <Link href="/services">{SERVICES.length} studio areas</Link> +{" "}
-                      <Link href={GPU_COMPUTE_PATH}>RTX GPU compute consultation</Link>
+                      <Link href={GPU_COMPUTE_PATH}>small-scale GPU &amp; Linux compute</Link>
                     </em>
                   </span>
                 </li>

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { createPortal } from "react-dom";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Icon } from "@/components/ui/Icon";
-import { MOBILE_SECONDARY_ITEMS, NAV_ITEMS, SITE } from "@/lib/site";
+import { MOBILE_FUNNEL_ITEMS, MOBILE_SECONDARY_ITEMS, SITE } from "@/lib/site";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -129,13 +129,17 @@ export function MobileMenu({ open, onClose, isActive, returnFocusTo }: Props) {
           </button>
         </div>
         <nav aria-label="Mobile">
+          <p className="mobile-menu__sublabel" style={{ marginTop: 0 }}>
+            Service Funnels &amp; Library
+          </p>
           <ul className="mobile-menu__list">
-            {NAV_ITEMS.map((item) => {
+            {MOBILE_FUNNEL_ITEMS.map((item) => {
               const active = isActive(item.href);
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className={`mobile-menu__link ${active ? "is-active" : ""}`.trim()}
                     aria-current={active ? "page" : undefined}
                     onClick={() => close(false)}
@@ -147,7 +151,7 @@ export function MobileMenu({ open, onClose, isActive, returnFocusTo }: Props) {
               );
             })}
           </ul>
-          <p className="mobile-menu__sublabel">More</p>
+          <p className="mobile-menu__sublabel">Explore &amp; Studio</p>
           <ul className="mobile-menu__sublist">
             {MOBILE_SECONDARY_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -155,6 +159,7 @@ export function MobileMenu({ open, onClose, isActive, returnFocusTo }: Props) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className={`mobile-menu__sublink ${active ? "is-active" : ""}`.trim()}
                     aria-current={active ? "page" : undefined}
                     onClick={() => close(false)}

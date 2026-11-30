@@ -328,7 +328,7 @@ export const FICTIONAL_DEMO_PROFILES: FictionalCustomerProfile[] = [
     sampleProblem:
       "In this fictional remote-only SaaS scenario (no physical stores or offices), a distributed 18-person product team faces repetitive policy/docs support tickets and wants grounded self-serve Q&A plus occasional batch AI model evaluation without full-time ML hires.",
     illustrativeApproach:
-      "Deploy a policy-grounded BM25 retrieval support agent with human escalation, a deterministic voice/chat qualification flow, and consultation-scoped RTX GPU evaluation windows.",
+      "Deploy a policy-grounded BM25 retrieval support agent with human escalation, a deterministic voice/chat qualification flow, and consultation-scoped single-host GPU evaluation windows.",
     scenarioOverview: [
       "Northstar Cloud Ops is a completely fictional 100% remote B2B software startup with zero physical offices or storefronts, created to demonstrate grounded AI support, safe agent evaluation, and remote product engineering.",
       "In this imagined operating model, distributed teammates across US time zones manage growing documentation support volume and want trustworthy, citation-backed self-serve answers that never hallucinate billing or SLA exceptions.",
@@ -343,12 +343,12 @@ export const FICTIONAL_DEMO_PROFILES: FictionalCustomerProfile[] = [
     relatedServices: [
       { title: "AI Agent Development", href: "/services/ai-agents", note: "Grounded support, sales intake, and retrieval assistants with escalation guardrails." },
       { title: "Knowledge-Base & RAG Assistants", href: "/services/ai-agents/rag", note: "Citation-backed answers with deterministic abstention floors." },
-      { title: "RTX GPU Compute Consultation", href: "/services/gpu-compute", note: "Consultation-led burst compute for evaluation and inference testing." },
+      { title: "Small-Scale GPU & Linux Compute", href: "/services/gpu-compute", note: "Quote-led single-host compute for bounded evaluation and inference testing." },
     ],
     pairedExamples: [
       { title: "Tideline Knowledge-Base Support Agent", href: "/case-studies/tideline-support-agent", buildLabel: "Locally Tested Demo" },
       { title: "Kestrel Voice Qualification Agent", href: "/case-studies/kestrel-voice-sales-agent", buildLabel: "Locally Tested Demo" },
-      { title: "RTX GPU Compute Consultation", href: "/services/gpu-compute", buildLabel: "Consultation Service" },
+      { title: "Small-Scale GPU & Linux Compute", href: "/services/gpu-compute", buildLabel: "Consultation Service" },
     ],
     fitServiceSlugs: ["ai-agents", "web-development", "gpu-compute"],
     mapMarkers: [

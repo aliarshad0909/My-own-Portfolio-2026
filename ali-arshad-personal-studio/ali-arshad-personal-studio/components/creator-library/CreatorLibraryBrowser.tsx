@@ -11,11 +11,13 @@ import {
   type CreatorLibraryItem,
 } from "@/lib/creator-library";
 
+const PAGE_SIZE = 12;
+
 type Props = {
   items: readonly CreatorLibraryItem[];
 };
 
-type OriginFilter = "all" | "third-party" | "studio";
+type OriginFilter = "all" | "studio" | "third-party";
 type SortKey = "featured" | "smallest" | "largest" | "az";
 
 export function CreatorLibraryBrowser({ items }: Props) {
@@ -23,6 +25,13 @@ export function CreatorLibraryBrowser({ items }: Props) {
   const [category, setCategory] = useState<"all" | CreatorLibraryCategory>("all");
   const [origin, setOrigin] = useState<OriginFilter>("all");
   const [sort, setSort] = useState<SortKey>("featured");
+  const [page, setPage] = useState(1);
+
+  const originCounts = useMemo(() => {
+    const studio = items.filter((i) => !i.isThirdParty).length;
+    const thirdParty = items.length - studio;
+    return { all: items.length, studio, thirdParty };
+  }, [items]);
 
   const categoryCounts = useMemo(() => {
     const map: Record<string, number> = { all: items.length };
@@ -61,9 +70,61 @@ export function CreatorLibraryBrowser({ items }: Props) {
     return list;
   }, [items, query, category, origin, sort]);
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  const resetAll = () => {
+    setQuery("");
+    setCategory("all");
+    setOrigin("all");
+    setSort("featured");
+    setPage(1);
+  };
+
   return (
     <div className="clib-browser">
       <div className="panel clib-controls">
+        {/* Prominent Source Provenance Tabs */}
+        <div className="clib-pills" role="tablist" aria-label="Filter library by source provenance">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={origin === "all"}
+            className={`location-pill ${origin === "all" ? "location-pill--all" : ""}`.trim()}
+            onClick={() => {
+              setOrigin("all");
+              setPage(1);
+            }}
+          >
+            All Resources ({originCounts.all})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={origin === "studio"}
+            className={`location-pill ${origin === "studio" ? "location-pill--all" : ""}`.trim()}
+            onClick={() => {
+              setOrigin("studio");
+              setPage(1);
+            }}
+          >
+            Ali Arshad Studio Originals ({originCounts.studio})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={origin === "third-party"}
+            className={`location-pill ${origin === "third-party" ? "location-pill--all" : ""}`.trim()}
+            onClick={() => {
+              setOrigin("third-party");
+              setPage(1);
+            }}
+          >
+            Curated Third-Party Packs ({originCounts.thirdParty})
+          </button>
+        </div>
+
         <div className="clib-controls__row">
           <div className="clib-search">
             <label htmlFor="clib-search-input" className="visually-hidden">
@@ -73,7 +134,10 @@ export function CreatorLibraryBrowser({ items }: Props) {
               id="clib-search-input"
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
               placeholder="Search Blender, After Effects, transitions, Oculus SFX, WAV, CC0, Mixkit..."
               className="clib-input"
             />
@@ -81,24 +145,13 @@ export function CreatorLibraryBrowser({ items }: Props) {
 
           <div className="clib-selects">
             <label className="clib-select-wrap">
-              <span className="visually-hidden">Filter by origin</span>
-              <select
-                value={origin}
-                onChange={(e) => setOrigin(e.target.value as OriginFilter)}
-                className="clib-select"
-                aria-label="Filter by asset origin"
-              >
-                <option value="all">All Sources ({items.length})</option>
-                <option value="third-party">Curated Third-Party Assets</option>
-                <option value="studio">Ali Arshad Studio Originals</option>
-              </select>
-            </label>
-
-            <label className="clib-select-wrap">
               <span className="visually-hidden">Sort resources</span>
               <select
                 value={sort}
-                onChange={(e) => setSort(e.target.value as SortKey)}
+                onChange={(e) => {
+                  setSort(e.target.value as SortKey);
+                  setPage(1);
+                }}
                 className="clib-select"
                 aria-label="Sort resources"
               >
@@ -117,7 +170,10 @@ export function CreatorLibraryBrowser({ items }: Props) {
             role="tab"
             aria-selected={category === "all"}
             className={`location-pill ${category === "all" ? "location-pill--all" : ""}`.trim()}
-            onClick={() => setCategory("all")}
+            onClick={() => {
+              setCategory("all");
+              setPage(1);
+            }}
           >
             All Categories ({categoryCounts.all})
           </button>
@@ -128,7 +184,10 @@ export function CreatorLibraryBrowser({ items }: Props) {
               role="tab"
               aria-selected={category === cat}
               className={`location-pill ${category === cat ? "location-pill--all" : ""}`.trim()}
-              onClick={() => setCategory(cat)}
+              onClick={() => {
+                setCategory(cat);
+                setPage(1);
+              }}
             >
               {cat} ({categoryCounts[cat] ?? 0})
             </button>
@@ -136,103 +195,125 @@ export function CreatorLibraryBrowser({ items }: Props) {
         </div>
 
         <div className="clib-results-bar">
-          <p className="fine-print">
-            Showing <strong>{filtered.length}</strong> of {items.length} downloadable resource packages
+          <p className="fine-print" role="status" aria-live="polite">
+            Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> matching resource packages
+            {totalPages > 1 ? ` (Page ${safePage} of ${totalPages})` : ""}
             {query.trim() ? ` matching “${query.trim()}”` : ""}.
           </p>
           {query || category !== "all" || origin !== "all" ? (
-            <button
-              type="button"
-              className="clib-reset"
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-                setOrigin("all");
-                setSort("featured");
-              }}
-            >
+            <button type="button" className="clib-reset" onClick={resetAll}>
               Clear filters
             </button>
           ) : null}
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {pageItems.length === 0 ? (
         <div className="empty-state" style={{ marginTop: "20px" }}>
           <h3 className="empty-state__title">No resources match that filter</h3>
           <p>Try broadening your keyword (for example “Blender”, “Premiere”, “Oculus”, or “CC0”) or reset filters.</p>
           <div className="empty-state__actions">
-            <button
-              type="button"
-              className="btn btn--secondary btn--sm"
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-                setOrigin("all");
-              }}
-            >
+            <button type="button" className="btn btn--secondary btn--sm" onClick={resetAll}>
               Reset all filters
             </button>
           </div>
         </div>
       ) : (
-        <div className="card-grid card-grid--3 clib-grid">
-          {filtered.map((item) => (
-            <article key={item.slug} className="panel clib-card">
-              <ResourcePreviewMedia item={item} mode="card" />
+        <>
+          <div className="card-grid card-grid--3 clib-grid">
+            {pageItems.map((item) => (
+              <article key={item.slug} className="panel clib-card">
+                <ResourcePreviewMedia item={item} mode="card" />
 
-              <div className="clib-card__body">
-                <div className="clib-card__top">
-                  <span className="clib-card__cat">{item.category}</span>
-                  <span className={`badge ${item.isThirdParty ? "badge--concept" : "badge--demo"}`}>
-                    {item.isThirdParty ? "Curated Third-Party" : "Studio Original"}
-                  </span>
+                <div className="clib-card__body">
+                  <div className="clib-card__top">
+                    <span className="clib-card__cat">{item.category}</span>
+                    <span className={`badge ${item.isThirdParty ? "badge--concept" : "badge--demo"}`}>
+                      {item.isThirdParty ? "Curated Third-Party" : "Studio Original"}
+                    </span>
+                  </div>
+
+                  <h3 className="card-title clib-card__title">
+                    <Link href={`${CREATOR_LIBRARY_PATH}/${item.slug}`} prefetch={false}>
+                      {item.title}
+                    </Link>
+                  </h3>
+
+                  <p className="clib-card__summary">{item.summary}</p>
+
+                  <dl className="clib-card__specs">
+                    <div>
+                      <dt>Format</dt>
+                      <dd>{item.fileFormat}</dd>
+                    </div>
+                    <div>
+                      <dt>Size</dt>
+                      <dd>{item.sizeLabel}</dd>
+                    </div>
+                    <div>
+                      <dt>Creator / Source</dt>
+                      <dd>{item.creatorCredit}</dd>
+                    </div>
+                    <div>
+                      <dt>License</dt>
+                      <dd>{item.licenseLabel}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="clib-card__actions">
+                    <a
+                      href={item.downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={item.downloadFilename}
+                      className="btn btn--primary btn--sm"
+                    >
+                      <span>Download ({item.sizeLabel})</span>
+                      <Icon name="arrow-up-right" size={14} className="btn__icon" />
+                    </a>
+                    <Link
+                      href={`${CREATOR_LIBRARY_PATH}/${item.slug}`}
+                      prefetch={false}
+                      className="btn btn--secondary btn--sm"
+                    >
+                      <span>Details</span>
+                    </Link>
+                  </div>
                 </div>
+              </article>
+            ))}
+          </div>
 
-                <h3 className="card-title clib-card__title">
-                  <Link href={`${CREATOR_LIBRARY_PATH}/${item.slug}`}>{item.title}</Link>
-                </h3>
-
-                <p className="clib-card__summary">{item.summary}</p>
-
-                <dl className="clib-card__specs">
-                  <div>
-                    <dt>Format</dt>
-                    <dd>{item.fileFormat}</dd>
-                  </div>
-                  <div>
-                    <dt>Size</dt>
-                    <dd>{item.sizeLabel}</dd>
-                  </div>
-                  <div>
-                    <dt>Creator / Source</dt>
-                    <dd>{item.creatorCredit}</dd>
-                  </div>
-                  <div>
-                    <dt>License</dt>
-                    <dd>{item.licenseLabel}</dd>
-                  </div>
-                </dl>
-
-                <div className="clib-card__actions">
-                  <a
-                    href={item.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download={item.downloadFilename}
-                    className="btn btn--primary btn--sm"
-                  >
-                    <span>Download ({item.sizeLabel})</span>
-                    <Icon name="arrow-up-right" size={14} className="btn__icon" />
-                  </a>
-                  <Link href={`${CREATOR_LIBRARY_PATH}/${item.slug}`} className="btn btn--secondary btn--sm">
-                    <span>Details</span>
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+          {totalPages > 1 ? (
+            <nav className="catalog-pagination" aria-label="Creator Resource Library pagination">
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                disabled={safePage <= 1}
+                onClick={() => {
+                  setPage((p) => Math.max(1, p - 1));
+                  document.getElementById("browse-library")?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                ← Previous
+              </button>
+              <span className="fine-print">
+                Page <strong>{safePage}</strong> of <strong>{totalPages}</strong> ({filtered.length} packages)
+              </span>
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                disabled={safePage >= totalPages}
+                onClick={() => {
+                  setPage((p) => Math.min(totalPages, p + 1));
+                  document.getElementById("browse-library")?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                Next →
+              </button>
+            </nav>
+          ) : null}
+        </>
       )}
     </div>
   );

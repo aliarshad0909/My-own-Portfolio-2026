@@ -66,7 +66,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     pillarId: "web-development",
     hubTier: "pillar",
     icon: "code",
-    title: "Freelance Web Development Services (Next.js, React, TypeScript)",
+    title: "Web & Application Development (Next.js & React)",
     h1: "Web and application development",
     lead: "Custom websites and web applications built with Next.js, React and TypeScript, by an independent studio that owns the whole build.",
     intent: "For founders and teams who need a real application, not a template — and one point of contact who understands design, code and the business behind it.",
@@ -150,7 +150,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     ],
     projectSlugs: ["inbound-lead-qualification-workflow"],
     relatedTools: ["/tools/automation-roi-calculator"],
-    relatedHubs: ["/services/ai-agents", "/services/business-dashboards", "/services/web-development", "/services/gpu-compute"],
+    relatedHubs: ["/services/ai-agents", "/services/business-dashboards", "/services/web-development"],
     faqs: [
       {
         q: "Why choose n8n rather than Zapier or Make?",
@@ -211,7 +211,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     ],
     projectSlugs: ["tideline-support-agent", "kestrel-voice-sales-agent"],
     relatedTools: [],
-    relatedHubs: ["/services/n8n-automation", "/services/web-development", "/services/gpu-compute"],
+    relatedHubs: ["/services/n8n-automation", "/services/web-development", "/services/business-dashboards"],
     faqs: [
       {
         q: "How do you stop an AI agent from hallucinating policies or prices?",
@@ -325,7 +325,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     ],
     projectSlugs: ["northwind-analytics-dashboard", "meridian-inventory-operations", "stockflow-inventory"],
     relatedTools: [],
-    relatedHubs: ["/services/web-development", "/services/global-sourcing"],
+    relatedHubs: ["/services/web-development", "/services/ecommerce-development", "/services/n8n-automation"],
     faqs: [
       {
         q: "Can you build a dashboard on top of our existing databases or spreadsheets?",
@@ -442,7 +442,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
       "/tools/shipping-cost-calculator",
       "/tools/currency-exchange-calculator",
     ],
-    relatedHubs: ["/services/product-sourcing", "/services/business-dashboards"],
+    relatedHubs: ["/services/product-sourcing", "/services/product-sourcing/catalog"],
     faqs: [
       {
         q: "Are you a licensed customs broker or freight forwarder?",
@@ -474,7 +474,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     pillarId: "creative-production",
     hubTier: "pillar",
     icon: "clapperboard",
-    title: "Creative Production Services: Video Editing, Motion & 3D",
+    title: "Creative Production: Video Editing, Motion & 3D",
     h1: "Creative production",
     lead: "Video editing, motion graphics, social advertising creatives and scripted Blender 3D product visualisation — delivered channel-ready and web-optimised.",
     intent: "For product brands and founders who need clear, brand-consistent visual content without agency turnaround or bloated media files.",
@@ -499,7 +499,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     ],
     projectSlugs: ["motion-production-pipeline"],
     relatedTools: [],
-    relatedHubs: ["/services/branding", "/services/ecommerce-development", "/services/gpu-compute"],
+    relatedHubs: ["/services/branding", "/services/social-media-management"],
     faqs: [
       {
         q: "Can you produce 3D product visuals instead of a physical photo shoot?",

@@ -230,7 +230,7 @@ export default async function SourcingProductDetailPage({
             </h2>
             <ul className="hub-card-grid">
               <li>
-                <Link href={prod.calculatorHref} className="hub-link-card">
+                <Link href={prod.calculatorHref} prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">Planning Calculator</span>
                   <span className="hub-link-card__title">
                     <span>{prod.calculatorLabel}</span>
@@ -242,7 +242,7 @@ export default async function SourcingProductDetailPage({
                 </Link>
               </li>
               <li>
-                <Link href={prod.guideHref} className="hub-link-card">
+                <Link href={prod.guideHref} prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">Sourcing Guide</span>
                   <span className="hub-link-card__title">
                     <span>{prod.guideLabel}</span>
@@ -272,7 +272,7 @@ export default async function SourcingProductDetailPage({
                 </a>
               </li>
               <li>
-                <Link href="/blog/product-sourcing-landed-cost-catalog-checklist" className="hub-link-card">
+                <Link href="/blog/product-sourcing-landed-cost-catalog-checklist" prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">Studio Dispatch</span>
                   <span className="hub-link-card__title">
                     <span>Why Factory Unit Price Misleads Buyers</span>
@@ -295,7 +295,7 @@ export default async function SourcingProductDetailPage({
               <ul className="hub-card-grid">
                 {related.map((rel) => (
                   <li key={rel.slug}>
-                    <Link href={rel.pagePath} className="hub-link-card">
+                    <Link href={rel.pagePath} prefetch={false} className="hub-link-card">
                       <span className="hub-link-card__kind">
                         {rel.modelCode} · {rel.subcategory}
                       </span>

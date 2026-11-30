@@ -33,8 +33,10 @@ type Props = {
  * the slot. The motion-production pipeline in demos/ produces exactly that.
  */
 export function MotionMedia({ still, sources, label, className, playOnHover = false, minWidth }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [canMove, setCanMove] = useState(false);
+  const [inView, setInView] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -51,15 +53,36 @@ export function MotionMedia({ still, sources, label, className, playOnHover = fa
     };
   }, [sources, minWidth]);
 
+  // Defer mounting and downloading the video until the container scrolls near the viewport.
+  useEffect(() => {
+    if (!canMove || inView) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [canMove, inView]);
+
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !canMove || playOnHover) return;
+    if (!video || !canMove || !inView || playOnHover) return;
     // play() returns a promise that rejects when autoplay is blocked.
     const attempt = video.play();
     if (attempt && typeof attempt.catch === "function") attempt.catch(() => setFailed(true));
-  }, [canMove, playOnHover]);
+  }, [canMove, inView, playOnHover]);
 
-  const showVideo = canMove && !failed && sources && sources.length > 0;
+  const showVideo = canMove && inView && !failed && sources && sources.length > 0;
 
   const play = () => {
     const attempt = videoRef.current?.play();
@@ -68,7 +91,7 @@ export function MotionMedia({ still, sources, label, className, playOnHover = fa
   const pause = () => videoRef.current?.pause();
 
   return (
-    <div className={`motion-media ${className ?? ""}`.trim()}>
+    <div ref={containerRef} className={`motion-media ${className ?? ""}`.trim()}>
       <Image src={still.src} alt={still.alt} width={still.width} height={still.height} className="motion-media__still" sizes="(min-width: 1024px) 50vw, 100vw" />
       {showVideo ? (
         <video

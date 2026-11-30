@@ -86,7 +86,7 @@ export function evaluateGpuQuoteScope(raw: GpuQuoteScopeInput): GpuQuoteScopeRes
   }
   if (vramGb > 16) {
     needsReview = true;
-    flags.push(`Requested VRAM (${vramGb} GB) exceeds modest single-card RTX consumer VRAM tiers — verify quantization or cloud alternatives.`);
+    flags.push(`Requested VRAM (${vramGb} GB) exceeds modest single-host consumer GPU VRAM tiers — verify quantization or cloud alternatives.`);
   }
   if (ramGb > 56) {
     needsReview = true;

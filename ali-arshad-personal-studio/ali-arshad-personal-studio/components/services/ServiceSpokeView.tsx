@@ -13,7 +13,6 @@ import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
 import { CLIENT_VIDEO_RIGHTS_NOTICE, videosForCreativeSection } from "@/lib/creative-videos";
-import { locationsForServiceHub } from "@/lib/geo/location-connections";
 import { getProject, projectHref, type Project } from "@/lib/projects";
 import { isIndexable, shouldRender } from "@/lib/seo/publication";
 import { getHubEnrichment } from "@/lib/seo/service-enrichment";
@@ -30,7 +29,6 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
     .map((slug) => getProject(slug))
     .filter((p): p is Project => p !== undefined);
   const siblings = hub.spokes.filter((s) => s.slug !== spoke.slug && shouldRender(s.publicationState));
-  const locationMatches = locationsForServiceHub(hub.slug, 6);
   const hasPublicLiveDemo = projects.some((p) => Boolean(p.liveUrl));
   const proofSummary = hasPublicLiveDemo
     ? "Includes publicly deployed live sandbox demonstration"
@@ -269,30 +267,12 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
       ) : null}
 
       {showStudioVideos ? (
-        <>
-          <AudioShowcasePlayer
-            id="audio-voiceover-samples"
-            section={spoke.slug as "video-editing" | "social-video" | "motion"}
-            surface
-            compact
-          />
-          <section className="section section--tight" aria-label="Creator Resource Library link">
-            <div className="container">
-              <div className="panel home-directory-strip">
-                <div>
-                  <p className="eyebrow eyebrow--plain">Free Creator Downloads</p>
-                  <p className="section-sub" style={{ marginTop: "4px" }}>
-                    Browse 46 curated Blender scenes, After Effects &amp; Premiere templates, transitions, and 508 Oculus sound effects in the Creator Resource Library.
-                  </p>
-                </div>
-                <Link href="/creator-library" className="btn btn--secondary btn--sm">
-                  <span>Browse Creator Library</span>
-                  <Icon name="arrow-up-right" size={14} className="btn__icon" />
-                </Link>
-              </div>
-            </div>
-          </section>
-        </>
+        <AudioShowcasePlayer
+          id="audio-voiceover-samples"
+          section={spoke.slug as "video-editing" | "social-video" | "motion"}
+          surface
+          compact
+        />
       ) : null}
 
       {projects.length > 0 ? (
@@ -379,7 +359,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
           </div>
           <ul className="hub-card-grid">
             <li>
-              <Link href={`/services/${hub.slug}`} className="hub-link-card">
+              <Link href={`/services/${hub.slug}`} prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Parent hub</span>
                 <span className="hub-link-card__title">
                   <span>{hub.h1}</span>
@@ -390,7 +370,7 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
             </li>
             {siblings.slice(0, 5).map((sib) => (
               <li key={sib.slug}>
-                <Link href={`/services/${hub.slug}/${sib.slug}`} className="hub-link-card">
+                <Link href={`/services/${hub.slug}/${sib.slug}`} prefetch={false} className="hub-link-card">
                   <span className="hub-link-card__kind">
                     {isIndexable(sib.publicationState) ? "Specialization" : `Preview (${sib.publicationState})`}
                   </span>
@@ -405,37 +385,6 @@ export function ServiceSpokeView({ hub, spoke }: { hub: ServiceHub; spoke: Servi
           </ul>
         </div>
       </section>
-
-      {locationMatches.states.length > 0 ? (
-        <section className="section section--tight" aria-labelledby="spoke-locations">
-          <div className="container">
-            <div className="panel location-fit-strip">
-              <p className="eyebrow eyebrow--plain">Remote US coverage</p>
-              <h2 className="section-title section-title--sm" id="spoke-locations">
-                Markets where {spoke.h1} fits local operations
-              </h2>
-              <p className="section-sub" style={{ marginTop: "6px" }}>
-                Delivered remotely nationwide with scheduled US time-zone overlap — no physical regional branch offices claimed.
-              </p>
-              <div className="location-pill-list" style={{ marginTop: "14px" }}>
-                {locationMatches.states.map((st) => (
-                  <Link key={st.slug} href={`/locations/${st.slug}`} className="location-pill">
-                    {st.name}
-                  </Link>
-                ))}
-                {locationMatches.cities.map((c) => (
-                  <Link key={`${c.stateSlug}-${c.slug}`} href={`/locations/${c.stateSlug}/${c.slug}`} className="location-pill location-pill--metro">
-                    {c.name}
-                  </Link>
-                ))}
-                <Link href="/locations" className="location-pill location-pill--all">
-                  All 50 states + D.C. →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <ContactCTA
         standalone

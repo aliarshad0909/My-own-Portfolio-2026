@@ -5,18 +5,50 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { WorkGallery } from "@/components/work/WorkGallery";
-import { COMMERCIAL_PROJECTS, PLANNED, PROJECTS } from "@/lib/projects";
+import { COMMERCIAL_PROJECTS, PLANNED, PROJECTS, type Project } from "@/lib/projects";
 import { GAME_WORK_ENTRIES } from "@/lib/projects-games";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Work: Curated Studio Builds, Prototypes & Playable Experiments",
+  title: "Work: Studio Builds, Demos & Experiments",
   description:
-    "Browse curated software, AI agent, automation, analytics, e-commerce, creative production, and browser game collections — each labeled honestly by build status with direct links to live demos or runnable source.",
+    "Browse curated software, AI agent, automation, analytics, e-commerce, creative production, and browser game collections — labeled honestly by build status.",
   path: "/work",
 });
 
+/** Strip heavy case-study essays and galleries before hydrating the client filter view. */
+function toWorkCardProject(p: Project): Project {
+  return {
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    categories: p.categories,
+    tags: p.tags,
+    year: p.year,
+    summary: p.summary,
+    projectType: p.projectType,
+    status: p.status,
+    usesSampleMedia: p.usesSampleMedia,
+    role: p.role,
+    contribution: [],
+    technologies: p.technologies,
+    featured: p.featured,
+    cover: p.cover,
+    previewVideo: p.previewVideo,
+    gallery: [],
+    liveUrl: p.liveUrl,
+    playUrl: p.playUrl,
+    gameSlug: p.gameSlug,
+    sourceRepoPath: p.sourceRepoPath,
+    generatedVisual: p.generatedVisual,
+    conceptVisual: p.conceptVisual,
+    isCatalogExpansion: p.isCatalogExpansion,
+    caseStudy: p.caseStudy ? {} : undefined,
+  };
+}
+
 export default function WorkPage() {
+  const compactProjects = PROJECTS.map(toWorkCardProject);
   const liveCount = COMMERCIAL_PROJECTS.filter((p) => Boolean(p.liveUrl)).length;
   const demoCount = COMMERCIAL_PROJECTS.filter((p) => p.status === "Demo Ready" && !p.liveUrl).length;
   const protoCount = COMMERCIAL_PROJECTS.filter((p) => p.status === "Prototype" && !p.liveUrl).length;
@@ -95,7 +127,7 @@ export default function WorkPage() {
             </div>
           </dl>
 
-          <WorkGallery projects={PROJECTS} />
+          <WorkGallery projects={compactProjects} />
         </div>
       </section>
 
@@ -141,19 +173,19 @@ export default function WorkPage() {
               </p>
             </div>
             <div className="location-pill-list">
-              <Link href="/project-planner" className="location-pill location-pill--all">
+              <Link href="/project-planner" prefetch={false} className="location-pill location-pill--all">
                 Open Visual Project Planner →
               </Link>
-              <Link href="/services/creative-production#motion-examples" className="location-pill location-pill--all">
-                14 Playable Videos &amp; 3 Voiceover Cues →
+              <Link href="/services/creative-production#motion-examples" prefetch={false} className="location-pill location-pill--all">
+                13 Playable Videos &amp; 3 Voiceover Cues →
               </Link>
-              <Link href="/products" className="location-pill">
+              <Link href="/products" prefetch={false} className="location-pill">
                 12 SaaS Product Demos
               </Link>
-              <Link href="/games" className="location-pill">
+              <Link href="/games" prefetch={false} className="location-pill">
                 20 Playable Browser Games
               </Link>
-              <Link href="/services" className="location-pill">
+              <Link href="/services" prefetch={false} className="location-pill">
                 Explore Services &amp; Delivery Model
               </Link>
             </div>
