@@ -47,6 +47,7 @@ export const STATIC_ROUTES = [
   "/services/product-sourcing",
   "/services/social-media-management",
   "/services/linkedin-outreach",
+  "/services/digital-marketing",
   "/about",
   "/case-studies",
   "/experience",
