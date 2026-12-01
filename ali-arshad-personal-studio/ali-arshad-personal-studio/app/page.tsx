@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CredentialsPreview } from "@/components/sections/CredentialsPreview";
+import { EditorialFeature } from "@/components/sections/EditorialFeature";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { FreelanceConnect } from "@/components/sections/FreelanceConnect";
 import { Hero } from "@/components/sections/Hero";
@@ -29,9 +30,10 @@ export default function HomePage() {
       <JsonLd data={personSchema()} />
       <JsonLd data={professionalServiceSchema(PUBLISHED_OFFERS)} />
       <JsonLd data={webSiteSchema()} />
-      {/* Focused 5-section entry flow:
-          1. Hero → 2. Five Clear Funnels → 3. Verifiable Proof → 4. Solo Model & Credentials → 5. Direct Contact CTA */}
+      {/* Focused homepage entry flow:
+          1. Hero → 2. Editorial Plate → 3. Five Clear Funnels → 4. Verifiable Proof → 5. Solo Model & Credentials → 6. Direct Contact CTA */}
       <Hero />
+      <EditorialFeature />
       <ServiceShowcaseHome />
       <FeaturedWork />
       <CredentialsPreview />
