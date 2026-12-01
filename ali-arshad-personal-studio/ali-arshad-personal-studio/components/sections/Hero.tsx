@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { StudioHeroCanvasLoader } from "@/components/three/StudioHeroCanvasLoader";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { SITE } from "@/lib/site";
@@ -16,6 +17,9 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__accent" aria-hidden="true" />
+      {/* One small coral/amber geometric accent: desktop only, loaded after paint,
+          skipped entirely without WebGL or under prefers-reduced-motion. */}
+      <StudioHeroCanvasLoader />
       <div className="container hero__inner hero__inner--portrait">
         <div className="hero__copy enter">
           <p className="eyebrow">

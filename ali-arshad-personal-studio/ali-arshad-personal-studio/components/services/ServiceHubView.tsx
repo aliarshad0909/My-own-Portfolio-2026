@@ -3,6 +3,8 @@ import Link from "next/link";
 import { FunnelSubnav } from "@/components/layout/FunnelSubnav";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { CreativeDemoShowcase } from "@/components/creative/CreativeDemoShowcase";
+import { CorridorTunnelShowcase } from "@/components/creative/CorridorTunnelShowcase";
+import { CorridorTunnelTeaser } from "@/components/creative/CorridorTunnelTeaser";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { InteractiveArchitecture } from "@/components/services/InteractiveArchitecture";
 import { ServiceDemoShowcase } from "@/components/services/ServiceDemoShowcase";
@@ -508,6 +510,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           <>
             {factsStrip}
             {demoSection(false)}
+            {hub.slug === "web-development" ? <CorridorTunnelTeaser /> : null}
             {problemsSection(true)}
             {deliverablesSection(false)}
             {integrationsSection(true)}
@@ -628,6 +631,7 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           <>
             {factsStrip}
             {scopeNotice}
+            <CorridorTunnelShowcase />
             <section className="section section--surface" id="motion-examples" aria-labelledby="creative-motion-demos">
               <div className="container">
                 <div className="section-head">

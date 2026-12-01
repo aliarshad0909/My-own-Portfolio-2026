@@ -8838,3 +8838,386 @@ section,
   gap: 12px 18px;
   padding: 14px 18px;
 }
+
+/* ───────── Rotating Studio Focus Ticker (ChangingFocus) ───────── */
+.focus-ticker {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--coral-line);
+  background: linear-gradient(90deg, rgba(255, 122, 92, 0.14), rgba(56, 189, 248, 0.08));
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.02em;
+}
+
+.focus-ticker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+}
+
+.focus-ticker__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.focus-ticker__value {
+  color: var(--text);
+  font-weight: 600;
+  animation: focusFade 320ms var(--ease) both;
+}
+
+@keyframes focusFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ───────── Ambient R3F Hero Accent (Homepage only, strictly non-blocking) ───────── */
+.hero__r3f {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.56;
+  -webkit-mask-image: radial-gradient(circle at 66% 46%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 52%, transparent 80%);
+  mask-image: radial-gradient(circle at 66% 46%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 52%, transparent 80%);
+}
+
+.hero__inner {
+  z-index: 1;
+}
+
+@media (max-width: 1023px),
+(prefers-reduced-motion: reduce) {
+  .hero__r3f {
+    display: none;
+  }
+}
+
+/* ───────── GSAP ScrollTrigger Storytelling Rail (ScrollStoryRail) ───────── */
+.story-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.story-rail__head {
+  display: grid;
+  gap: 12px 28px;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .story-rail__head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.story-rail__track {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.story-rail__fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--coral-deep), var(--coral), var(--coral-hover));
+  border-radius: 999px;
+}
+
+.story-rail__grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .story-rail__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.story-rail__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: rgba(14, 19, 27, 0.72);
+  transition:
+    border-color var(--med) var(--ease),
+    background-color var(--med) var(--ease),
+    transform var(--med) var(--ease),
+    box-shadow var(--med) var(--ease);
+}
+
+.story-rail__card.is-active {
+  border-color: var(--coral-line);
+  background: rgba(27, 40, 55, 0.85);
+  box-shadow: 0 12px 30px rgba(2, 6, 14, 0.35), 0 0 0 1px rgba(255, 122, 92, 0.16);
+}
+
+.story-rail__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.story-rail__label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.story-rail__title {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.story-rail__detail {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.story-rail__link {
+  margin-top: auto;
+  padding-top: 4px;
+  min-height: 36px;
+  font-size: 0.88rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-ticker__value {
+    animation: none !important;
+  }
+}
+
+/* ───────── Studio demo: interactive perspective corridor ───────── */
+.corridor-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.corridor-demo__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  max-height: 560px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  background:
+    radial-gradient(70% 60% at 50% 50%, rgba(255, 122, 92, 0.1) 0%, transparent 72%),
+    linear-gradient(180deg, #0a0e14 0%, #0b1017 58%, #090c11 100%);
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 640px) {
+  .corridor-demo__stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.corridor-demo__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.corridor-demo__canvas canvas {
+  display: block;
+}
+
+/* Static corridor artwork — the poster before start and the permanent fallback. */
+.corridor-demo__static {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.corridor-demo__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 12, 0.88) 62%);
+}
+
+.corridor-demo__launch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.corridor-demo__launch-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 46ch;
+  padding: 22px 24px;
+  text-align: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  background: rgba(7, 10, 15, 0.82);
+  backdrop-filter: blur(3px);
+}
+
+.corridor-demo__launch-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-tiny);
+  line-height: 1.6;
+}
+
+.corridor-demo__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--coral-line);
+  background: rgba(9, 12, 17, 0.82);
+  color: var(--coral-hover);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.corridor-demo__progress {
+  flex: 1 1 140px;
+  min-width: 110px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  overflow: hidden;
+}
+
+.corridor-demo__progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--coral-deep), var(--coral), var(--amber));
+  transition: width 140ms linear;
+}
+
+.corridor-demo__stat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.corridor-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.corridor-demo__notes {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 760px) {
+  .corridor-demo__notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.corridor-demo__notes>div {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: rgba(14, 19, 27, 0.6);
+}
+
+.corridor-demo__notes dt {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.corridor-demo__notes dd {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Compact cross-link preview used on the Web Development funnel. */
+.corridor-teaser {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .corridor-teaser {
+    grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  }
+}
+
+.corridor-teaser__art {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, #0a0e14, #090c11);
+}
+
+.corridor-teaser__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.corridor-teaser__body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
