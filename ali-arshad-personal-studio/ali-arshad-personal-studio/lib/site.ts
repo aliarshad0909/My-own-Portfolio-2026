@@ -143,6 +143,7 @@ export const CORE_SITEMAP_PAGES: string[] = [
   "/blog",
   "/case-studies",
   "/services",
+  "/services/digital-marketing",
   "/experience",
   "/about",
   "/contact",
