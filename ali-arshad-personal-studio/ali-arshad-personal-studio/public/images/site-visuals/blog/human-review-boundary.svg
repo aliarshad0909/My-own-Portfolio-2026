@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="A four-rung review ladder for business AI automation, from fully automated deterministic steps through sampled review and mandatory review before send, to steps that should not be automated at all, with the reversibility and ownership test that decides each rung.">
+  <title>The Human Review Boundary in Business AI Automation</title>
+  <defs>
+    <linearGradient id="bg-hrb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1116"/><stop offset="100%" stop-color="#131b21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="16" fill="url(#bg-hrb)"/>
+  <rect x="1" y="1" width="1198" height="718" rx="15" fill="none" stroke="#253038" stroke-width="2"/>
+  <text x="56" y="64" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.2" fill="#ff7a5c">AI AUTOMATION &#183; WHERE REVIEW BELONGS</text>
+  <text x="56" y="106" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#eef2f6">One question sets the rung</text>
+  <text x="56" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#9aa7b4">If this output is wrong, who finds out first &#8212; you, or the customer?</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="56" y="180" width="1088" height="116" rx="12" fill="#111b16" stroke="#2c4238" stroke-width="1.5"/>
+    <text x="80" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#7fd3a6">RUNG 1 &#183; RUN UNATTENDED</text>
+    <text x="80" y="248" font-size="17" font-weight="650" fill="#eef2f6">Deterministic, reversible, internal</text>
+    <text x="80" y="278" font-size="15" fill="#9aa7b4">Routing, deduplication, extraction into a fixed schema, enrichment, scheduling. Wrong output is visible and cheap to undo.</text>
+
+    <rect x="56" y="316" width="1088" height="116" rx="12" fill="#13181c" stroke="#30404c" stroke-width="1.5"/>
+    <text x="80" y="350" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#9ec5e8">RUNG 2 &#183; SAMPLE AND MEASURE</text>
+    <text x="80" y="384" font-size="17" font-weight="650" fill="#eef2f6">Judgement, but internal and reversible</text>
+    <text x="80" y="414" font-size="15" fill="#9aa7b4">Classification, summarising, triage, draft prioritisation. Review a fixed sample every week and keep the error rate written down.</text>
+
+    <rect x="56" y="452" width="1088" height="116" rx="12" fill="#1a1310" stroke="#4a3129" stroke-width="1.5"/>
+    <text x="80" y="486" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">RUNG 3 &#183; A NAMED PERSON APPROVES EVERY ONE</text>
+    <text x="80" y="520" font-size="17" font-weight="650" fill="#eef2f6">Anything a customer reads as a commitment</text>
+    <text x="80" y="550" font-size="15" fill="#9aa7b4">Quotes, scope, dates, prices, apologies, anything published. The draft may be generated. The send is a human act.</text>
+
+    <rect x="56" y="588" width="1088" height="106" rx="12" fill="#1b1114" stroke="#4d2a31" stroke-width="1.5"/>
+    <text x="80" y="622" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff8c8c">RUNG 4 &#183; DO NOT AUTOMATE</text>
+    <text x="80" y="656" font-size="17" font-weight="650" fill="#eef2f6">Irreversible, or contested, or legally consequential</text>
+    <text x="80" y="684" font-size="15" fill="#9aa7b4">Payments, deletions, hiring and firing, and any decision you would have to defend line by line afterwards.</text>
+  </g>
+</svg>

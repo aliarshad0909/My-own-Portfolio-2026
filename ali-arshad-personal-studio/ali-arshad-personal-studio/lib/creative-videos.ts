@@ -303,4 +303,4 @@ export const VIDEO_CLEARANCE_SUMMARY = {
 } as const;
 
 export const CLIENT_VIDEO_RIGHTS_NOTICE =
-  "All 13 playable clips above (8 authorized portfolio & client video edits plus 5 first-party studio narrative and motion demos) are lazy-loaded on click with preserved deliverable credits/branding and accessible captions/transcripts — kept distinct from the Motion Production: Media Pipeline engineering case study.";
+  "Client and portfolio edits keep their original deliverable credits and branding. Studio originals are produced here. Every clip carries captions and a transcript, and loads only when you press play.";

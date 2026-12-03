@@ -9,24 +9,24 @@ const NOTES: { term: string; detail: string }[] = [
   {
     term: "Geometry, not assets",
     detail:
-      "Thirty nested frames are generated from one shared four-sided ring, so the whole corridor ships as a few lines of maths — no 3D model files, no textures, no video.",
+      "The shell is four planes. Everything else is a rib, a light strip or a lamp placed by a loop, so the whole corridor ships as a few lines of maths — no 3D model files, no textures, no video.",
   },
   {
     term: "A beginning and an end",
     detail:
-      "The camera travels one way from the mouth of the corridor to a single warm exit marker, eases to a stop, and reports the depth travelled. It does not loop.",
+      "The camera eases out of the mouth, walks the bays with a slight cadence, and settles short of the lit doorway so the closing frame still reads as depth. It does not loop.",
   },
   {
     term: "It costs nothing unless used",
     detail:
-      "The 3D runtime downloads only when you press start, the render loop halts while paused or scrolled away, and reduced-motion and non-WebGL visitors get static vector artwork instead.",
+      "The 3D runtime downloads only when you press start, the render loop halts while paused or scrolled away, and reduced-motion, small-screen and non-WebGL visitors get the vector still instead.",
   },
 ];
 
 /**
- * Creative Production showcase for the studio's interactive corridor
- * demonstration. Section copy is static and server-rendered; only the demo
- * itself is a client component.
+ * Creative Production's one featured interactive experiment. Section copy is
+ * static and server-rendered; only the demo itself is a client component, and
+ * the implementation notes stay folded away until someone wants them.
  */
 export function CorridorTunnelShowcase({ id = "interactive-corridor-demo", surface = false }: Props) {
   return (
@@ -37,32 +37,37 @@ export function CorridorTunnelShowcase({ id = "interactive-corridor-demo", surfa
     >
       <div className="container">
         <div className="section-head">
-          <p className="eyebrow eyebrow--plain">Studio-Built Interactive Demonstration · WebGL</p>
+          <p className="eyebrow eyebrow--plain">Featured interactive experiment · WebGL</p>
           <h2 className="section-title" id={`${id}-title`}>
-            Walk a perspective corridor built entirely in code
+            Walk a corridor built entirely in code
           </h2>
           <p className="section-sub">
-            An original real-time demonstration from Ali Arshad Personal Studio: a deep corridor of nested geometric frames with restrained coral
-            and amber light and a slow forward drift. It exists to show how an interactive sequence can carry a narrative beat on a normal web page
-            without heavy downloads — press start, travel through once, and the page hands control straight back to you.
+            One studio experiment, kept separate from the client work above: a lit corridor with a door at the end, written as geometry rather
+            than downloaded as a 3D scene. Press start, walk it once, and the page hands control straight back to you.
           </p>
         </div>
+      </div>
 
+      <div className="container container--wide">
         <CorridorTunnelDemo />
+      </div>
 
-        <dl className="corridor-demo__notes">
-          {NOTES.map((n) => (
-            <div key={n.term}>
-              <dt>{n.term}</dt>
-              <dd>{n.detail}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <p className="fine-print" style={{ marginTop: "16px" }}>
-          Disclosure: this corridor is a studio-created technical demonstration, not a client commission and not a licensed third-party scene. All
-          geometry, motion, and lighting were written for this page.
-        </p>
+      <div className="container">
+        <details className="disclosure corridor-demo__notes-wrap">
+          <summary>How it is built, and what it costs the page</summary>
+          <dl className="corridor-demo__notes">
+            {NOTES.map((n) => (
+              <div key={n.term}>
+                <dt>{n.term}</dt>
+                <dd>{n.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="fine-print">
+            Studio-created technical demonstration — not a client commission, and not a licensed third-party scene. All geometry, motion and
+            lighting were written for this page.
+          </p>
+        </details>
       </div>
     </section>
   );

@@ -392,14 +392,14 @@ describe("work project finder (strictly backed by real PROJECTS data)", () => {
 });
 
 describe("studio blog & RSS feed", () => {
-  it("ships 10 original dated blog articles with valid JSON-LD, topic clusters, reading times, and zero broken links", () => {
-    assert.equal(BLOG_POSTS.length, 10);
+  it("ships 14 original dated blog articles with valid JSON-LD, topic clusters, reading times, and zero broken links", () => {
+    assert.equal(BLOG_POSTS.length, 14);
     assert.ok(CORE_SITEMAP_PAGES.includes("/blog"));
     assert.ok(isKnownRoute("/blog"));
     assert.ok(isKnownRoute("/blog/rss.xml"));
 
     const slugs = BLOG_POSTS.map((p) => p.slug);
-    assert.equal(new Set(slugs).size, 10);
+    assert.equal(new Set(slugs).size, 14);
     const iso = /^\d{4}-\d{2}-\d{2}$/;
 
     const seenVisuals = new Set<string>();
@@ -442,6 +442,6 @@ describe("studio blog & RSS feed", () => {
 
     const list = blogListSchema(BLOG_POSTS);
     assert.equal(list["@type"], "Blog");
-    assert.equal(list.blogPost.length, 10);
+    assert.equal(list.blogPost.length, 14);
   });
 });

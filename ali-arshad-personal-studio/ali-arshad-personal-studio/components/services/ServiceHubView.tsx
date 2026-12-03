@@ -510,13 +510,15 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           <>
             {factsStrip}
             {demoSection(false)}
-            {hub.slug === "web-development" ? <CorridorTunnelTeaser /> : null}
             {problemsSection(true)}
             {deliverablesSection(false)}
             {integrationsSection(true)}
             {toolSection}
             {processSection(false)}
             {spokesSection}
+            {/* Creative cross-link, deliberately last: it is a link to another
+                funnel's experiment, not a software demonstration. */}
+            {hub.slug === "web-development" ? <CorridorTunnelTeaser /> : null}
           </>
         );
       case "guardrail":
@@ -631,18 +633,15 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           <>
             {factsStrip}
             {scopeNotice}
-            <CorridorTunnelShowcase />
             <section className="section section--surface" id="motion-examples" aria-labelledby="creative-motion-demos">
               <div className="container">
                 <div className="section-head">
-                  <p className="eyebrow eyebrow--plain">
-                    Playable Video Portfolio &amp; Studio Demos · {APPROVED_PUBLIC_VIDEOS.length} Clips · Lazy-Loaded
-                  </p>
+                  <p className="eyebrow eyebrow--plain">The work · {APPROVED_PUBLIC_VIDEOS.length} playable clips</p>
                   <h2 className="section-title" id="creative-motion-demos">
-                    Authorized video edits, short-form reels &amp; studio motion demos
+                    Video edits, short-form reels &amp; studio motion
                   </h2>
                   <p className="section-sub">
-                    Filter between authorized portfolio/client edits and first-party studio demos, then click play on any poster to stream on demand — zero video bytes download until you press play.
+                    Filter by what you need to see, then press play on any poster.
                   </p>
                 </div>
                 <VideoShowcasePlayer
@@ -656,6 +655,8 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
             <AudioShowcasePlayer id="audio-voiceover-samples" section="all" surface={false} compact />
             <CreativeDemoShowcase id="creative-demonstrations" surface compact />
             {demoSection(false)}
+            {/* The work comes first; the studio experiment follows it. */}
+            <CorridorTunnelShowcase surface />
             {problemsSection(true)}
             {deliverablesSection(false)}
             {integrationsSection(true)}
