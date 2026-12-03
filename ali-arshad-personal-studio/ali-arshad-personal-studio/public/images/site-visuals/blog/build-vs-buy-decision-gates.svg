@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Four sequential decision gates for choosing between a custom web application and off-the-shelf SaaS: workflow differentiation, integration count, data gravity and exit cost, and audit surface, with the outcomes that follow each answer.">
+  <title>Build versus Buy: Four Decision Gates</title>
+  <defs>
+    <linearGradient id="bg-bvb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1116"/><stop offset="100%" stop-color="#131b21"/>
+    </linearGradient>
+    <marker id="arr-bvb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#6f7e8a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="16" fill="url(#bg-bvb)"/>
+  <rect x="1" y="1" width="1198" height="718" rx="15" fill="none" stroke="#253038" stroke-width="2"/>
+  <text x="56" y="64" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.2" fill="#ff7a5c">DECISION FRAMEWORK · CUSTOM BUILD VS OFF-THE-SHELF SAAS</text>
+  <text x="56" y="106" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#eef2f6">Four gates, answered in order</text>
+  <text x="56" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#9aa7b4">Any single &#8220;buy&#8221; answer is not decisive. Three or more is.</text>
+
+  <g font-family="system-ui, sans-serif">
+    <g>
+      <rect x="56" y="180" width="252" height="196" rx="12" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="80" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">GATE 01</text>
+      <text x="80" y="246" font-size="18" font-weight="650" fill="#eef2f6">Differentiation</text>
+      <text x="80" y="280" font-size="14.5" fill="#9aa7b4">Is this workflow how</text>
+      <text x="80" y="302" font-size="14.5" fill="#9aa7b4">you actually compete,</text>
+      <text x="80" y="324" font-size="14.5" fill="#9aa7b4">or is it plumbing every</text>
+      <text x="80" y="346" font-size="14.5" fill="#9aa7b4">business of your size has?</text>
+    </g>
+    <g>
+      <rect x="340" y="180" width="252" height="196" rx="12" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="364" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">GATE 02</text>
+      <text x="364" y="246" font-size="18" font-weight="650" fill="#eef2f6">Integration count</text>
+      <text x="364" y="280" font-size="14.5" fill="#9aa7b4">How many systems must</text>
+      <text x="364" y="302" font-size="14.5" fill="#9aa7b4">agree? One or two favours</text>
+      <text x="364" y="324" font-size="14.5" fill="#9aa7b4">buying. Five that disagree</text>
+      <text x="364" y="346" font-size="14.5" fill="#9aa7b4">favours owning the seam.</text>
+    </g>
+    <g>
+      <rect x="624" y="180" width="252" height="196" rx="12" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="648" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">GATE 03</text>
+      <text x="648" y="246" font-size="18" font-weight="650" fill="#eef2f6">Exit cost</text>
+      <text x="648" y="280" font-size="14.5" fill="#9aa7b4">If you left in year three,</text>
+      <text x="648" y="302" font-size="14.5" fill="#9aa7b4">what leaves with you?</text>
+      <text x="648" y="324" font-size="14.5" fill="#9aa7b4">Records, or records plus</text>
+      <text x="648" y="346" font-size="14.5" fill="#9aa7b4">the logic around them?</text>
+    </g>
+    <g>
+      <rect x="908" y="180" width="236" height="196" rx="12" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="932" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">GATE 04</text>
+      <text x="932" y="246" font-size="18" font-weight="650" fill="#eef2f6">Audit surface</text>
+      <text x="932" y="280" font-size="14.5" fill="#9aa7b4">Must you explain a</text>
+      <text x="932" y="302" font-size="14.5" fill="#9aa7b4">decision to a regulator,</text>
+      <text x="932" y="324" font-size="14.5" fill="#9aa7b4">an auditor or a customer</text>
+      <text x="932" y="346" font-size="14.5" fill="#9aa7b4">who disputes it?</text>
+    </g>
+
+    <line x1="308" y1="278" x2="336" y2="278" stroke="#6f7e8a" stroke-width="1.6" marker-end="url(#arr-bvb)"/>
+    <line x1="592" y1="278" x2="620" y2="278" stroke="#6f7e8a" stroke-width="1.6" marker-end="url(#arr-bvb)"/>
+    <line x1="876" y1="278" x2="904" y2="278" stroke="#6f7e8a" stroke-width="1.6" marker-end="url(#arr-bvb)"/>
+
+    <rect x="56" y="426" width="536" height="228" rx="12" fill="#111b16" stroke="#2c4238" stroke-width="1.5"/>
+    <text x="80" y="462" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#7fd3a6">MOSTLY &#8220;PLUMBING&#8221; &#8594; BUY</text>
+    <text x="80" y="498" font-size="15.5" fill="#c6d2dd">Standard records, few integrations, an export you</text>
+    <text x="80" y="522" font-size="15.5" fill="#c6d2dd">could actually act on, nothing to defend in an audit.</text>
+    <text x="80" y="560" font-size="15.5" fill="#9aa7b4">Pay the subscription. Spend the saved budget on the</text>
+    <text x="80" y="584" font-size="15.5" fill="#9aa7b4">one thing customers notice.</text>
+    <text x="80" y="622" font-size="14" fill="#7f8c99">Revisit when seats, workarounds or spreadsheets grow.</text>
+
+    <rect x="624" y="426" width="520" height="228" rx="12" fill="#1a1310" stroke="#4a3129" stroke-width="1.5"/>
+    <text x="648" y="462" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">MOSTLY &#8220;DIFFERENTIATION&#8221; &#8594; BUILD THE EDGE</text>
+    <text x="648" y="498" font-size="15.5" fill="#c6d2dd">Keep buying the commodity layer. Own only the</text>
+    <text x="648" y="522" font-size="15.5" fill="#c6d2dd">workflow that is genuinely yours.</text>
+    <text x="648" y="560" font-size="15.5" fill="#9aa7b4">A thin custom app over bought infrastructure beats</text>
+    <text x="648" y="584" font-size="15.5" fill="#9aa7b4">both a rebuild and a pile of workarounds.</text>
+    <text x="648" y="622" font-size="14" fill="#7f8c99">Scope it as one workflow, not one platform.</text>
+  </g>
+</svg>

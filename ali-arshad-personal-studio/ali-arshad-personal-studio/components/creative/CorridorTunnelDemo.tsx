@@ -39,19 +39,19 @@ function supportsWebGL(): boolean {
 type Support = "checking" | "ok" | "unavailable";
 
 /**
- * Interactive studio demonstration: a deep-perspective corridor of nested
- * geometric frames the visitor travels through once, from a clear entry to a
- * clear exit.
+ * Interactive studio demonstration: a lit corridor the visitor walks once,
+ * from the mouth to a warm doorway at the far end.
  *
  * Deliberate constraints:
  *  - Nothing 3D is downloaded until the visitor presses "Enter the corridor",
  *    so the page costs the same as before for everyone who never starts it.
- *  - Pure primitive geometry: no GLB models, no textures, no video.
+ *  - Pure primitive geometry: four planes for the shell plus ribs and lights.
+ *    No GLB models, no textures, no video.
  *  - Rendering is suspended while paused, after the exit, and whenever the
  *    section is scrolled out of view, so it never burns a GPU offscreen.
  *  - Mobile widths, missing WebGL, a WebGL crash, and
- *    `prefers-reduced-motion: reduce` all fall back to the static corridor
- *    artwork, which carries the same idea with no scripting at all.
+ *    `prefers-reduced-motion: reduce` all fall back to the vector corridor,
+ *    which is the same geometry drawn in one-point perspective.
  *  - Full keyboard operation; progress is announced politely, not continuously.
  */
 export function CorridorTunnelDemo() {
@@ -95,6 +95,13 @@ export function CorridorTunnelDemo() {
     setPhase("running");
   }, []);
 
+  const exit = useCallback(() => {
+    setStarted(false);
+    setPhase("paused");
+    progressRef.current = 0;
+    setProgress(0);
+  }, []);
+
   const onFinish = useCallback(() => setPhase("finished"), []);
   const onFail = useCallback(() => setSupport("unavailable"), []);
 
@@ -108,12 +115,12 @@ export function CorridorTunnelDemo() {
           <span className="corridor-demo__badge">Studio demo · static view</span>
           <CorridorArt
             className="corridor-demo__static"
-            title="Studio concept artwork: a corridor of nested rectangular frames receding to a warm vanishing point."
+            title="Studio concept artwork: a lit corridor in one-point perspective, with coral run-lights along the floor line and a warm doorway at the far end."
           />
         </div>
         <p className="fine-print">
-          The animated corridor is held back on small screens, on devices without WebGL, and whenever your system is set to reduce motion. The
-          still above is the same studio-built geometry, drawn as scalable vector artwork.
+          The walk-through is held back on small screens, on devices without WebGL, and whenever your system is set to reduce motion. The still
+          above is the same corridor, projected as scalable vector artwork instead.
         </p>
       </div>
     );
@@ -144,7 +151,7 @@ export function CorridorTunnelDemo() {
                   <Icon name="play" size={16} className="btn__icon" />
                 </button>
                 <p className="corridor-demo__launch-note">
-                  A {DURATION}-second one-way trip through thirty nested frames. Nothing 3D loads until you press this.
+                  A {DURATION}-second walk to the far door. Nothing 3D downloads until you press this, and you can stop at any point.
                 </p>
               </div>
             </div>
@@ -181,6 +188,9 @@ export function CorridorTunnelDemo() {
                   <span>{phase === "running" ? "Pause" : "Resume"}</span>
                 </button>
               )}
+              <button type="button" className="btn btn--ghost btn--sm" onClick={exit}>
+                <span>Exit demo</span>
+              </button>
             </span>
           </div>
         ) : null}

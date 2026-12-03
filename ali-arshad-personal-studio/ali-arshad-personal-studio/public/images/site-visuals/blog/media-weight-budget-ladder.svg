@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="A media delivery ladder for web pages, showing what may load before any visitor interaction, what loads only on intent, and what should never load automatically, measured against the Core Web Vitals good thresholds of 2.5 seconds largest contentful paint, 200 milliseconds interaction to next paint and 0.1 cumulative layout shift.">
+  <title>Media Weight Budget: What Loads Before Intent</title>
+  <defs>
+    <linearGradient id="bg-mwb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1116"/><stop offset="100%" stop-color="#131b21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="16" fill="url(#bg-mwb)"/>
+  <rect x="1" y="1" width="1198" height="718" rx="15" fill="none" stroke="#253038" stroke-width="2"/>
+  <text x="56" y="64" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.2" fill="#ff7a5c">WEB DELIVERY · VIDEO, IMAGERY &amp; 3D</text>
+  <text x="56" y="106" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#eef2f6">Three tiers, decided by intent</text>
+  <text x="56" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#9aa7b4">Weight is not the question. When the weight arrives is the question.</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="56" y="178" width="1088" height="146" rx="12" fill="#111b16" stroke="#2c4238" stroke-width="1.5"/>
+    <text x="80" y="212" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#7fd3a6">TIER 1 &#183; MAY LOAD IMMEDIATELY</text>
+    <text x="80" y="248" font-size="17" font-weight="650" fill="#eef2f6">One hero image, correctly sized, eagerly loaded</text>
+    <text x="80" y="280" font-size="15" fill="#9aa7b4">AVIF or WebP with a responsive <tspan font-family="ui-monospace, monospace" fill="#c6d2dd">sizes</tspan> attribute. This is usually the LCP element, so it must not be</text>
+    <text x="80" y="304" font-size="15" fill="#9aa7b4">lazy-loaded. Everything below the fold can be.</text>
+
+    <rect x="56" y="344" width="1088" height="186" rx="12" fill="#1a1310" stroke="#4a3129" stroke-width="1.5"/>
+    <text x="80" y="378" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">TIER 2 &#183; ONLY ON INTENT</text>
+    <text x="80" y="414" font-size="17" font-weight="650" fill="#eef2f6">Video, audio, and any real-time 3D</text>
+    <text x="80" y="446" font-size="15" fill="#9aa7b4">A poster frame stands in until someone presses play. The 3D runtime, the mesh and the textures are</text>
+    <text x="80" y="470" font-size="15" fill="#9aa7b4">fetched after the click, never before it. Compressed geometry and KTX2 textures reduce what then</text>
+    <text x="80" y="494" font-size="15" fill="#9aa7b4">arrives &#8212; they do not excuse fetching it unprompted.</text>
+    <text x="80" y="518" font-size="14" fill="#7f8c99">Suspend the render loop when the element leaves the viewport.</text>
+
+    <rect x="56" y="550" width="1088" height="124" rx="12" fill="#1b1114" stroke="#4d2a31" stroke-width="1.5"/>
+    <text x="80" y="584" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff8c8c">TIER 3 &#183; NEVER AUTOMATIC</text>
+    <text x="80" y="620" font-size="17" font-weight="650" fill="#eef2f6">Autoplaying hero video, background loops, unprompted 3D scenes</text>
+    <text x="80" y="652" font-size="15" fill="#9aa7b4">They compete with the content for bandwidth, main thread and attention, and they punish the</text>
+    <text x="80" y="672" font-size="15" fill="#9aa7b4">visitor who did not ask.</text>
+  </g>
+
+  <g font-family="ui-monospace, monospace" font-size="13">
+    <text x="1144" y="212" text-anchor="end" fill="#7fd3a6">LCP &#8804; 2.5s</text>
+    <text x="1144" y="378" text-anchor="end" fill="#ff7a5c">INP &#8804; 200ms</text>
+    <text x="1144" y="584" text-anchor="end" fill="#ff8c8c">CLS &#8804; 0.1</text>
+  </g>
+</svg>

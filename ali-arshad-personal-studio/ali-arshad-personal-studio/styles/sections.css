@@ -9019,28 +9019,90 @@ section,
 }
 
 /* ───────── Studio demo: interactive perspective corridor ───────── */
+
+/* A wider measure, used only where a visual wants more room than prose does. */
+.container--wide {
+  width: 100%;
+  max-width: calc(1460px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Folded implementation notes: available, but never in the reader's way. */
+.disclosure {
+  margin-top: 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.disclosure>summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+}
+
+.disclosure>summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure>summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1em;
+  color: var(--coral);
+  font-family: var(--font-mono);
+}
+
+.disclosure[open]>summary::before {
+  content: "−";
+}
+
+.disclosure>summary:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: -2px;
+}
+
+.disclosure>*:not(summary) {
+  margin-inline: 16px;
+}
+
+.disclosure>*:last-child {
+  margin-bottom: 16px;
+}
+
 .corridor-demo {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Near-full-screen on desktop: the walk needs room to read as a place. */
 .corridor-demo__stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 240px;
-  max-height: 560px;
+  aspect-ratio: 21 / 9;
+  min-height: 300px;
+  max-height: min(78vh, 760px);
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--border-soft);
-  background:
-    radial-gradient(70% 60% at 50% 50%, rgba(255, 122, 92, 0.1) 0%, transparent 72%),
-    linear-gradient(180deg, #0a0e14 0%, #0b1017 58%, #090c11 100%);
-  box-shadow: var(--shadow-card);
+  background: #070a0f;
+  box-shadow: var(--shadow-lift);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 860px) {
+  .corridor-demo__stage {
+    aspect-ratio: 16 / 10;
+    max-height: 62vh;
+  }
+}
+
+@media (max-width: 560px) {
   .corridor-demo__stage {
     aspect-ratio: 4 / 3;
   }
@@ -9072,50 +9134,52 @@ section,
   align-items: center;
   gap: 10px 14px;
   padding: 14px 16px;
-  background: linear-gradient(180deg, transparent, rgba(5, 8, 12, 0.88) 62%);
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 12, 0.9) 62%);
 }
 
 .corridor-demo__launch {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
-  padding: 20px;
+  /* Bottom-left, so the vanishing point — the whole point of the still —
+     is never covered by the prompt to start. */
+  place-items: end start;
+  padding: clamp(16px, 3vw, 34px);
 }
 
 .corridor-demo__launch-inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  max-width: 46ch;
-  padding: 22px 24px;
-  text-align: center;
+  max-width: 42ch;
+  padding: 20px 22px;
+  text-align: left;
   border-radius: var(--radius);
   border: 1px solid var(--border-soft);
-  background: rgba(7, 10, 15, 0.82);
-  backdrop-filter: blur(3px);
+  background: rgba(7, 10, 15, 0.78);
+  backdrop-filter: blur(4px);
 }
 
 .corridor-demo__launch-note {
   margin: 0;
   color: var(--muted);
-  font-size: var(--fs-tiny);
-  line-height: 1.6;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .corridor-demo__badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
   z-index: 2;
-  padding: 5px 11px;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--coral-line);
-  background: rgba(9, 12, 17, 0.82);
+  background: rgba(7, 10, 15, 0.8);
   color: var(--coral-hover);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -9125,87 +9189,81 @@ section,
   min-width: 110px;
   height: 3px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 
 .corridor-demo__progress-fill {
   display: block;
   height: 100%;
-  width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--coral-deep), var(--coral), var(--amber));
-  transition: width 140ms linear;
+  background: linear-gradient(90deg, var(--coral-deep), var(--coral));
+  transition: width 120ms linear;
 }
 
 .corridor-demo__stat {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--coral-hover);
+  min-width: 9ch;
 }
 
 .corridor-demo__controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .corridor-demo__notes {
   display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+  gap: 18px;
+  margin: 16px 0 0;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 820px) {
   .corridor-demo__notes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-.corridor-demo__notes>div {
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-soft);
-  background: rgba(14, 19, 27, 0.6);
-}
-
 .corridor-demo__notes dt {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  color: var(--coral-hover);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--coral);
 }
 
 .corridor-demo__notes dd {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
-/* Compact cross-link preview used on the Web Development funnel. */
+/* Compact cross-link used on the Web Development funnel. */
 .corridor-teaser {
   display: grid;
   gap: 18px;
   align-items: center;
+  padding: 18px;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 760px) {
   .corridor-teaser {
-    grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 24px;
   }
 }
 
 .corridor-teaser__art {
+  display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-soft);
-  background: linear-gradient(180deg, #0a0e14, #090c11);
+  overflow: hidden;
 }
 
 .corridor-teaser__body {
@@ -9218,28 +9276,33 @@ section,
 .corridor-teaser__body p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.65;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-/* ───────── Homepage editorial plate ───────── */
-.editorial__inner {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(22px, 3vw, 34px);
+/* ───────── Homepage editorial plate ─────────
+   One composed object: a cinematic crop of the studio concept image with the
+   three studio directions attached directly beneath it, sharing a border, so
+   the image reads as an opening statement rather than a large picture followed
+   by a paragraph repeating what the page already says. */
+
+.editorial__figure {
+  margin: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
 }
 
-/* The plate. Aspect ratio matches the source exactly, so nothing letterboxes. */
 .editorial__plate {
   position: relative;
-  margin: 0;
-  aspect-ratio: 1672 / 941;
+  /* A cinematic band: the vertical crop drops empty backdrop above the head
+     and the chair below, leaving the newspaper and both hands intact. */
+  aspect-ratio: 24 / 10;
   overflow: hidden;
   isolation: isolate;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-soft);
   background: #0a0e14;
-  box-shadow: var(--shadow-lift);
 }
 
 .editorial__parallax {
@@ -9253,53 +9316,49 @@ section,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* 3% overscan: the parallax has somewhere to travel without ever exposing a
-     plate edge. The subject, the newspaper and its headline stay well inside. */
+  /* Hold the headline and the hands; trim backdrop only. */
+  object-position: 51% 46%;
+  /* 3% overscan gives the parallax somewhere to travel without ever
+     exposing a plate edge. */
   transform: scale(1.03);
-  transform-origin: 58% 46%;
+  transform-origin: 55% 48%;
 }
 
-/* Grade. The source is a near-white studio plate; left ungraded it reads as a
-   bright rectangle pasted onto an obsidian page. Multiplying a cool falloff
-   pulls the newsprint into the site's palette and holds light on the headline,
-   which stays the focal point. Nothing is cropped, masked or retouched. */
+/* Pulls the near-white newsprint into the obsidian palette and darkens the
+   corners, while holding light on the headline. */
 .editorial__grade {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(76% 88% at 60% 42%,
-      #d5dbe4 0%,
-      #aab4c2 38%,
-      #6f7b8c 66%,
-      #3d4857 86%,
-      #263040 100%);
+  background:
+    linear-gradient(96deg, #ffffff 34%, #b9c2cd 78%, #8d97a5 100%),
+    radial-gradient(66% 116% at 52% 44%, #e3e8ee 0%, #b0bac7 30%, #6d7988 60%, #39434f 84%, #1e2630 100%);
   mix-blend-mode: multiply;
 }
 
-/* Restrained coral light, aligned with the warm rim already in the photograph.
-   Overlay rather than screen: on mid-grey newsprint it tints, it does not blow out. */
+/* Restrained coral light, aligned with the warm rim already in the photograph. */
 .editorial__light {
   position: absolute;
-  inset: -10%;
+  inset: -12%;
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(48% 78% at 13% 58%, rgba(255, 122, 92, 0.66) 0%, rgba(217, 85, 56, 0.28) 44%, transparent 76%),
-    radial-gradient(30% 44% at 63% 36%, rgba(255, 196, 150, 0.2) 0%, transparent 72%);
+    radial-gradient(44% 92% at 11% 60%, rgba(255, 122, 92, 0.7) 0%, rgba(217, 85, 56, 0.3) 44%, transparent 76%),
+    radial-gradient(26% 52% at 64% 34%, rgba(255, 198, 155, 0.2) 0%, transparent 72%);
   mix-blend-mode: overlay;
   opacity: 0.85;
 }
 
-/* Settles the plate into the page instead of letting it float as a bright rectangle. */
+/* Seats the plate in the page instead of letting it float as a bright band. */
 .editorial__vignette {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(116% 94% at 52% 44%, transparent 46%, rgba(6, 9, 14, 0.58) 100%),
-    linear-gradient(180deg, rgba(6, 9, 14, 0.34) 0%, transparent 24%, transparent 64%, rgba(6, 9, 14, 0.62) 100%);
+    radial-gradient(110% 92% at 52% 44%, transparent 42%, rgba(6, 9, 14, 0.62) 100%),
+    linear-gradient(180deg, rgba(6, 9, 14, 0.4) 0%, transparent 26%, transparent 58%, rgba(6, 9, 14, 0.72) 100%);
 }
 
 .editorial__badge {
@@ -9313,7 +9372,7 @@ section,
   background: rgba(9, 12, 17, 0.84);
   color: var(--coral-hover);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -9322,7 +9381,7 @@ section,
    The finished state is the default. `data-motion="armed"` is only ever set by
    script, so no-JS and reduced-motion visitors never see the pre-reveal state. */
 .editorial__plate[data-motion="armed"] .editorial__img {
-  transform: scale(1.09) translateY(16px);
+  transform: scale(1.1) translateY(14px);
 }
 
 .editorial__plate[data-motion="armed"] .editorial__light,
@@ -9330,24 +9389,12 @@ section,
   opacity: 0;
 }
 
-.editorial__plate[data-motion="armed"] .editorial__grade {
-  opacity: 0.55;
-}
-
-.editorial__plate[data-motion] .editorial__grade {
-  transition: opacity 1200ms var(--ease);
-}
-
-.editorial__plate[data-motion="revealed"] .editorial__grade {
-  opacity: 1;
-}
-
 .editorial__plate[data-motion="armed"] .editorial__badge {
   transform: translateY(8px);
 }
 
 .editorial__plate[data-motion] .editorial__img {
-  transition: transform 1200ms cubic-bezier(0.16, 0.84, 0.24, 1);
+  transition: transform 1300ms cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
 .editorial__plate[data-motion] .editorial__light {
@@ -9387,16 +9434,21 @@ section,
   }
 }
 
-/* ── Copy & routes ── */
-.editorial__copy {
+/* ── The attached rail: plate → directions, as one object ── */
+.editorial__rail {
   display: grid;
-  gap: clamp(20px, 2.6vw, 32px);
-  align-items: center;
+  gap: clamp(18px, 2.4vw, 34px);
+  padding: clamp(20px, 2.4vw, 30px);
+  border-top: 1px solid var(--coral-line);
+  background:
+    linear-gradient(180deg, rgba(255, 122, 92, 0.07) 0%, transparent 72px),
+    var(--surface);
 }
 
-@media (min-width: 1000px) {
-  .editorial__copy {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+@media (min-width: 940px) {
+  .editorial__rail {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: center;
   }
 }
 
@@ -9404,9 +9456,19 @@ section,
   margin: 0;
 }
 
-.editorial__lede .section-sub {
+.editorial__lede p {
   margin: 10px 0 0;
-  max-width: var(--measure-sm);
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.editorial__note {
+  margin-top: 12px !important;
+  font-size: 0.78rem !important;
+  color: var(--muted-2, var(--muted));
+  opacity: 0.8;
 }
 
 .editorial__routes {
@@ -9423,8 +9485,8 @@ section,
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
-  min-height: 56px;
-  padding: 14px 4px;
+  min-height: 60px;
+  padding: 14px 6px;
   border-bottom: 1px solid var(--border-soft);
   color: var(--text);
   text-decoration: none;
@@ -9436,7 +9498,7 @@ section,
 
 .editorial__route:hover,
 .editorial__route:focus-visible {
-  padding-left: 12px;
+  padding-left: 14px;
   border-bottom-color: var(--coral-line);
   background: linear-gradient(90deg, var(--coral-soft), transparent 64%);
 }
@@ -9477,29 +9539,18 @@ section,
   color: var(--coral);
 }
 
-.editorial__note {
-  margin: 18px 0 0;
-  max-width: var(--measure-sm);
-}
-
 @media (max-width: 767px) {
   .editorial__plate {
-    border-radius: var(--radius-sm);
-  }
-
-  /* Art direction, not a content cut: covering 4/3 trims only empty backdrop
-     from the left and right. The figure, the newspaper and the headline stay
-     whole, and the plate gains a third of its height back. */
-  .editorial__plate {
-    aspect-ratio: 4 / 3;
+    /* Taller on a phone, so the headline still carries the frame. */
+    aspect-ratio: 3 / 2;
   }
 
   .editorial__img {
-    object-position: 52% 42%;
+    object-position: 52% 44%;
   }
 
   .editorial__badge {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     letter-spacing: 0.06em;
   }
 
@@ -9512,7 +9563,6 @@ section,
 
   .editorial__img,
   .editorial__light,
-  .editorial__grade,
   .editorial__badge,
   .editorial__route,
   .editorial__route-arrow {

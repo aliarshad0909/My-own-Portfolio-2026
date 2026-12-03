@@ -5,10 +5,12 @@ import { Icon } from "@/components/ui/Icon";
 const DEMO_HREF = "/services/creative-production#interactive-corridor-demo";
 
 /**
- * Compact preview of the Creative Production corridor demonstration, used on
- * the Web Development funnel as evidence that bespoke interactive experiences
- * are part of the build offering. Intentionally static: the full WebGL demo
- * lives on one page only, and is never duplicated here.
+ * Compact cross-link from the Web Development funnel to the studio's one
+ * interactive experiment, which lives on Creative Production.
+ *
+ * Deliberately small and deliberately last on the page: real software demos
+ * are the proof on this funnel, and this must not look like one of them. The
+ * full WebGL corridor is never duplicated here — this is a still and a link.
  */
 export function CorridorTunnelTeaser() {
   return (
@@ -17,20 +19,19 @@ export function CorridorTunnelTeaser() {
         <div className="panel corridor-teaser">
           <CorridorArt
             className="corridor-teaser__art"
-            title="Preview of the studio corridor demonstration: nested rectangular frames receding to a warm vanishing point."
+            title="Preview of the studio corridor experiment: a lit corridor in one-point perspective with a warm doorway at the far end."
           />
           <div className="corridor-teaser__body">
-            <p className="eyebrow eyebrow--plain">Custom Interactive Web Experience</p>
+            <p className="eyebrow eyebrow--plain">Also from the studio · Creative Production</p>
             <h2 className="section-title section-title--sm" id="corridor-teaser-title">
-              Bespoke real-time interaction, not a template widget
+              When a page genuinely needs real-time interaction
             </h2>
             <p>
-              Alongside conventional Next.js builds, the studio writes original real-time interaction when a page genuinely needs it. The corridor
-              demonstration is one worked example: nested geometric frames, restrained light, and a one-way forward journey, generated from code
-              rather than downloaded as 3D assets — and it loads nothing until a visitor asks for it.
+              Most builds do not. When one does, the studio writes it rather than dropping in a widget — the corridor experiment is a worked
+              example, and it lives with the creative work.
             </p>
             <Link href={DEMO_HREF} prefetch={false} className="btn btn--secondary btn--sm">
-              <span>Open the corridor demonstration</span>
+              <span>See the corridor experiment</span>
               <Icon name="arrow-up-right" size={14} className="btn__icon" />
             </Link>
           </div>

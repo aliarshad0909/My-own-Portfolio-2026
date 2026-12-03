@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Diagram of the studio corridor build: a cross-section showing the four shell planes, the structural rib ring inside them and the coral run-light position, beside the three depth cues used and the load budget that keeps the 3D runtime off the page until a visitor presses start.">
+  <title>Corridor Build: Shell Geometry and Load Budget</title>
+  <defs>
+    <linearGradient id="bg-cgb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1116"/><stop offset="100%" stop-color="#131b21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="16" fill="url(#bg-cgb)"/>
+  <rect x="1" y="1" width="1198" height="718" rx="15" fill="none" stroke="#253038" stroke-width="2"/>
+  <text x="56" y="64" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.2" fill="#ff7a5c">BUILD LOG &#183; REAL-TIME CORRIDOR, NO 3D ASSETS</text>
+  <text x="56" y="106" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#eef2f6">Four planes, one loop, nothing downloaded</text>
+
+  <g font-family="system-ui, sans-serif">
+    <text x="56" y="168" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#9ec5e8">CROSS-SECTION, LOOKING DOWN THE CORRIDOR</text>
+    <rect x="56" y="192" width="474" height="286" rx="10" fill="#0a0f14" stroke="#253038" stroke-width="1.5"/>
+    <rect x="116" y="228" width="354" height="214" fill="none" stroke="#3a4a5c" stroke-width="2"/>
+    <rect x="128" y="240" width="330" height="190" fill="none" stroke="#2a3747" stroke-width="7"/>
+    <line x1="124" y1="404" x2="462" y2="404" stroke="#ff7a5c" stroke-width="3.5"/>
+    <text x="150" y="214" font-size="12.5" fill="#7f8c99">ceiling plane</text>
+    <text x="150" y="466" font-size="12.5" fill="#7f8c99">floor plane</text>
+    <text x="70" y="340" font-size="12.5" fill="#7f8c99" transform="rotate(-90 70 340)">wall</text>
+    <text x="492" y="340" font-size="12.5" fill="#7f8c99" transform="rotate(90 492 340)">wall</text>
+    <text x="300" y="300" font-size="13" text-anchor="middle" fill="#8c9bab">rib ring, inside the shell</text>
+    <text x="300" y="392" font-size="13" text-anchor="middle" fill="#ffb495">coral run-light</text>
+
+    <text x="574" y="168" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#9ec5e8">THE THREE CUES THAT CARRY DEPTH</text>
+    <g>
+      <rect x="574" y="192" width="570" height="84" rx="10" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="596" y="224" font-size="16" font-weight="650" fill="#eef2f6">1 &#183; Two converging lines</text>
+      <text x="596" y="252" font-size="14.5" fill="#9aa7b4">The run-lights at the wall&#8211;floor junction do most of the work.</text>
+      <rect x="574" y="292" width="570" height="84" rx="10" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="596" y="324" font-size="16" font-weight="650" fill="#eef2f6">2 &#183; Rhythm you pass</text>
+      <text x="596" y="352" font-size="14.5" fill="#9aa7b4">A rib every bay, a lamp every fourth, so motion has a beat.</text>
+      <rect x="574" y="392" width="570" height="86" rx="10" fill="#101820" stroke="#2b3744" stroke-width="1.5"/>
+      <text x="596" y="424" font-size="16" font-weight="650" fill="#eef2f6">3 &#183; Exponential fog</text>
+      <text x="596" y="452" font-size="14.5" fill="#9aa7b4">Distance fades, and the one lit door is exempt from it.</text>
+    </g>
+
+    <rect x="56" y="510" width="1088" height="164" rx="12" fill="#1a1310" stroke="#4a3129" stroke-width="1.5"/>
+    <text x="80" y="544" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">LOAD BUDGET</text>
+    <text x="80" y="580" font-size="16.5" font-weight="650" fill="#eef2f6">Before the click: one inline SVG. After the click: the renderer, and nothing else.</text>
+    <text x="80" y="614" font-size="15" fill="#9aa7b4">No GLB, no textures, no video. The geometry is generated at runtime from a handful of numbers, so the</text>
+    <text x="80" y="638" font-size="15" fill="#9aa7b4">corridor adds no asset bytes at all. The render loop stops when the section scrolls out of view, and</text>
+    <text x="80" y="662" font-size="15" fill="#9aa7b4">reduced-motion, small-screen and non-WebGL visitors are served the still instead.</text>
+  </g>
+</svg>

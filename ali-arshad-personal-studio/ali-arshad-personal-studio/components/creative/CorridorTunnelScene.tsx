@@ -4,20 +4,38 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-/** Number of nested frames in the corridor. */
-const FRAME_COUNT = 30;
-/** World-space gap between consecutive frames. */
-const SPACING = 2.6;
-/** Camera z at the mouth of the corridor. */
-const Z_START = 3.2;
-/**
- * Camera z at the end of the journey. It deliberately stops a few frames short
- * of the last one so the closing image is still a corridor converging on the
- * exit light, rather than an empty void past the final frame.
- */
-const Z_END = -(FRAME_COUNT - 5) * SPACING;
-/** The warm marker that gives the corridor a visible far end. */
-const Z_EXIT = -(FRAME_COUNT - 1) * SPACING - 1.4;
+/* ── Corridor dimensions, in metres ──────────────────────────────────────── */
+
+/** Half-width of the corridor: the walls stand at x = ±HALF_W. */
+const HALF_W = 3.4;
+/** Half-height: floor at -HALF_H, ceiling at +HALF_H, eyeline at 0. */
+const HALF_H = 2.0;
+/** Structural bays. Each bay carries one rib; every third bay is lit. */
+const BAYS = 26;
+/** Depth of one bay. */
+const BAY = 3;
+/** Total run of the shell, with a little overhang behind the camera. */
+const RUN = BAYS * BAY + 12;
+/** Centre of the shell, so one plane covers the whole run. */
+const RUN_MID = -BAYS * BAY * 0.5 + 3;
+
+/** Camera z at the mouth of the corridor, just outside the first rib. */
+const Z_START = 5.5;
+/** Where the walk ends: short of the portal, so the last frame is still depth. */
+const Z_END = -(BAYS - 5) * BAY;
+/** The lit doorway that gives the corridor a destination. */
+const Z_PORTAL = -(BAYS - 1) * BAY;
+
+/* ── Palette: obsidian shell, coral run-lights, one amber destination ────── */
+
+const C_FLOOR = "#0e151d";
+const C_CEIL = "#0c1119";
+const C_WALL = "#141d29";
+const C_RIB = "#2a3747";
+const C_RIB_LIT = "#ff7a5c";
+const C_RUN = "#ff7a5c";
+const C_LAMP = "#ffd9bd";
+const C_FOG = "#070a0f";
 
 export type CorridorPhase = "running" | "paused" | "finished";
 
@@ -32,10 +50,10 @@ type SceneProps = {
 };
 
 /**
- * One square frame. A 4-segment ring geometry gives a clean square annulus for
- * almost no cost, so all thirty frames share a single buffer geometry.
+ * A rectangular annulus — the structural rib that rings the corridor at each
+ * bay. Built from a 4-segment ring so every rib shares one buffer geometry.
  */
-function useSquareRing(inner: number, outer: number) {
+function useRib(inner: number, outer: number) {
   return useMemo(() => {
     const geo = new THREE.RingGeometry(inner, outer, 4, 1);
     geo.rotateZ(Math.PI / 4);
@@ -43,23 +61,48 @@ function useSquareRing(inner: number, outer: number) {
   }, [inner, outer]);
 }
 
+/** Flat, unlit surface that still takes the scene fog. Cheap and predictable. */
+function Surface({
+  color,
+  opacity = 1,
+  blending,
+  fog = true,
+}: {
+  color: string;
+  opacity?: number;
+  blending?: THREE.Blending;
+  fog?: boolean;
+}) {
+  return (
+    <meshBasicMaterial
+      color={color}
+      transparent={opacity < 1}
+      opacity={opacity}
+      blending={blending}
+      side={THREE.DoubleSide}
+      depthWrite={opacity >= 1}
+      fog={fog}
+      toneMapped={false}
+    />
+  );
+}
+
 function Corridor({ phase, duration, progressRef, onProgress, onFinish }: SceneProps) {
   const camera = useThree((s) => s.camera);
-  const groupRef = useRef<THREE.Group>(null);
   const lastReport = useRef(-1);
   const finished = useRef(false);
 
-  const ring = useSquareRing(2.02, 2.16);
-  const ringThin = useSquareRing(2.66, 2.72);
+  // Half-diagonal for a 4-segment ring: half-side = r / √2.
+  const ribOuter = HALF_H * Math.SQRT2;
+  const ribInner = (HALF_H - 0.11) * Math.SQRT2;
+  const rib = useRib(ribInner, ribOuter);
 
-  const frames = useMemo(
+  const bays = useMemo(
     () =>
-      Array.from({ length: FRAME_COUNT }, (_, i) => ({
-        z: -i * SPACING,
-        // A bounded wave rather than an accumulating twist: the corridor stays
-        // on-axis and reads as built, instead of spiralling away from the camera.
-        rot: Math.sin(i * 0.42) * 0.065,
-        accent: i % 4 === 0,
+      Array.from({ length: BAYS }, (_, i) => ({
+        z: -i * BAY,
+        /** Every fourth bay carries a ceiling lamp and a coral seam. */
+        lit: i % 4 === 1,
       })),
     [],
   );
@@ -71,16 +114,17 @@ function Corridor({ phase, duration, progressRef, onProgress, onFinish }: SceneP
     }
 
     const p = progressRef.current;
-    // Ease-out so arrival at the exit settles instead of slamming to a stop.
-    const eased = 1 - Math.pow(1 - p, 1.7);
+    // Ease out of the start and into the exit, so neither end slams.
+    const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     camera.position.z = Z_START + (Z_END - Z_START) * eased;
-    camera.position.x = Math.sin(p * Math.PI * 2) * 0.07;
-    camera.position.y = Math.sin(p * Math.PI * 3) * 0.045;
-    camera.lookAt(0, 0, camera.position.z - 6);
 
-    if (groupRef.current) {
-      groupRef.current.rotation.z = p * 0.1;
-    }
+    // A walking cadence: a small vertical bob, a slower lateral sway, and a
+    // touch of roll. All bounded, so the corridor never tips off-axis.
+    const walk = eased * BAYS * 1.15;
+    camera.position.y = Math.sin(walk * Math.PI) * 0.055;
+    camera.position.x = Math.sin(walk * Math.PI * 0.37) * 0.16;
+    camera.rotation.z = Math.sin(walk * Math.PI * 0.37 + 1.2) * 0.006;
+    camera.lookAt(0, 0, camera.position.z - 8);
 
     const bucket = Math.round(p * 100);
     if (bucket !== lastReport.current) {
@@ -96,34 +140,79 @@ function Corridor({ phase, duration, progressRef, onProgress, onFinish }: SceneP
   });
 
   return (
-    <group ref={groupRef}>
-      {frames.map((f) => (
-        <group key={f.z} position={[0, 0, f.z]} rotation={[0, 0, f.rot]} scale={[1.3, 1, 1]}>
-          <mesh geometry={ring}>
-            <meshBasicMaterial
-              color={f.accent ? "#ff7a5c" : "#8794a5"}
-              transparent
-              opacity={f.accent ? 0.78 : 0.42}
-              side={THREE.DoubleSide}
-            />
+    <group>
+      {/* ── Shell: four long planes carry the whole corridor for four draws ── */}
+      <mesh position={[0, -HALF_H, RUN_MID]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[HALF_W * 2, RUN]} />
+        <Surface color={C_FLOOR} />
+      </mesh>
+      <mesh position={[0, HALF_H, RUN_MID]} rotation={[Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[HALF_W * 2, RUN]} />
+        <Surface color={C_CEIL} />
+      </mesh>
+      <mesh position={[-HALF_W, 0, RUN_MID]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[RUN, HALF_H * 2]} />
+        <Surface color={C_WALL} />
+      </mesh>
+      <mesh position={[HALF_W, 0, RUN_MID]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[RUN, HALF_H * 2]} />
+        <Surface color={C_WALL} />
+      </mesh>
+
+      {/* ── Continuous coral run-lights where the walls meet the floor. The
+             strongest single depth cue in the scene: two converging lines. ── */}
+      {[-1, 1].map((side) => (
+        <group key={`run${side}`}>
+          <mesh position={[side * (HALF_W - 0.02), -HALF_H + 0.34, RUN_MID]} rotation={[0, -side * Math.PI / 2, 0]}>
+            <planeGeometry args={[RUN, 0.07]} />
+            <Surface color={C_RUN} opacity={0.85} blending={THREE.AdditiveBlending} />
           </mesh>
-          {f.accent ? (
-            <mesh geometry={ringThin}>
-              <meshBasicMaterial color="#f5c451" transparent opacity={0.22} side={THREE.DoubleSide} />
-            </mesh>
+          {/* Spill onto the floor, so the light looks like it lands somewhere. */}
+          <mesh position={[side * (HALF_W - 0.55), -HALF_H + 0.012, RUN_MID]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[1.3, RUN]} />
+            <Surface color={C_RUN} opacity={0.1} blending={THREE.AdditiveBlending} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* ── Bays: a structural rib each, a ceiling lamp and its floor pool
+             every third one. This is the rhythm you feel as you move. ── */}
+      {bays.map((b) => (
+        <group key={b.z}>
+          <mesh geometry={rib} position={[0, 0, b.z]} scale={[HALF_W / HALF_H, 1, 1]}>
+            <Surface color={b.lit ? C_RIB_LIT : C_RIB} opacity={b.lit ? 0.55 : 0.6} />
+          </mesh>
+
+          {b.lit ? (
+            <>
+              <mesh position={[0, HALF_H - 0.015, b.z]} rotation={[Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[2.6, 0.34]} />
+                <Surface color={C_LAMP} opacity={0.92} blending={THREE.AdditiveBlending} />
+              </mesh>
+              <mesh position={[0, -HALF_H + 0.014, b.z]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[4.2, 2.4]} />
+                <Surface color={C_LAMP} opacity={0.1} blending={THREE.AdditiveBlending} />
+              </mesh>
+            </>
           ) : null}
         </group>
       ))}
 
-      {/* A single warm marker at the far end gives the corridor a visible exit. */}
-      <mesh position={[0, 0, Z_EXIT]}>
-        <circleGeometry args={[0.5, 32]} />
-        <meshBasicMaterial color="#ffc9a8" transparent opacity={0.95} />
-      </mesh>
-      <mesh position={[0, 0, Z_EXIT - 0.1]}>
-        <circleGeometry args={[1.05, 32]} />
-        <meshBasicMaterial color="#ff7a5c" transparent opacity={0.22} />
-      </mesh>
+      {/* ── Destination: a warm doorway that reads through the fog. ── */}
+      <group position={[0, 0, Z_PORTAL]}>
+        <mesh>
+          <planeGeometry args={[HALF_W * 1.5, HALF_H * 1.55]} />
+          <Surface color="#ffe2cc" opacity={0.95} fog={false} />
+        </mesh>
+        <mesh position={[0, 0, 0.02]}>
+          <planeGeometry args={[HALF_W * 2.4, HALF_H * 2.3]} />
+          <Surface color={C_RUN} opacity={0.3} blending={THREE.AdditiveBlending} fog={false} />
+        </mesh>
+        <mesh position={[0, 0, 0.04]}>
+          <planeGeometry args={[HALF_W * 4, HALF_H * 3.6]} />
+          <Surface color={C_RUN} opacity={0.12} blending={THREE.AdditiveBlending} fog={false} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -133,12 +222,13 @@ export default function CorridorTunnelScene(props: SceneProps) {
     <Canvas
       className="corridor-demo__canvas"
       dpr={[1, 1.5]}
-      camera={{ position: [0, 0, Z_START], fov: 62, near: 0.1, far: 120 }}
-      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+      camera={{ position: [0, 0, Z_START], fov: 68, near: 0.1, far: 160 }}
+      gl={{ alpha: false, antialias: true, powerPreference: "low-power" }}
       // Rendering stops dead when the demo is paused, finished, or scrolled away.
       frameloop={props.phase === "running" ? "always" : "demand"}
     >
-      <fogExp2 attach="fog" args={["#0a0e14", 0.052]} />
+      <color attach="background" args={[C_FOG]} />
+      <fogExp2 attach="fog" args={[C_FOG, 0.027]} />
       <Corridor {...props} />
     </Canvas>
   );

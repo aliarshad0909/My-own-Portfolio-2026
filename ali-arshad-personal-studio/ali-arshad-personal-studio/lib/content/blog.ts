@@ -959,6 +959,465 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "Next.js Development Service", href: "/services/web-development/nextjs", kind: "Service" },
     ],
   },
+  {
+    slug: "custom-web-app-vs-off-the-shelf-saas",
+    title: "Custom Web App or Off-the-Shelf SaaS? Four Gates That Settle It",
+    seoTitle: "Custom Web App vs Off-the-Shelf SaaS: A Decision Guide",
+    category: "Business Technology",
+    topicCluster: "Engineering & Systems",
+    excerpt:
+      "Most build-versus-buy arguments are really arguments about a spreadsheet nobody believes. Four questions settle it faster, and one of them — what happens if you leave in year three — is the one teams skip.",
+    author: "Ali Arshad",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    tags: ["Build vs Buy", "SaaS", "Custom Software", "Vendor Lock-In", "EU Data Act"],
+    visual: {
+      src: "/images/site-visuals/blog/build-vs-buy-decision-gates.svg",
+      alt: "Decision diagram showing four sequential gates — differentiation, integration count, exit cost and audit surface — and the two outcomes they lead to: buy the commodity layer, or build only the workflow that is genuinely yours.",
+      width: 1200,
+      height: 720,
+      caption: "The four gates, answered in order. One 'build' answer proves nothing; three or more is a decision.",
+      darkDiagram: true,
+    },
+    editorialNote:
+      "Declared bias: I build custom software for a living, so weigh the argument rather than the author. Everything below is either a stated legal fact with a primary source, or clearly flagged as my own judgement from scoping these projects.",
+    sections: [
+      {
+        heading: "The five-year cost model is where this conversation goes to die",
+        paragraphs: [
+          "Search for a build-versus-buy framework and you will find a dozen total-cost-of-ownership calculators, most of them published by firms that sell one of the two answers. They disagree with each other by enormous margins, and they all share the same flaw: they require you to forecast seat count, integration effort and maintenance load three to five years out, which nobody can do honestly. A model built on four guesses produces a number with four guesses inside it, and the number then gets quoted in meetings as though it were measured.",
+          "I am not going to add another one. In practice the decision is rarely close once you ask the right four questions, and when it genuinely is close, that is itself the answer — buy, because a close call means the workflow is not yet distinctive enough to be worth owning.",
+        ],
+        links: [
+          { label: "SaaS subscription cost calculator", href: "/tools/saas-cost-calculator" },
+          { label: "Web project estimator", href: "/tools/web-project-estimator" },
+        ],
+      },
+      {
+        heading: "Gate one: is this workflow how you compete, or is it plumbing?",
+        paragraphs: [
+          "Every business runs on a mix of two things. There is plumbing — invoicing, payroll, email, calendars, file storage, basic CRM — where your version is not meaningfully different from your competitor's, and where being different would be a liability rather than an advantage. And there is the handful of processes that are the actual reason customers choose you: how you quote, how you schedule, how you verify, how you hand off.",
+          "Nobody should build their own payroll. Equally, if the thing that makes you better than the next supplier is a quoting process with seven conditional rules that no product on the market expresses, then forcing it into a product that nearly fits is not a saving. It is a slow surrender of the only thing you had.",
+          "The honest test is simple: if you described this workflow to a competitor, would they shrug, or would they take notes?",
+        ],
+      },
+      {
+        heading: "Gate two: how many systems have to agree?",
+        paragraphs: [
+          "One system, one source of truth, one place people type things — buy. The market is full of good products for that shape of problem and you will not beat them.",
+          "The calculus changes when the answer is five systems that each hold part of the picture and none of which agree on what a customer is. At that point the work is not the feature, it is the seam between systems: reconciling identifiers, deciding precedence when two records conflict, and recording why a decision went the way it did. Most SaaS products are not built to own that seam, because the seam is specific to you. Integration platforms can carry a lot of it, and often should.",
+          "My rule of thumb from scoping these: under three integrations, buy and connect. Above five, somebody has to own the seam, and it may as well be something you can read.",
+        ],
+        links: [
+          { label: "Self-hosted n8n versus per-task SaaS automation", href: "/blog/when-self-hosted-n8n-beats-saas-automation" },
+          { label: "Workflow automation with n8n", href: "/services/n8n-automation" },
+        ],
+      },
+      {
+        heading: "Gate three: the exit question nobody asks in year one",
+        paragraphs: [
+          "The question is not what you pay monthly. It is what leaves with you if you go. Most products will export your records. Far fewer will export the logic wrapped around them — the automations, the custom fields and their meanings, the permission model, the approval chains, the history of who changed what. Those are often the most expensive thing you built, and they are frequently the part that is not portable.",
+          "This is no longer only a commercial concern in Europe. Chapter VI of the EU Data Act (Regulation (EU) 2023/2854) introduced switching rights for data processing services, including cloud and SaaS, which law firms tracking the file report as applying from 12 September 2025. Under the transitional arrangement, providers may recover only costs directly tied to the switch, and commentary on the Regulation notes that switching charges are prohibited outright from 12 January 2027.",
+          "That changes the shape of the risk but not its substance. The Regulation addresses the cost of moving your data; it does not rebuild your workflows for you on the other side. Ask every vendor, before you sign, for an export that includes configuration and not just rows — and ask to see an example of it.",
+        ],
+        links: [{ label: "Project scoping and planning", href: "/project-planner" }],
+      },
+      {
+        heading: "Gate four: will you ever have to explain a specific decision?",
+        paragraphs: [
+          "If a customer disputes a price, a regulator asks why an application was declined, or an auditor wants the trail behind a figure, you need to be able to reconstruct one specific event months later. Some products do this very well. Many record that a field changed without recording why, or retain history only on a higher tier, or expire it.",
+          "This gate is the one that most often flips an otherwise clear 'buy' into 'build the thin layer'. You do not need to own the whole platform to own the audit trail — but you do need to own it somewhere, deliberately, rather than hoping the vendor's activity log happens to contain the answer.",
+        ],
+      },
+      {
+        heading: "The answer that is usually right: buy the platform, build the edge",
+        paragraphs: [
+          "Framing this as a binary is what makes it hard. The version that actually works for most small and mid-sized businesses is neither: keep paying for the commodity layer, and build one narrow application over the top of it that expresses the part that is genuinely yours.",
+          "That is how the demonstration builds on this site are scoped. PipelineOS and StockFlow are not attempts to replace a CRM or an ERP; they are the thin, inspectable layer where a specific workflow lives, with the general-purpose systems left alone underneath. The scope is one workflow, not one platform — which is also why it can be delivered and handed over rather than becoming a permanent dependency.",
+          "If you are weighing this up, the most useful hour you can spend is not with a cost calculator. It is writing down the four answers above in plain sentences, and seeing whether they point the same way.",
+        ],
+        links: [
+          { label: "Inspect PipelineOS, a workflow layer over standard systems", href: "/work/pipelineos-crm" },
+          { label: "Custom web application development", href: "/services/web-development" },
+          { label: "Discuss a scope", href: "/contact" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        title: "Regulation (EU) 2023/2854 (Data Act) — Chapter VI, switching between data processing services",
+        url: "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+        publisher: "EUR-Lex, Publications Office of the European Union",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "EU Data Act: significant new switching requirements for data processing services",
+        url: "https://www.lw.com/en/insights/eu-data-act-significant-new-switching-requirements-due-to-take-effect-for-data-processing-services",
+        publisher: "Latham & Watkins",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "EU Data Act — understanding the cloud switching provisions",
+        url: "https://www.taylorwessing.com/de/global-data-hub/2025/eu-data-act---understanding-the-issues/gdh---aeu-data-act-cloud-switching-provisions",
+        publisher: "Taylor Wessing",
+        accessed: "2026-12-03",
+      },
+    ],
+    relatedPostSlugs: [
+      "when-self-hosted-n8n-beats-saas-automation",
+      "engineering-pipelineos-stockflow-sandboxes",
+      "how-one-remote-studio-scopes-ships-software",
+    ],
+    relatedLinks: [
+      { label: "SaaS Cost Calculator", href: "/tools/saas-cost-calculator", kind: "Tool" },
+      { label: "Web Project Estimator", href: "/tools/web-project-estimator", kind: "Tool" },
+      { label: "Custom Web Development", href: "/services/web-development", kind: "Service" },
+      { label: "Business Dashboards", href: "/services/business-dashboards", kind: "Service" },
+    ],
+  },
+  {
+    slug: "web-ready-video-and-3d-without-wrecking-page-speed",
+    title: "Web-Ready Video and 3D Product Visuals Without Wrecking Page Speed",
+    seoTitle: "Web-Ready Video & 3D Visuals: Quality vs Page Speed",
+    category: "Creative Workflows",
+    topicCluster: "Creative & Compute",
+    excerpt:
+      "The problem with heavy media on a marketing page is almost never the file size. It is that the bytes arrive before anyone asked for them. Here is the tiering rule we apply, and the formats worth using in 2026.",
+    author: "Ali Arshad",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    tags: ["Core Web Vitals", "Video Encoding", "AVIF", "glTF", "Page Speed"],
+    visual: {
+      src: "/images/site-visuals/blog/media-weight-budget-ladder.svg",
+      alt: "Three-tier media delivery diagram: a single correctly sized hero image may load immediately, video and real-time 3D load only after a visitor acts, and autoplaying background media never loads automatically, annotated with the Core Web Vitals good thresholds.",
+      width: 1200,
+      height: 720,
+      caption: "The tiering rule: weight is not the question, when the weight arrives is the question.",
+      darkDiagram: true,
+    },
+    editorialNote:
+      "Threshold figures and browser support percentages below are quoted from the primary sources listed at the end and were checked on 3 December 2026. Support percentages move; re-check before quoting them. The delivery rules are studio practice, not a standard.",
+    sections: [
+      {
+        heading: "You are not the measurement",
+        paragraphs: [
+          "Media decisions get made on a fast desktop with a wired connection, looking at a monitor the designer chose. The measurement that matters is somewhere else entirely. Google's Core Web Vitals guidance sets the 'good' thresholds at 2.5 seconds or less for Largest Contentful Paint, 200 milliseconds or less for Interaction to Next Paint, and 0.1 or less for Cumulative Layout Shift — and crucially, it assesses them at the 75th percentile of page loads, segmented across mobile and desktop.",
+          "That percentile is the whole story. It means a quarter of your visitors can be having a worse time than the number suggests, and it means the visitor on a mid-range phone on mobile data is not an edge case to be apologised for. They are inside the measurement.",
+          "So the useful question is not 'how small can we make this video'. It is 'does this visitor pay for this video before they have shown any interest in it'.",
+        ],
+      },
+      {
+        heading: "Video: the poster is the product until someone presses play",
+        paragraphs: [
+          "A product or portfolio video should ship as a still image and a play control. Nothing of the video itself — not the first segment, not a preload hint — needs to travel until someone acts. This is not a compromise; a well-chosen poster frame communicates most of what a visitor wanted from the video anyway, and the ones who want more will click.",
+          "Two details matter once you do that. First, if the poster sits above the fold, it is very likely your LCP element, which means it must load eagerly: lazy-loading the element that defines your LCP is a reliable way to make the metric worse. Second, give the player an explicit aspect ratio so the poster does not push the page around when it arrives, which is where CLS comes from.",
+          "On codecs, the pragmatic position in 2026 is a ladder rather than a bet. AV1 compresses substantially better and caniuse currently reports it at around 96% global browser support, but H.264 remains the thing that plays everywhere, on every television and every older handset, and it costs very little to keep as the final fallback. Offer AV1 or VP9 first and let H.264 catch the rest.",
+        ],
+        bullets: [
+          "Ship a poster frame, not a preloaded video; let the click fetch the bytes",
+          "Never lazy-load the poster if it is the LCP element",
+          "Reserve the box with an aspect ratio so nothing shifts on arrival",
+          "Offer a modern codec with H.264 as the universal fallback, not instead of it",
+          "Caption and transcribe: it is an accessibility requirement, and it is also indexable text",
+        ],
+        links: [
+          { label: "See the lazy-loaded video portfolio in practice", href: "/services/creative-production" },
+          { label: "Reproducible Blender and probed ffmpeg pipelines", href: "/blog/reproducible-blender-bpy-rigs-ffmpeg-pipelines" },
+        ],
+      },
+      {
+        heading: "Stills: AVIF is no longer the adventurous choice",
+        paragraphs: [
+          "For photographic product imagery, AVIF now sits at roughly 96.7% global support according to caniuse, with Safari supporting it from 16.4 and iOS Safari slightly earlier. That is comfortably past the point where it needs justifying, and the file-size difference against JPEG on product photography is large enough to change whether a gallery is pleasant on mobile.",
+          "The failure mode worth naming is not format choice, though. It is serving one enormous image to every device and letting the browser scale it down — paying full bytes for a thumbnail. Responsive sizing does more for real-world load time than any codec swap.",
+        ],
+      },
+      {
+        heading: "3D: the honest cost of a product viewer",
+        paragraphs: [
+          "An interactive 3D product viewer asks the visitor for three separate things: a WebGL runtime, the geometry, and the textures. Textures are almost always the largest of the three, and the most commonly ignored.",
+          "If you are shipping glTF, compress both halves. Draco handles mesh compression; for textures, the Khronos KTX artist guide describes packing them into KTX2 containers with Basis Universal, which has the additional property of using less GPU memory than JPEG, PNG or WebP rather than merely downloading smaller. Basis offers two modes — ETC1S for the smallest files, UASTC where quality matters more — and the compression belongs in your build step, not in the browser.",
+          "None of that addresses the real question, which is whether the viewer should load at all. Compression reduces what arrives after someone asks. It does not justify fetching a 3D scene from a visitor who came to read a price.",
+        ],
+        links: [{ label: "GPU and Linux compute for rendering work", href: "/services/gpu-compute" }],
+      },
+      {
+        heading: "The rule, and what it looks like when applied",
+        paragraphs: [
+          "One hero image may load immediately. Video, audio and real-time 3D load only after the visitor acts. Autoplaying background video and unprompted 3D scenes do not ship.",
+          "The interactive corridor on this site is the strict case. Before anyone presses start, the page contains one inline SVG and no 3D code whatsoever. Press start and the renderer arrives; scroll away and the render loop stops, because an IntersectionObserver — a long-standing, widely available browser API, baseline since March 2019 — tells the component it is no longer visible. Reduced-motion, small-screen and non-WebGL visitors never get past the still, which is drawn as vector art and costs nothing.",
+          "That is the whole discipline. It is not sophisticated, and it is why pages with a lot of media on them can still load like pages without any.",
+        ],
+        links: [
+          { label: "Walk the corridor experiment", href: "/services/creative-production#interactive-corridor-demo" },
+          { label: "Creative production services", href: "/services/creative-production" },
+          { label: "Talk through a media-heavy build", href: "/contact" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        title: "Web Vitals — Core Web Vitals metrics and thresholds",
+        url: "https://web.dev/articles/vitals",
+        publisher: "web.dev (Google)",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "AVIF image format — browser support table",
+        url: "https://caniuse.com/avif",
+        publisher: "Can I Use",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "AV1 video format — browser support table",
+        url: "https://caniuse.com/av1",
+        publisher: "Can I Use",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "KTX Artist Guide — Basis Universal texture compression for glTF",
+        url: "https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXArtistGuide.md",
+        publisher: "The Khronos Group",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "Intersection Observer API",
+        url: "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+        publisher: "MDN Web Docs",
+        accessed: "2026-12-03",
+      },
+    ],
+    relatedPostSlugs: [
+      "reproducible-blender-bpy-rigs-ffmpeg-pipelines",
+      "building-webgl-corridor-without-3d-assets",
+      "designing-accessible-dark-mode-brand-systems",
+    ],
+    relatedLinks: [
+      { label: "Creative Production", href: "/services/creative-production", kind: "Service" },
+      { label: "The corridor experiment", href: "/services/creative-production#interactive-corridor-demo", kind: "Demo" },
+      { label: "GPU & Linux Compute", href: "/services/gpu-compute", kind: "Service" },
+      { label: "Next.js SEO Best Practices", href: "/resources/nextjs-seo", kind: "Resource" },
+    ],
+  },
+  {
+    slug: "ai-automation-small-business-human-review-boundary",
+    title: "AI Automation for Small Businesses: Where It Saves Time, and Where a Human Still Signs",
+    seoTitle: "AI Automation: Where Human Review Still Matters",
+    category: "AI Developments",
+    topicCluster: "AI & Automation",
+    excerpt:
+      "The useful boundary is not technical. It is whether a named person owns the output. As of August 2026 the EU AI Act encodes a version of that same line in law — which makes it a good place to start drawing yours.",
+    author: "Ali Arshad",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    tags: ["AI Automation", "EU AI Act", "Human in the Loop", "n8n", "Governance"],
+    visual: {
+      src: "/images/site-visuals/blog/human-review-boundary.svg",
+      alt: "Four-rung review ladder for business AI automation: run unattended for deterministic reversible internal steps, sample and measure for internal judgement calls, named approval for anything a customer reads as a commitment, and do not automate irreversible or contested decisions.",
+      width: 1200,
+      height: 720,
+      caption: "Which rung a task sits on is decided by one question: if the output is wrong, who finds out first?",
+      darkDiagram: true,
+    },
+    editorialNote:
+      "Legal dates and obligations below are drawn from the AI Act text and from law-firm analysis cited at the end, checked on 3 December 2026. This is a practitioner's summary for scoping automation, not legal advice — the Digital Omnibus changes in particular were still settling when this was written, so confirm the final text before planning around any date.",
+    sections: [
+      {
+        heading: "The honest version of what automation is good at",
+        paragraphs: [
+          "Strip away the pitch and business automation earns its keep on a narrow, unglamorous band of work: moving a thing from where it arrived to where it belongs, in a consistent shape. Routing an enquiry to the right inbox. Pulling six fields out of an attachment into a fixed schema. Deduplicating a contact. Enriching a record. Putting something on a calendar and chasing it when it slips.",
+          "These share three properties. The output is deterministic enough to check, the failure is visible, and undoing it costs almost nothing. That is where unattended automation belongs, and for most small businesses it is also where the majority of the recoverable hours actually are — not in generating content, but in the twenty minutes a day spent retyping things between systems.",
+          "Language models widen the band. They do not move it. A model that extracts six fields reliably is doing the same job as a parser, with better tolerance for messy input and a new failure mode: it can be confidently wrong in a well-formatted way.",
+        ],
+        links: [
+          { label: "Workflow automation with self-hosted n8n", href: "/services/n8n-automation" },
+          { label: "When self-hosted n8n beats per-task SaaS", href: "/blog/when-self-hosted-n8n-beats-saas-automation" },
+        ],
+      },
+      {
+        heading: "The test that decides where review goes",
+        paragraphs: [
+          "Most 'human in the loop' policies fail because they are written as a feeling — important things get reviewed — which collapses the first time a queue gets long. A test that survives contact with a busy week needs to be answerable in one sentence.",
+          "The one I use: if this output is wrong, who finds out first — you, or the customer? If the answer is you, automate it and sample the results. If the answer is the customer, a named person approves every one before it leaves.",
+          "A second question catches the rest: can this be undone in five minutes with no one's permission? Payments, deletions, published posts and sent quotes all fail that test, and no confidence score should be allowed to overrule it.",
+        ],
+        bullets: [
+          "Deterministic, reversible, internal → run it unattended",
+          "Judgement, but internal and reversible → run it, review a fixed sample weekly, write down the error rate",
+          "Anything a customer reads as a commitment → the draft is generated, the send is a human act",
+          "Irreversible, contested or legally consequential → not a candidate for automation",
+        ],
+      },
+      {
+        heading: "The law now draws a version of the same line",
+        paragraphs: [
+          "This stopped being purely an operational question in 2026. Article 50 of the EU AI Act — the transparency obligations — applies from 2 August 2026. Its duties are specific rather than sweeping: systems that interact directly with people must be designed so a person is told they are dealing with an AI, unless that is obvious to a reasonably well-informed person; providers of systems generating synthetic audio, image, video or text must mark the output in a machine-readable format that is detectable as artificially generated; and deployers of deepfake content that could falsely appear authentic must disclose that it is artificial.",
+          "The clause most relevant to how you organise work is in Article 50(4). Where AI-generated or manipulated text is published to inform the public on matters of public interest, the disclosure duty applies — but it falls away where a person with editorial responsibility has subjected the content to human review or editorial control. The law is, in effect, saying that review by an accountable human changes the status of the output. That is the same boundary the operational test above is drawing, arrived at from a different direction.",
+          "On the heavier obligations: the Annex III standalone high-risk requirements, originally due on 2 August 2026, were pushed back under the Digital Omnibus agreement, with analysis reporting a new date of 2 December 2027. If any part of your plan depends on that timing, check the final adopted text rather than a summary — including this one.",
+        ],
+        links: [{ label: "MCP, tool use and guardrails for business AI agents", href: "/blog/mcp-tool-use-guardrails-business-ai-agents" }],
+      },
+      {
+        heading: "What this looks like as a build",
+        paragraphs: [
+          "Practically, the review boundary is a property of the pipeline, not a policy document. The automation should be physically unable to send the thing it is not allowed to send. That usually means the generating step writes to a queue rather than to the outside world, and a separate step — with a person attached to it — performs the release.",
+          "Two further habits make the difference between an automation you trust and one you quietly stop using. Log the input alongside the output, so that when something is wrong six weeks later you can reconstruct why rather than guess. And keep a written error rate from the sampled reviews: without one, 'it works well' is a vibe, and the first visible failure becomes an argument instead of a data point.",
+          "If you are scoping this, the most useful thing to bring is not a list of tools. It is a list of the steps you currently do by hand, each marked with who would find out first if it went wrong.",
+        ],
+        links: [
+          { label: "Scoped AI agents with explicit escalation", href: "/services/ai-agents" },
+          { label: "Start a conversation about a workflow", href: "/contact" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        title: "EU AI Act, Article 50 — Transparency obligations for providers and deployers of certain AI systems",
+        url: "https://artificialintelligenceact.eu/article/50/",
+        publisher: "EU Artificial Intelligence Act (Future of Life Institute)",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act)",
+        url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+        publisher: "EUR-Lex, Publications Office of the European Union",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "EU AI Act Omnibus agreement — postponed high-risk deadlines and other key changes",
+        url: "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+        publisher: "Gibson, Dunn & Crutcher LLP",
+        accessed: "2026-12-03",
+      },
+    ],
+    relatedPostSlugs: [
+      "mcp-tool-use-guardrails-business-ai-agents",
+      "when-self-hosted-n8n-beats-saas-automation",
+      "custom-web-app-vs-off-the-shelf-saas",
+    ],
+    relatedLinks: [
+      { label: "AI Agents & Guardrails", href: "/services/ai-agents", kind: "Service" },
+      { label: "n8n Workflow Automation", href: "/services/n8n-automation", kind: "Service" },
+      { label: "Read /llms.txt", href: "/llms.txt", kind: "Machine Readable" },
+      { label: "Project Planner", href: "/project-planner", kind: "Tool" },
+    ],
+  },
+  {
+    slug: "building-webgl-corridor-without-3d-assets",
+    title: "Building a WebGL Corridor With Four Planes and No 3D Assets",
+    seoTitle: "Build Log: A WebGL Corridor With No 3D Assets",
+    category: "Build Logs",
+    topicCluster: "Creative & Compute",
+    excerpt:
+      "An interactive scene that adds zero asset bytes to the page, three depth cues that did almost all the work, and one bug worth writing down: the structural ribs were rendering outside the walls, where nobody could see them.",
+    author: "Ali Arshad",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    tags: ["WebGL", "three.js", "React Three Fiber", "Progressive Enhancement", "Build Log"],
+    visual: {
+      src: "/images/site-visuals/blog/corridor-geometry-budget.svg",
+      alt: "Build diagram of the studio corridor: a cross-section showing the four shell planes, the rib ring sitting inside them and the coral run-light along the wall-to-floor junction, beside the three depth cues used and the load budget that keeps the 3D runtime off the page until a visitor presses start.",
+      width: 1200,
+      height: 720,
+      caption: "The whole scene: four planes for the shell, a rib per bay, two run-lights and one lit door.",
+      darkDiagram: true,
+    },
+    editorialNote:
+      "A build log for an experiment that exists on this site and can be opened and inspected. Everything described below is in the shipped component; the bug in section four is one I introduced and then found in a screenshot review.",
+    sections: [
+      {
+        heading: "The brief: an interactive beat that costs nothing unless used",
+        paragraphs: [
+          "The requirement was narrow. The Creative Production page needed one demonstration that a page can carry a genuine interactive moment, without that moment taxing the visitors who never touch it. Which ruled out most of how interactive 3D normally reaches the web: a downloaded scene, a texture set, a model-viewer bundle sitting in the initial payload.",
+          "So the constraint became the feature. No GLB. No textures. No video. If the scene could not be generated at runtime from a handful of numbers, it would not ship.",
+        ],
+      },
+      {
+        heading: "Four planes are a corridor",
+        paragraphs: [
+          "A corridor is a floor, a ceiling and two walls. At the scale a camera travels through it, each of those is one long plane, which means the entire shell is four draw calls and no geometry worth mentioning. Everything else is placed by a loop: a structural rib ringing the corridor at every bay, a ceiling lamp and a coral seam at every fourth bay, and a pool of light on the floor beneath each lamp.",
+          "The ribs are the only slightly clever part. A four-segment ring geometry, rotated 45 degrees, produces a clean square annulus; scaling it on one axis turns that into a rectangle matching the corridor's cross-section. Every rib in the scene shares that single buffer geometry.",
+        ],
+        bullets: [
+          "Shell: four planes, drawn with unlit materials that still take the scene fog",
+          "Ribs: one shared four-segment ring geometry, scaled per axis",
+          "Lights: thin additive planes — no actual light sources, so nothing is shaded at runtime",
+          "Destination: three stacked planes, exempted from fog so the door reads through the haze",
+        ],
+      },
+      {
+        heading: "Three cues do nearly all the work",
+        paragraphs: [
+          "Depth in a scene like this is carried by a surprisingly small number of things, and getting them right matters far more than adding detail.",
+          "First, two converging lines. A continuous coral run-light where each wall meets the floor gives the eye an unbroken perspective reference from the camera all the way to the far end. Removing it collapses the sense of distance almost completely, which is worth testing yourself before trusting the claim.",
+          "Second, rhythm. The ribs and lamps are not decoration; they are a beat you pass at a measurable rate. Without them the walk feels like a zoom. With them it feels like travel.",
+          "Third, exponential fog. It fades distance, hides the end of the geometry, and makes the one lit door — which is explicitly exempted from the fog — read as the only thing worth walking towards.",
+        ],
+      },
+      {
+        heading: "The bug: ribs rendered where nobody could see them",
+        paragraphs: [
+          "The first version of the scene looked flat and empty in the middle distance, and it took a side-by-side comparison against the static poster to work out why. The ribs were being built from the corridor's half-height outwards — an inner radius at the wall line and an outer radius beyond it. Every rib was therefore sitting entirely behind the walls, floor and ceiling, hidden by the shell it was supposed to be decorating.",
+          "The fix was one line: build the ring inwards instead, from just inside the shell to the shell line. It is a trivial mistake and an easy one to make, because the scene still renders, still runs at full speed, and simply looks a bit characterless — the kind of bug that survives a long time if you only ever review it by eye in motion.",
+          "The correction that followed was the opposite problem. With the ribs visible, the first thickness I tried turned the corridor into a striped tunnel. The shipped value is roughly a tenth of that, and only every fourth rib is coral. Structure should be felt rather than counted.",
+        ],
+      },
+      {
+        heading: "The load budget, which is the actual point",
+        paragraphs: [
+          "Before anyone presses start, the section contains one inline SVG — a one-point perspective projection of the same corridor, so the still and the live scene are recognisably the same place. There is no 3D code on the page at all; the renderer is behind a dynamic import that nothing triggers.",
+          "Press start and the runtime arrives. Scroll away and the render loop stops, because an IntersectionObserver reports the stage is no longer visible and the frame loop drops to on-demand. Pause does the same thing deliberately. An explicit exit control returns the visitor to the still and tears the scene down, because an interactive element that is hard to leave is a worse experience than one that was never offered.",
+          "Three groups never see the WebGL path at all: anyone whose system requests reduced motion, anyone on a small screen, and anyone whose browser cannot give us a WebGL context. They get the vector still, which carries the same idea with no scripting. A crash in the scene falls back to the same place.",
+        ],
+        links: [
+          { label: "Open the corridor experiment", href: "/services/creative-production#interactive-corridor-demo" },
+          { label: "Web-ready video and 3D without wrecking page speed", href: "/blog/web-ready-video-and-3d-without-wrecking-page-speed" },
+        ],
+      },
+      {
+        heading: "When I would not build this",
+        paragraphs: [
+          "Almost always. A real-time scene is justified when the interaction itself is the thing being communicated — here, that a page can hold one without becoming slow. It is not justified because a competitor's site has one, and it is actively harmful on a page whose job is to get somebody to a price or a contact form.",
+          "The useful transferable part is not the corridor. It is the pattern underneath it: generate rather than download, load nothing until intent, suspend when off-screen, and give every visitor who cannot or does not want the enhanced version something that was designed rather than something that is missing.",
+        ],
+        links: [
+          { label: "Custom web application development", href: "/services/web-development" },
+          { label: "Discuss an interactive build", href: "/contact" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        title: "Intersection Observer API",
+        url: "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+        publisher: "MDN Web Docs",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "prefers-reduced-motion CSS media feature",
+        url: "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        publisher: "MDN Web Docs",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "three.js documentation — FogExp2",
+        url: "https://threejs.org/docs/#api/en/scenes/FogExp2",
+        publisher: "three.js",
+        accessed: "2026-12-03",
+      },
+    ],
+    relatedPostSlugs: [
+      "web-ready-video-and-3d-without-wrecking-page-speed",
+      "reproducible-blender-bpy-rigs-ffmpeg-pipelines",
+      "building-20-browser-games-typescript",
+    ],
+    relatedLinks: [
+      { label: "The corridor experiment", href: "/services/creative-production#interactive-corridor-demo", kind: "Demo" },
+      { label: "Creative Production", href: "/services/creative-production", kind: "Service" },
+      { label: "Custom Web Development", href: "/services/web-development", kind: "Service" },
+      { label: "Browser games built in TypeScript", href: "/games", kind: "Demo" },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

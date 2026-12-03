@@ -96,7 +96,7 @@ export function EditorialFeature() {
       const rect = plate.getBoundingClientRect();
       const span = window.innerHeight + rect.height;
       if (span <= 0) return;
-      // -1 entering from below → +1 leaving through the top.
+      // -1 entering from below -> +1 leaving through the top.
       const progress = 1 - ((rect.top + rect.height) / span) * 2;
       layer.style.transform = `translate3d(0, ${(progress * 9).toFixed(2)}px, 0)`;
     };
@@ -106,17 +106,17 @@ export function EditorialFeature() {
       frame = window.requestAnimationFrame(update);
     };
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer2 = new IntersectionObserver((entries) => {
       onScreen = entries.some((e) => e.isIntersecting);
       if (onScreen) update();
     });
-    observer.observe(plate);
+    observer2.observe(plate);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
-      observer.disconnect();
+      observer2.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
@@ -126,57 +126,59 @@ export function EditorialFeature() {
 
   return (
     <section className="section section--surface editorial" aria-labelledby="editorial-title">
-      <div className="container editorial__inner">
-        <figure className="editorial__plate" ref={plateRef}>
-          <div className="editorial__parallax" ref={parallaxRef}>
-            <Image
-              src="/images/editorial/what-we-build.webp"
-              alt="Studio-created editorial concept: an anonymous seated figure holding an open newspaper whose headline reads WHAT WE BUILD."
-              width={1672}
-              height={941}
-              sizes="(min-width: 1280px) 1180px, 96vw"
-              className="editorial__img"
-            />
+      <div className="container">
+        {/* Plate and directions are one object: the image states what the
+            studio builds, the rail attached to it says where to start. */}
+        <figure className="editorial__figure">
+          <div className="editorial__plate" ref={plateRef}>
+            <div className="editorial__parallax" ref={parallaxRef}>
+              <Image
+                src="/images/editorial/what-we-build.webp"
+                alt="Studio-created editorial concept: an anonymous seated figure holding an open newspaper whose headline reads WHAT WE BUILD."
+                width={1672}
+                height={941}
+                sizes="(min-width: 1280px) 1180px, 96vw"
+                className="editorial__img"
+              />
+            </div>
+            <span className="editorial__grade" aria-hidden="true" />
+            <span className="editorial__light" aria-hidden="true" />
+            <span className="editorial__vignette" aria-hidden="true" />
+            <span className="editorial__badge">Studio concept</span>
           </div>
-          <span className="editorial__grade" aria-hidden="true" />
-          <span className="editorial__light" aria-hidden="true" />
-          <span className="editorial__vignette" aria-hidden="true" />
-          <span className="editorial__badge">Studio-created concept</span>
+
+          <figcaption className="editorial__rail">
+            <div className="editorial__lede">
+              <h2 className="section-title" id="editorial-title">
+                What we build
+              </h2>
+              <p>Three directions. Start with whichever sits closest to the problem you have.</p>
+              <p className="fine-print editorial__note">
+                Anonymous model — not Ali Arshad, and not a client.
+              </p>
+            </div>
+
+            <ul className="editorial__routes">
+              {DIRECTIONS.map((d) => (
+                <li key={d.label}>
+                  <TrackedLink
+                    href={d.href}
+                    event="cta_click"
+                    props={{ placement: "editorial-feature", label: d.label }}
+                    className="editorial__route"
+                  >
+                    <Icon name={d.icon} size={18} className="editorial__route-icon" />
+                    <span className="editorial__route-text">
+                      <strong>{d.label}</strong>
+                      <span>{d.detail}</span>
+                    </span>
+                    <Icon name="arrow-right" size={15} className="editorial__route-arrow" />
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
+          </figcaption>
         </figure>
-
-        <div className="editorial__copy">
-          <div className="editorial__lede">
-            <h2 className="section-title" id="editorial-title">
-              What we build
-            </h2>
-            <p className="section-sub">
-              Three directions the studio is built around. Start with whichever sits closest to the problem you have.
-            </p>
-            <p className="fine-print editorial__note">
-              Studio-created editorial concept. The subject is an anonymous model — not Ali Arshad, and not a client.
-            </p>
-          </div>
-
-          <ul className="editorial__routes">
-            {DIRECTIONS.map((d) => (
-              <li key={d.label}>
-                <TrackedLink
-                  href={d.href}
-                  event="cta_click"
-                  props={{ placement: "editorial-feature", label: d.label }}
-                  className="editorial__route"
-                >
-                  <Icon name={d.icon} size={18} className="editorial__route-icon" />
-                  <span className="editorial__route-text">
-                    <strong>{d.label}</strong>
-                    <span>{d.detail}</span>
-                  </span>
-                  <Icon name="arrow-right" size={15} className="editorial__route-arrow" />
-                </TrackedLink>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
