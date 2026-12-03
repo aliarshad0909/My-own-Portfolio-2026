@@ -29,9 +29,10 @@ function supportsWebGL(): boolean {
 
 /**
  * Progressive-enhancement loader for the single Homepage Hero React Three Fiber element.
- * Mounts only after hydration on desktop viewports when WebGL is supported and
- * `prefers-reduced-motion: reduce` is NOT active. Falls back silently to the
- * existing CSS obsidian-and-coral `.hero__accent` backdrop.
+ * Mounts only after hydration on desktop viewports when WebGL is supported,
+ * `prefers-reduced-motion: reduce` is NOT active, and the visitor has actually
+ * engaged with the page. Falls back silently to the existing CSS
+ * obsidian-and-coral `.hero__accent` backdrop.
  */
 export function StudioHeroCanvasLoader() {
   const [enabled, setEnabled] = useState(false);
@@ -43,7 +44,6 @@ export function StudioHeroCanvasLoader() {
 
     let cancelled = false;
     let activated = false;
-    let timerId: number | undefined;
 
     const activate = () => {
       if (cancelled || activated) return;
@@ -54,10 +54,13 @@ export function StudioHeroCanvasLoader() {
     };
 
     const arm = () => {
-      // Load Three.js only on first desktop interaction or well after LCP/TBT settles.
+      // Three.js is ~900KB. It loads on a genuine signal of engagement and on
+      // nothing else: a visitor who reads the hero and leaves never pays for a
+      // decorative accent. There is deliberately no timer here — a timeout is
+      // not user intent, and the CSS `.hero__accent` backdrop already carries
+      // the composition on its own.
       window.addEventListener("pointermove", activate, { once: true, passive: true });
       window.addEventListener("scroll", activate, { once: true, passive: true });
-      timerId = window.setTimeout(activate, 3500);
     };
 
     if (document.readyState === "complete") {
@@ -71,7 +74,6 @@ export function StudioHeroCanvasLoader() {
       window.removeEventListener("load", arm);
       window.removeEventListener("pointermove", activate);
       window.removeEventListener("scroll", activate);
-      if (timerId !== undefined) window.clearTimeout(timerId);
     };
   }, []);
 
