@@ -26,10 +26,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const game = getGame(slug);
   if (!game) return {};
-  const rawTitle = `${game.title} — Browser Game`;
-  const title = rawTitle.length <= 47 ? rawTitle : `${game.title.slice(0, 44).trimEnd()}…`;
-  const rawDesc = `${game.summary} Original playable browser experiment by Ali Arshad.`;
-  const description = rawDesc.length <= 155 ? rawDesc : `${rawDesc.slice(0, 152).trimEnd()}…`;
+  // Length is `pageMetadata`'s job; pre-truncating here to the old 47-character
+  // brand-suffix budget meant the helper appended the brand to an already
+  // ellipsised title. See the note in `lib/seo-metadata.ts`.
+  const title = `${game.title} — Browser Game`;
+  const description = `${game.summary} Original playable browser experiment by Ali Arshad.`;
   return pageMetadata({
     title,
     description,
