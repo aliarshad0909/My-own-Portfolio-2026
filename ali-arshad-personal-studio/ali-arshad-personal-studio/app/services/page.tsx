@@ -15,6 +15,7 @@ import { SERVICE_HUBS, type ServiceHub } from "@/lib/seo/service-hubs";
 import { SERVICES, contactHref } from "@/lib/services";
 import { SOURCING_CATALOG_PATH, SOURCING_CATALOG_STATS } from "@/lib/sourcing-catalog-meta";
 import { professionalServiceSchema, serviceListSchema, type FaqItem } from "@/lib/structured-data";
+import { CREATIVE_PROOF_LABEL } from "@/lib/creative-videos";
 
 const PUBLISHED_HUBS = SERVICE_HUBS.filter((h) => isIndexable(h.publicationState));
 
@@ -95,7 +96,7 @@ const SERVICE_FUNNELS: FunnelCard[] = [
     primaryHref: "/services/creative-production",
     primaryLabel: "Open Creative Production",
     proofHref: "/services/creative-production#motion-examples",
-    proofLabel: "13 Playable Videos, 3 VO Cues & 4 Visual Demos",
+    proofLabel: CREATIVE_PROOF_LABEL,
     links: [
       { label: "Creative Production Hub", href: "/services/creative-production" },
       { label: "Brand & Identity Systems", href: "/services/branding" },
@@ -199,7 +200,7 @@ export default function ServicesPage() {
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">Direct paths by need</p>
             <h2 className="section-title section-title--sm" id="compare-services-title">
-              Five studio areas — start directly where you need help
+              {SERVICE_FUNNELS.length} studio areas — start directly where you need help
             </h2>
           </div>
 
@@ -256,7 +257,7 @@ export default function ServicesPage() {
           <div className="section-head">
             <p className="eyebrow eyebrow--plain">Capability reference &amp; delivery boundaries</p>
             <h2 className="section-title section-title--sm" id="capability-reference-title">
-              Scope summary across all six studio pillars
+              Who delivers what, across every capability
             </h2>
             <p className="section-sub">
               Clear breakdown of what Ali delivers directly versus specialist work coordinated transparently through the{" "}

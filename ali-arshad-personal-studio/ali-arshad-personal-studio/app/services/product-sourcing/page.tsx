@@ -80,15 +80,17 @@ export default function ProductSourcingPage() {
           <ButtonLink href={SOURCING_CATALOG_PATH} variant="secondary" icon={null}>
             Search {SOURCING_CATALOG_STATS.totalUniqueProducts.toLocaleString()} catalog products
           </ButtonLink>
+          {/* Tertiary: a download is not a next step for a first-time visitor, so it
+              reads as a link rather than a third button competing with the quote CTA. */}
           <a
             href={MASTER_CATALOG_PDF_PATH}
             target="_blank"
             rel="noopener noreferrer"
             download="Ali-Arshad-Product-Sourcing-Catalogue.pdf"
-            className="btn btn--secondary btn--md"
+            className="arrow-link hero__tertiary"
           >
-            <span>Master Catalogue (PDF)</span>
-            <Icon name="arrow-up-right" size={16} className="btn__icon" />
+            <span>Or download the Master Catalogue (PDF)</span>
+            <Icon name="arrow-up-right" size={15} />
           </a>
         </div>
       </PageHero>
@@ -100,15 +102,20 @@ export default function ProductSourcingPage() {
       />
 
       <section className="container" aria-label="Sourcing scope and role disclosure">
-        <p className="notice notice--wide">
-          <Icon name="alert" size={18} />
-          <span>
-            <strong>Clear coordination boundary:</strong> Ali Arshad Personal Studio coordinates supplier research, competitive quote comparison,
-            sample evaluation, agreed quality checkpoints, and delivery-option analysis. We are <strong>not</strong> a factory owner, licensed customs
-            broker, or freight forwarder — manufacturing, accredited lab certification, customs clearance, and route-dependent DDP delivery rely on
-            qualified suppliers and licensed third-party providers.
-          </span>
+        {/* The full boundary is preserved verbatim in the disclosure. What changed is
+            that it no longer occupies the second screen of the page as an alert. */}
+        <p className="scope-line">
+          Ali is an independent sourcing coordinator — not a factory owner, customs broker or freight forwarder.
         </p>
+        <details className="disclosure">
+          <summary>Exactly what is coordinated, and what qualified third parties handle</summary>
+          <p>
+            Ali Arshad Personal Studio coordinates supplier research, competitive quote comparison, sample evaluation, agreed quality
+            checkpoints, and delivery-option analysis. We are <strong>not</strong> a factory owner, licensed customs broker, or freight
+            forwarder — manufacturing, accredited lab certification, customs clearance, and route-dependent DDP delivery rely on qualified
+            suppliers and licensed third-party providers.
+          </p>
+        </details>
       </section>
 
       {/* Catalog-Backed Product Examples Showcase */}

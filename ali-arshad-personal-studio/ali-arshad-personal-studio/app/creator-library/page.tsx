@@ -17,6 +17,7 @@ import {
 } from "@/lib/creator-library";
 import { pageMetadata } from "@/lib/seo";
 import { siteBaseUrl } from "@/lib/site";
+import { CREATIVE_PROOF_LABEL } from "@/lib/creative-videos";
 
 export const metadata: Metadata = pageMetadata({
   title: "Creator Library — 46 Free Packs & 508 SFX",
@@ -102,15 +103,23 @@ export default function CreatorLibraryPage() {
           </div>
         </dl>
 
-        <p className="notice notice--wide" style={{ marginTop: "16px" }}>
-          <Icon name="alert" size={18} />
-          <span>
-            <strong>Curated library &amp; creator attribution notice:</strong> This hub is curated and hosted by{" "}
-            <strong>Ali Arshad Personal Studio</strong>, clearly separating Ali&rsquo;s own studio originals from third-party assets (including Oculus
-            Audio Pack 01 by Oculus VR, LLC under CC BY 4.0, Poly Haven CC0 3D models, Graphic Foundry CC0 After Effects files, Blender Foundation /
-            Erindale Woodford scenes, Mixkit templates, and editorial photography). Third-party files are <strong>never claimed as Ali&rsquo;s original creations</strong>; original creator credits and licenses stay intact on every item.
-          </span>
+        {/* Every creator credit and licence below is preserved word for word, and
+            each item carries its own label in the browser. What changed is that the
+            full list no longer sits between the stats and the library itself. */}
+        <p className="scope-line" style={{ marginTop: "16px" }}>
+          Studio originals and curated third-party packs are labelled separately on every item, and each keeps its original creator credit and
+          licence.
         </p>
+        <details className="disclosure">
+          <summary>Curated library &amp; creator attribution, in full</summary>
+          <p>
+            This hub is curated and hosted by <strong>Ali Arshad Personal Studio</strong>, clearly separating Ali&rsquo;s own studio originals
+            from third-party assets (including Oculus Audio Pack 01 by Oculus VR, LLC under CC BY 4.0, Poly Haven CC0 3D models, Graphic Foundry
+            CC0 After Effects files, Blender Foundation / Erindale Woodford scenes, Mixkit templates, and editorial photography). Third-party
+            files are <strong>never claimed as Ali&rsquo;s original creations</strong>; original creator credits and licenses stay intact on
+            every item.
+          </p>
+        </details>
       </section>
 
       <section className="section section--tight" id="browse-library" aria-labelledby="browse-library-title">
@@ -194,7 +203,7 @@ export default function CreatorLibraryPage() {
               <Link href="/services/creative-production" prefetch={false} className="hub-link-card">
                 <span className="hub-link-card__kind">Creative Production Hub</span>
                 <span className="hub-link-card__title">
-                  <span>13 Playable Videos, 3 VO Cues &amp; 4 Visual Demos</span>
+                  <span>{CREATIVE_PROOF_LABEL}</span>
                   <Icon name="arrow-up-right" size={16} />
                 </span>
                 <span className="hub-link-card__desc">
