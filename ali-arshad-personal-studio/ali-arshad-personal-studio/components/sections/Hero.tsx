@@ -31,8 +31,12 @@ export function Hero() {
             <span className="hero__line hero__line--accent">build, or create?</span>
           </h1>
 
+          {/* Names the audience and the three outcomes in one breath. The studio's
+              other two areas (compute, resource library) are deliberately left to
+              the cards below rather than crowded into the hero. */}
           <p className="hero__lead">
-            I work directly with you on product sourcing, practical software, and creative production. Specialists join when a project needs them.
+            I work directly with founders and small teams — sourcing products, building the software that runs the operation, and producing the
+            video and brand work around it. Specialists join only when a project needs them.
           </p>
 
           <div className="hero__actions">

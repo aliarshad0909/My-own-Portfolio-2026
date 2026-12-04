@@ -1788,7 +1788,11 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
       darkDiagram: true,
     },
     scopeNotice:
-      "Clear provenance: every clip below is labelled either an authorized portfolio or client edit, with the original credits left intact, or a first-party studio demonstration. Nothing is stock footage standing in for work I did not do.",
+      // Deliberately narrow. The per-clip labels and the notice beside the player
+      // already explain the authorized-vs-studio split and the preserved credits;
+      // repeating that here made the same policy appear three times on one page.
+      // This keeps only the claim nothing else on the page makes.
+      "Nothing here is stock footage standing in for work I did not do.",
     facts: [
       { label: "Video & motion", value: "Short-form edits, motion & social ads" },
       { label: "3D pipeline", value: "Reproducible Blender / Python scenes" },
@@ -2037,11 +2041,13 @@ export const MORE_HUB_ENRICHMENT: Record<string, ServiceHubEnrichment> = {
     demoHeading: "Verified encoding pipeline (distinct from video reels)",
     demoLead:
       "The playable Studio Motion Demos above show finished motion output. Separately, the engineering case study below documents the automated ffmpeg/ffprobe encoding CLI (28 tests) used to prepare fast web and social video deliverables.",
+    // The two provenance lines that used to sit here restated the clip counts and
+    // the labelling policy a third time on this page — the scope notice states it
+    // once at the top, the player legend derives the counts from the data, and
+    // every card carries its own provenance label. Only the 3D note is unique.
     pendingMedia: {
-      heading: "Media provenance & 3D render note",
+      heading: "3D render note",
       lines: [
-        "Eight authorized portfolio and client video edits plus five first-party studio narrative/motion demos (13 clips total) are playable above with lazy-loaded WebP posters and WebVTT captions.",
-        "Three transcribed ElevenLabs voiceover samples and four studio-created visual demonstrations are clearly separated and labelled by provenance.",
         "The scripted Blender/bpy scene builder (20 tests) is ready for per-engagement renders; bespoke 3D product turntables are rendered to spec per client brief.",
       ],
     },

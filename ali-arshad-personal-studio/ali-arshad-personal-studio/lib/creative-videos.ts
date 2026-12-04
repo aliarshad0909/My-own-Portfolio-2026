@@ -15,6 +15,9 @@
  *  - See `docs/MEDIA-ASSETS-AND-DEMOS-INVENTORY.md` for the full file-by-file inventory.
  */
 
+import { CREATIVE_AUDIO_SAMPLES } from "@/lib/creative-audio";
+import { CREATIVE_DEMOS } from "@/lib/creative-demos";
+
 export type ShowcaseVideoItem = {
   id: string;
   title: string;
@@ -304,3 +307,11 @@ export const VIDEO_CLEARANCE_SUMMARY = {
 
 export const CLIENT_VIDEO_RIGHTS_NOTICE =
   "Client and portfolio edits keep their original deliverable credits and branding. Studio originals are produced here. Every clip carries captions and a transcript, and loads only when you press play.";
+
+/**
+ * One derived label for the creative proof on offer, so the cross-links on
+ * /services and /creator-library cannot drift out of step with the data the way
+ * the hardcoded "13 Playable Videos, 3 VO Cues & 4 Visual Demos" string could.
+ */
+export const CREATIVE_PROOF_LABEL =
+  `${APPROVED_PUBLIC_VIDEOS.length} playable videos, ${CREATIVE_AUDIO_SAMPLES.length} VO cues & ${CREATIVE_DEMOS.length} visual demos`;

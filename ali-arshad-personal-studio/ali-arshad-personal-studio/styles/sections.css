@@ -9574,3 +9574,59 @@ section,
     transform: none !important;
   }
 }
+
+/* ───────── Scope lines ─────────
+   Accurate service limits, stated once, in plain text. These replaced two
+   alert-styled `notice--wide` blocks that sat immediately below the hero on the
+   sourcing and GPU funnels. The full wording is preserved in the adjacent
+   `.disclosure`; only the visual weight and position changed. */
+
+.scope-line {
+  margin: 0;
+  max-width: var(--measure-sm);
+  padding-left: 14px;
+  border-left: 2px solid var(--coral-line);
+  color: var(--muted);
+  font-size: 0.975rem;
+  line-height: 1.62;
+}
+
+.scope-line + .disclosure {
+  margin-top: 14px;
+  max-width: var(--measure-sm);
+}
+
+/* A catalogue download is a tertiary action: it reads as a link beside the
+   hero buttons rather than a third button competing with the quote CTA. */
+.hero__tertiary {
+  align-self: center;
+}
+
+/* ───────── Touch targets in stacked link lists ─────────
+   WCAG 2.5.8's exception covers links inline in a sentence; it does not cover a
+   vertical list of navigation links. Measured on a 390px viewport, rows in
+   `.funnel-card__links` were 17px tall with a 6px gap, and the wrapped
+   `.site-footer__explore` row was 22px with a 6.4px row gap. Desktop rhythm is
+   untouched — this only applies below the tablet breakpoint. */
+
+@media (max-width: 767px) {
+  .funnel-card__links {
+    gap: 0;
+  }
+
+  .funnel-card__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .site-footer__explore {
+    row-gap: 0;
+  }
+
+  .site-footer__explore a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}

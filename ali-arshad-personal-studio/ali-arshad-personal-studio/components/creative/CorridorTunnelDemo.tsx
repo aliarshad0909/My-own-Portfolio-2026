@@ -108,7 +108,12 @@ export function CorridorTunnelDemo() {
   const effectivePhase: CorridorPhase = visible ? phase : "paused";
   const pct = Math.round(progress * 100);
 
-  if (support === "unavailable") {
+  // Anything other than a confirmed-capable browser gets the still, and gets it
+  // from the very first paint. `support` starts as "checking", so this is also
+  // what the server renders: the launch control is never in the initial HTML,
+  // and therefore never appears on a phone only to be removed on hydration.
+  // No-JS visitors stay here too, which is correct — the walk needs JS.
+  if (support !== "ok") {
     return (
       <div className="corridor-demo">
         <div className="corridor-demo__stage">
@@ -119,8 +124,8 @@ export function CorridorTunnelDemo() {
           />
         </div>
         <p className="fine-print">
-          The walk-through is held back on small screens, on devices without WebGL, and whenever your system is set to reduce motion. The still
-          above is the same corridor, projected as scalable vector artwork instead.
+          This is a still of the corridor, drawn as scalable vector artwork. The walk-through needs a desktop-width screen with WebGL, and it
+          stays off whenever your system is set to reduce motion.
         </p>
       </div>
     );
@@ -151,14 +156,15 @@ export function CorridorTunnelDemo() {
                   <Icon name="play" size={16} className="btn__icon" />
                 </button>
                 <p className="corridor-demo__launch-note">
-                  A {DURATION}-second walk to the far door. Nothing 3D downloads until you press this, and you can stop at any point.
+                  A {DURATION}-second walk to the far door, with pause, replay and exit once you are inside. Nothing 3D downloads until you
+                  press this.
                 </p>
               </div>
             </div>
           </>
         )}
 
-        {started && support === "ok" ? (
+        {started ? (
           <div className="corridor-demo__overlay">
             <span className="corridor-demo__stat">
               {phase === "finished" ? "Exit reached" : `Depth ${pct}%`}

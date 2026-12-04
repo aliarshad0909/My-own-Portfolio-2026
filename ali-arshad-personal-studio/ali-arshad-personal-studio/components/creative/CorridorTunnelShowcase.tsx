@@ -19,7 +19,7 @@ const NOTES: { term: string; detail: string }[] = [
   {
     term: "It costs nothing unless used",
     detail:
-      "The 3D runtime downloads only when you press start, the render loop halts while paused or scrolled away, and reduced-motion, small-screen and non-WebGL visitors get the vector still instead.",
+      "The 3D runtime downloads only once the walk is actually started, the render loop halts while paused or scrolled away, and reduced-motion, small-screen and non-WebGL visitors get the vector still instead — for them nothing 3D is ever fetched at all.",
   },
 ];
 
@@ -41,9 +41,13 @@ export function CorridorTunnelShowcase({ id = "interactive-corridor-demo", surfa
           <h2 className="section-title" id={`${id}-title`}>
             Walk a corridor built entirely in code
           </h2>
+          {/* This copy must not promise a control. The demo below decides at
+              runtime whether the walk-through is offered at all — it is held
+              back on phones, without WebGL, and under reduced-motion — and it
+              states its own terms there. */}
           <p className="section-sub">
             One studio experiment, kept separate from the client work above: a lit corridor with a door at the end, written as geometry rather
-            than downloaded as a 3D scene. Press start, walk it once, and the page hands control straight back to you.
+            than downloaded as a 3D scene, costing the page nothing until it is asked for.
           </p>
         </div>
       </div>

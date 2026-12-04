@@ -105,14 +105,65 @@ export default function GpuComputePage() {
       </PageHero>
 
       <section className="container" aria-label="Service boundary notice">
-        <p className="notice notice--wide">
-          <Icon name="alert" size={18} />
-          <span>
-            <strong>Clear capacity &amp; pricing boundary:</strong> No self-serve checkout, guaranteed regions, uptime SLA, or enterprise
-            compliance certifications are claimed here. Hardware fit, live availability, access method, backup responsibility, and custom pricing
-            are confirmed in writing before any engagement starts.
-          </span>
+        {/* The limits stay on the page, in full, and stay accurate. They no longer
+            sit in an alert box ahead of the workloads a visitor came to read. */}
+        <p className="scope-line">
+          Quote-led access to a single host. Capacity, hardware fit and pricing are confirmed in writing before anything starts — there is no
+          self-serve checkout.
         </p>
+        <details className="disclosure">
+          <summary>What is deliberately not claimed here</summary>
+          <p>
+            No self-serve checkout, guaranteed regions, uptime SLA, or enterprise compliance certifications are claimed here. Hardware fit,
+            live availability, access method, backup responsibility, and custom pricing are confirmed in writing before any engagement starts.
+          </p>
+        </details>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="gpu-workloads-title">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow--plain">Practical workloads (non-AI &amp; AI)</p>
+            <h2 className="section-title" id="gpu-workloads-title">
+              Workloads evaluated where supported by confirmed hardware
+            </h2>
+            <p className="section-sub">
+              Focused on practical rendering, Linux dev/test, batch processing, and modest inference — never marketed as an enterprise cloud fleet.
+            </p>
+          </div>
+
+          <ul className="gpu-workload-grid">
+            {GPU_WORKLOADS.map((w) => (
+              <li key={w.title} className="panel gpu-workload-card">
+                <div className="hub-deliverable__head">
+                  <span className="hub-deliverable__icon" aria-hidden="true">
+                    <Icon name={w.icon} size={18} />
+                  </span>
+                  <h3 className="hub-deliverable__title">{w.title}</h3>
+                </div>
+                <p className="hub-deliverable__detail">{w.summary}</p>
+                <ul className="check-list" style={{ marginTop: "10px" }}>
+                  {w.examples.map((ex) => (
+                    <li key={ex}>
+                      <Icon name="check" size={15} />
+                      <span>{ex}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="fine-print" style={{ marginTop: "12px" }}>
+                  {w.fitNote}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div style={{ marginTop: "20px" }}>
+            <Link href={`${GPU_COMPUTE_PATH}/workloads`} prefetch={false} className="arrow-link">
+              <span>See full supported vs. unsupported workload limits</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* Focused GPU & Compute Deep-Dive Directory (6 Subpages) */}
@@ -246,51 +297,6 @@ export default function GpuComputePage() {
         </div>
       </section>
 
-      <section className="section section--surface" aria-labelledby="gpu-workloads-title">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow eyebrow--plain">Practical workloads (non-AI &amp; AI)</p>
-            <h2 className="section-title" id="gpu-workloads-title">
-              Workloads evaluated where supported by confirmed hardware
-            </h2>
-            <p className="section-sub">
-              Focused on practical rendering, Linux dev/test, batch processing, and modest inference — never marketed as an enterprise cloud fleet.
-            </p>
-          </div>
-
-          <ul className="gpu-workload-grid">
-            {GPU_WORKLOADS.map((w) => (
-              <li key={w.title} className="panel gpu-workload-card">
-                <div className="hub-deliverable__head">
-                  <span className="hub-deliverable__icon" aria-hidden="true">
-                    <Icon name={w.icon} size={18} />
-                  </span>
-                  <h3 className="hub-deliverable__title">{w.title}</h3>
-                </div>
-                <p className="hub-deliverable__detail">{w.summary}</p>
-                <ul className="check-list" style={{ marginTop: "10px" }}>
-                  {w.examples.map((ex) => (
-                    <li key={ex}>
-                      <Icon name="check" size={15} />
-                      <span>{ex}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="fine-print" style={{ marginTop: "12px" }}>
-                  {w.fitNote}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <div style={{ marginTop: "20px" }}>
-            <Link href={`${GPU_COMPUTE_PATH}/workloads`} prefetch={false} className="arrow-link">
-              <span>See full supported vs. unsupported workload limits</span>
-              <Icon name="arrow-right" size={15} />
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <section className="section" id="hardware-specs" aria-labelledby="hardware-specs-title">
         <div className="container">
