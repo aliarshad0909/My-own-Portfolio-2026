@@ -65,9 +65,22 @@ describe("search result metadata limits", () => {
 
     assert.ok(String(metadata.title).length <= SEO_TITLE_MAX_CHARS);
     assert.ok(String(metadata.description).length <= SEO_DESCRIPTION_MAX_CHARS);
-    assert.ok(String(metadata.title).endsWith(" | Ali Arshad"));
-    assert.ok(!String(metadata.title).includes("detail |"));
+    // A title too long to carry the brand drops the brand rather than cutting
+    // the title short of it, so a snippet never reads "…mid-phrase | Ali Arshad".
+    assert.ok(!String(metadata.title).endsWith(" | Ali Arshad"));
+    assert.ok(!String(metadata.title).includes("… |"));
     assert.ok(String(metadata.description).endsWith("…"));
+  });
+
+  it("keeps the brand suffix whenever the whole title fits beside it", () => {
+    const metadata = pageMetadata({
+      title: "Global Sourcing: Comparison & Landed Cost",
+      description: "A concise description that fits.",
+      path: "/services/global-sourcing",
+    });
+
+    assert.equal(metadata.title, "Global Sourcing: Comparison & Landed Cost | Ali Arshad");
+    assert.ok(String(metadata.title).length <= SEO_TITLE_MAX_CHARS);
   });
 
   it("keeps short and already-branded metadata unchanged", () => {

@@ -416,7 +416,7 @@ export const SERVICE_HUBS: ServiceHub[] = [
     // Differentiated from /services/product-sourcing, which is the catalogue-backed
     // funnel. Both previously read "… Supply Chain Coordination", so they competed
     // for one intent. This title states what the four spokes under it actually do.
-    title: "Global Sourcing: Supplier Research, Comparison & Landed Cost",
+    title: "Global Sourcing: Comparison & Landed Cost",
     h1: "Global sourcing coordination",
     lead: "Supplier research, comparison and landed-cost analysis, grounded in a supply-chain background — coordination and tooling, not brokerage.",
     intent: "For brands and operators who need help finding, comparing and costing suppliers, with clear-eyed numbers behind the decision.",

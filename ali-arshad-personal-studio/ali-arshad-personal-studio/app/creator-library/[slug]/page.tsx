@@ -31,10 +31,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = getCreatorResource(slug);
   if (!item) return {};
-  const rawTitle = `${item.title} — Creator Library`;
-  const title = rawTitle.length <= 47 ? rawTitle : `${item.title.slice(0, 44).trimEnd()}…`;
-  const rawDesc = `${item.summary} (${item.fileFormat}, ${item.sizeLabel}, ${item.licenseLabel}).`;
-  const description = rawDesc.length <= 155 ? rawDesc : `${rawDesc.slice(0, 152).trimEnd()}…`;
+  // Length is `pageMetadata`'s job. This used to pre-truncate to a hardcoded 47
+  // characters — the old brand-suffix budget — so the helper then appended the
+  // brand to an already-ellipsised string, producing "Blender 5.3 Official
+  // Splash Screen Scene… | Ali Arshad". Hand it the full title instead.
+  const title = `${item.title} — Creator Library`;
+  const description = `${item.summary} (${item.fileFormat}, ${item.sizeLabel}, ${item.licenseLabel}).`;
   return pageMetadata({
     title,
     description,
