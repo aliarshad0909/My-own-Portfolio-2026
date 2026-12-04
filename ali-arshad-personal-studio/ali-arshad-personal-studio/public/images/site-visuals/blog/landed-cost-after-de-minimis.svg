@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="A comparison of how a small import shipment was costed before and after the de minimis suspension. The left column shows the old estimate: factory unit price plus freight, with duty, fees and entry absorbed by the eight hundred dollar exemption. The right column shows the same shipment now: factory unit price, freight, duty determined by tariff classification, customs fees, and brokerage or entry filing, all of which must be divided across a small number of units.">
+  <title>Small-Shipment Landed Cost, Before and After the De Minimis Suspension</title>
+  <defs>
+    <linearGradient id="bg-lc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1116"/><stop offset="100%" stop-color="#131b21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="16" fill="url(#bg-lc)"/>
+  <rect x="1" y="1" width="1198" height="718" rx="15" fill="none" stroke="#253038" stroke-width="2"/>
+
+  <text x="56" y="64" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.2" fill="#ff7a5c">SOURCING &#183; SMALL-SHIPMENT LANDED COST</text>
+  <text x="56" y="106" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#eef2f6">The cushion that hid the real cost</text>
+  <text x="56" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#9aa7b4">Same shipment. The arithmetic did not get harder — it stopped being optional.</text>
+
+  <g font-family="system-ui, sans-serif">
+    <!-- BEFORE -->
+    <rect x="56" y="178" width="520" height="458" rx="12" fill="#111b16" stroke="#2c4238" stroke-width="1.5"/>
+    <text x="84" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#7fd3a6">BEFORE &#183; UNDER THE $800 EXEMPTION</text>
+
+    <rect x="84" y="240" width="464" height="54" rx="8" fill="#16212a" stroke="#2b3a46"/>
+    <text x="106" y="266" font-size="16" font-weight="650" fill="#eef2f6">Factory unit price</text>
+    <text x="106" y="286" font-size="13.5" fill="#9aa7b4">Quoted by the supplier</text>
+
+    <rect x="84" y="306" width="464" height="54" rx="8" fill="#16212a" stroke="#2b3a46"/>
+    <text x="106" y="332" font-size="16" font-weight="650" fill="#eef2f6">Freight / courier</text>
+    <text x="106" y="352" font-size="13.5" fill="#9aa7b4">Visible on the invoice</text>
+
+    <rect x="84" y="384" width="464" height="212" rx="8" fill="#13241b" stroke="#2f4a38" stroke-dasharray="5 4"/>
+    <text x="106" y="416" font-size="13" font-weight="700" letter-spacing="1.4" fill="#7fd3a6">ABSORBED BY THE EXEMPTION</text>
+    <text x="106" y="450" font-size="15" fill="#8d9aa7">Duty</text>
+    <text x="106" y="478" font-size="15" fill="#8d9aa7">Customs fees</text>
+    <text x="106" y="506" font-size="15" fill="#8d9aa7">Formal or informal entry</text>
+    <text x="106" y="534" font-size="15" fill="#8d9aa7">Broker involvement</text>
+    <text x="106" y="572" font-size="14" font-style="italic" fill="#6f7d8a">Never appeared in the estimate.</text>
+
+    <!-- AFTER -->
+    <rect x="624" y="178" width="520" height="458" rx="12" fill="#1a1310" stroke="#4a3129" stroke-width="1.5"/>
+    <text x="652" y="214" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#ff7a5c">AFTER &#183; SUSPENDED FROM 24 JUNE 2026</text>
+
+    <rect x="652" y="240" width="464" height="46" rx="8" fill="#16212a" stroke="#2b3a46"/>
+    <text x="674" y="269" font-size="16" font-weight="650" fill="#eef2f6">Factory unit price</text>
+
+    <rect x="652" y="296" width="464" height="46" rx="8" fill="#16212a" stroke="#2b3a46"/>
+    <text x="674" y="325" font-size="16" font-weight="650" fill="#eef2f6">Freight / courier</text>
+
+    <rect x="652" y="352" width="464" height="64" rx="8" fill="#241a14" stroke="#5c3b2c"/>
+    <text x="674" y="378" font-size="16" font-weight="650" fill="#ffb59b">Duty</text>
+    <text x="674" y="400" font-size="13.5" fill="#b9a295">Depends on tariff classification — not on the invoice</text>
+
+    <rect x="652" y="426" width="464" height="46" rx="8" fill="#241a14" stroke="#5c3b2c"/>
+    <text x="674" y="455" font-size="16" font-weight="650" fill="#ffb59b">Customs fees</text>
+
+    <rect x="652" y="482" width="464" height="64" rx="8" fill="#241a14" stroke="#5c3b2c"/>
+    <text x="674" y="508" font-size="16" font-weight="650" fill="#ffb59b">Entry filing &amp; brokerage</text>
+    <text x="674" y="530" font-size="13.5" fill="#b9a295">A fixed cost, divided across very few units</text>
+
+    <rect x="652" y="560" width="464" height="54" rx="8" fill="#2a1d16" stroke="#7a4a35" stroke-width="1.5"/>
+    <text x="674" y="582" font-size="14" font-weight="700" letter-spacing="1.2" fill="#ff7a5c">WHY TRIAL ORDERS HURT MOST</text>
+    <text x="674" y="603" font-size="13.5" fill="#d8c3b7">Fixed entry costs spread across 30 units, not 3,000.</text>
+  </g>
+
+  <text x="56" y="676" font-family="system-ui, sans-serif" font-size="13" fill="#6f7d8a">Source: U.S. Customs and Border Protection, Federal Register rules published 24 June 2026. Illustrative structure, not a duty-rate table.</text>
+</svg>

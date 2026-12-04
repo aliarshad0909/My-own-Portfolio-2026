@@ -151,6 +151,13 @@ export default function ProductSourcingPage() {
               <span>Read: Why factory unit price misleads buyers</span>
               <Icon name="arrow-right" size={15} />
             </Link>
+            {/* Reciprocal link. /services/global-sourcing already pointed here, but
+                not the other way round, so the two sourcing pages read as rivals
+                rather than as the catalogue funnel and the analysis hub. */}
+            <Link href="/services/global-sourcing" prefetch={false} className="arrow-link">
+              <span>Supplier research &amp; landed-cost analysis</span>
+              <Icon name="arrow-right" size={15} />
+            </Link>
           </div>
         </div>
       </section>

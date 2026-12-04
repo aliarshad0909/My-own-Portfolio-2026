@@ -23,6 +23,16 @@ function hubsForPillar(pillarId: string): ServiceHub[] {
   return PUBLISHED_HUBS.filter((h) => h.pillarId === pillarId);
 }
 
+/**
+ * Pages that belong to a pillar but are not SERVICE_HUBS, so `hubsForPillar`
+ * cannot surface them. `/services/digital-marketing` is the Brand & Growth
+ * umbrella over branding, social and outreach; before this it was reachable
+ * from no editorial link anywhere on the site, only from the sitemap.
+ */
+const PILLAR_EXTRA_LINK: Record<string, { href: string; label: string }> = {
+  "brand-growth": { href: "/services/digital-marketing", label: "Marketing overview" },
+};
+
 export const metadata: Metadata = pageMetadata({
   title: "Services: Sourcing, Software, Creative & GPU",
   description:
@@ -318,6 +328,11 @@ export default function ServicesPage() {
                         <Icon name="arrow-up-right" size={14} className="btn__icon" />
                       </Link>
                     )}
+                    {PILLAR_EXTRA_LINK[s.id] ? (
+                      <Link href={PILLAR_EXTRA_LINK[s.id].href} prefetch={false} className="text-link">
+                        {PILLAR_EXTRA_LINK[s.id].label} →
+                      </Link>
+                    ) : null}
                     <Link href={contactHref(s)} prefetch={false} className="text-link">
                       Discuss scope →
                     </Link>

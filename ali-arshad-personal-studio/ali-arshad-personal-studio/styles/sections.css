@@ -9630,3 +9630,13 @@ section,
     min-height: 36px;
   }
 }
+
+/* The stack/integrations disclosure sits inside a section that already has a
+   heading and lead, so it needs a little more room above it than the default. */
+.disclosure--stack {
+  margin-top: 4px;
+}
+
+.disclosure--stack .hub-integrations {
+  margin-top: 0;
+}

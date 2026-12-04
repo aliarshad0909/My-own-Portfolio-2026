@@ -1418,6 +1418,129 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "Browser games built in TypeScript", href: "/games", kind: "Demo" },
     ],
   },
+  {
+    slug: "de-minimis-suspension-landed-cost-recalculation",
+    title: "The $800 Shortcut Is Gone: Re-Costing Small Import Shipments",
+    seoTitle: "De Minimis Suspended: Re-Costing Small Import Shipments",
+    category: "Business Technology",
+    topicCluster: "Sourcing & Operations",
+    excerpt:
+      "CBP indefinitely suspended the $800 de minimis exemption in June 2026. If your sample runs, trial orders or small replenishments were quietly landing duty-free, the arithmetic underneath them has changed — here is what to recalculate, and what is still genuinely unsettled.",
+    author: "Ali Arshad",
+    publishedAt: "2026-12-04",
+    updatedAt: "2026-12-04",
+    tags: ["product sourcing", "landed cost", "customs", "de minimis", "importing"],
+    visual: {
+      src: "/images/site-visuals/blog/landed-cost-after-de-minimis.svg",
+      alt: "Side-by-side build-up of a small shipment's landed cost before and after the de minimis suspension, showing duty, customs fees and entry filing moving from an absorbed block into explicit line items.",
+      width: 1200,
+      height: 720,
+      caption:
+        "The same shipment, costed twice. Nothing new was invented on the right — the exemption simply stopped absorbing the lower half, and fixed entry costs fall hardest on small trial quantities.",
+      darkDiagram: true,
+    },
+    editorialNote:
+      "The regulatory facts below are cited to the Federal Register rules themselves. The 2027 statutory repeal is reported consistently by law firms but the published descriptions of its trigger conflict, so it is flagged as unsettled rather than stated as fact. Nothing here is customs advice: confirm your own classification and duty treatment with a licensed broker.",
+    sections: [
+      {
+        heading: "What actually changed, and when",
+        paragraphs: [
+          "For years, a shipment valued at $800 or less could enter the United States under the de minimis administrative exemption without duty. Plenty of small importers never thought about it directly. It simply meant that sample runs, trial orders and small replenishments arrived without a customs bill attached, and the landed cost of a first order looked a lot like the factory quote plus freight.",
+          "That is no longer how it works. On 24 June 2026, U.S. Customs and Border Protection published two rules in the Federal Register. The first indefinitely suspends the de minimis exemption for imports valued at $800 or less arriving by every mode other than the international postal network, and it took effect the day it was published. In CBP's own words, the suspension means \"all entries of merchandise valued at $800 or less arriving through all modes other than the international postal network must utilize formal or informal entry procedures.\"",
+          "A companion rule published the same day does the same for mail, and establishes a new postal informal entry process. That one took effect a month later, on 24 July 2026.",
+        ],
+        bullets: [
+          "Non-postal modes: suspension effective 24 June 2026, formal or informal entry required.",
+          "International mail: suspension effective 24 July 2026, with a new postal informal entry process.",
+          "The threshold concerned is $800 — the exemption itself, not a change in duty rates.",
+        ],
+      },
+      {
+        heading: "Why this breaks a first-order estimate specifically",
+        paragraphs: [
+          "The damage is concentrated in exactly the shipments people estimate most casually. Nobody models a full container on instinct, but a 30-unit trial order or a box of samples often gets costed as unit price plus courier. Under the old exemption that estimate was roughly right. Now it is missing the duty, the fees and, importantly, the entry itself.",
+          "An entry is not just a cost line. It is a filing, which means a broker relationship, a tariff classification, and a customs value you can defend. For a business whose first shipment is small by design, that administrative step now arrives earlier than it used to — at the sample stage rather than at the first real purchase order.",
+          "This is also where the honest answer to \"what will it cost to land?\" stops being a single number. Duty depends on the tariff classification of the specific good, and classification is not something a supplier's invoice decides for you.",
+        ],
+        links: [
+          { label: "Model a landed cost properly", href: "/tools/landed-cost-calculator" },
+          { label: "Freight terms & Incoterms guide", href: "/services/product-sourcing/freight-incoterms" },
+        ],
+      },
+      {
+        heading: "What to recalculate, in order",
+        paragraphs: [
+          "If you have quotes or forecasts built before mid-2026, the useful move is not to panic-rebuild everything. It is to find the places where a duty-free assumption is silently embedded.",
+        ],
+        bullets: [
+          "Sample budgets: these are the most likely to have assumed no customs cost at all.",
+          "Per-unit landed cost on small or trial quantities, where entry and brokerage fees spread across very few units and distort the figure badly.",
+          "Any supplier comparison where one option ships in small consignments and another ships consolidated — the exemption used to flatter the first.",
+          "Replenishment cadence: frequent small shipments now each carry an entry, which can make less frequent, larger shipments cheaper per unit.",
+          "Quoted delivery terms, since who files and pays depends on the Incoterm you agreed.",
+        ],
+        links: [
+          { label: "Compare suppliers on landed cost, not unit price", href: "/tools/supplier-comparison-calculator" },
+          { label: "Supplier research & landed-cost analysis", href: "/services/global-sourcing" },
+        ],
+      },
+      {
+        heading: "What is still unsettled — and what is not",
+        paragraphs: [
+          "Two things get conflated in the current commentary, so it is worth separating them.",
+          "The first is the statutory repeal. Multiple law-firm analyses report that section 70531 of the One Big Beautiful Bill Act repeals the commercial de minimis exception at 19 U.S.C. § 1321(a)(2)(C) effective 1 July 2027. The date is reported consistently. What is not consistent is the mechanism: some reproductions of the text describe a flat date, while others describe the exemption remaining available until the Secretary of Commerce notifies the President that adequate collection systems are in place. Those are materially different, and I am not going to resolve it from secondary summaries. If a 2027 date matters to your planning, confirm it against the enacted text with your broker.",
+          "The second is Incoterms. The ICC's own page is unambiguous that \"Incoterms® 2020 is the latest edition of the rules.\" Work toward a next revision has been discussed publicly, but no edition has been published and no launch date has been announced. If you see a blog claiming an Incoterms change you must adopt this year, treat it with suspicion and check the ICC directly. Your existing contracts reference the edition you named in them, and a future revision would not retroactively change that.",
+        ],
+      },
+      {
+        heading: "The practical posture",
+        paragraphs: [
+          "The structural point is simple enough: a sourcing decision that was defensible on unit price alone is less defensible now, because more of the real cost has moved into the part of the calculation most people skip. That was already true. The suspension just removed the cushion that hid it on small orders.",
+          "Concretely, that means getting a classification view early rather than at the border, modelling landed cost before committing to a supplier rather than after the first invoice, and treating shipment size and frequency as cost variables rather than logistics details.",
+          "I coordinate sourcing — supplier research, comparable quotes, sample evaluation and landed-cost modelling — and I am explicitly not a customs broker or freight forwarder. Classification, entry filing and clearance belong with licensed professionals. What I can do is make sure the numbers you are comparing suppliers on include the costs that the exemption used to absorb.",
+        ],
+        links: [
+          { label: "How sourcing coordination works here", href: "/services/product-sourcing" },
+          { label: "Why factory unit price misleads buyers", href: "/blog/product-sourcing-landed-cost-catalog-checklist" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        title:
+          "Indefinite Suspension of the De Minimis Exemption for Merchandise Arriving Through All Modes Other Than the International Postal Network (90 FR, Rule, effective 24 June 2026)",
+        url: "https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other",
+        publisher: "U.S. Customs and Border Protection, Federal Register",
+        accessed: "2026-12-04",
+      },
+      {
+        title:
+          "Indefinite Suspension of the De Minimis Exemption for Mail Shipments and New Postal Informal Entry Process (Rule, effective 24 July 2026)",
+        url: "https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry",
+        publisher: "U.S. Customs and Border Protection, Federal Register",
+        accessed: "2026-12-04",
+      },
+      {
+        title: "Customs De Minimis Ending in 2027 — Big Beautiful Bill Impact Analysis for Supply Chains",
+        url: "https://www.beneschlaw.com/insight/customs-de-minimis-ending-in-2027-big-beautiful-bill-impact-analysis-for-supply-chains/",
+        publisher: "Benesch Friedlander Coplan & Aronoff LLP",
+        accessed: "2026-12-04",
+      },
+      {
+        title: "Incoterms® 2020",
+        url: "https://iccwbo.org/terms/incoterms-2020/",
+        publisher: "International Chamber of Commerce",
+        accessed: "2026-12-04",
+      },
+    ],
+    relatedPostSlugs: ["product-sourcing-landed-cost-catalog-checklist", "custom-web-app-vs-off-the-shelf-saas"],
+    relatedLinks: [
+      { label: "Landed Cost Calculator", href: "/tools/landed-cost-calculator", kind: "Tool" },
+      { label: "Supplier Comparison Calculator", href: "/tools/supplier-comparison-calculator", kind: "Tool" },
+      { label: "Product Sourcing Hub", href: "/services/product-sourcing", kind: "Service" },
+      { label: "Freight & Incoterms Guide", href: "/services/product-sourcing/freight-incoterms", kind: "Guide" },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
