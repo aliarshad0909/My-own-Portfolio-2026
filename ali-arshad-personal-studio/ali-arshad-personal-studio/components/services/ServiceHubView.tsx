@@ -281,19 +281,26 @@ export function ServiceHubView({ hub }: { hub: ServiceHub }) {
           </h2>
           <p className="section-sub">{enrichment.integrationsLead}</p>
         </div>
-        <div className="hub-integrations">
-          {enrichment.integrations.map((group) => (
-            <div key={group.category} className="hub-int-group">
-              <h3 className="hub-int-group__title">{group.category}</h3>
-              <ul className="tag-list">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {group.note ? <p className="hub-int-group__note">{group.note}</p> : null}
-            </div>
-          ))}
-        </div>
+        {/* The heading and lead stay visible so the section is still scannable and
+            the document outline is unchanged. The tag lists underneath are
+            reference detail a buyer reads at most once, so they start folded —
+            available, but no longer several screens of chips on every hub. */}
+        <details className="disclosure disclosure--stack">
+          <summary>See the full stack &amp; delivery specifications</summary>
+          <div className="hub-integrations">
+            {enrichment.integrations.map((group) => (
+              <div key={group.category} className="hub-int-group">
+                <h3 className="hub-int-group__title">{group.category}</h3>
+                <ul className="tag-list">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {group.note ? <p className="hub-int-group__note">{group.note}</p> : null}
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
     </section>
   );
