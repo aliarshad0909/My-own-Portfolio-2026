@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryForm } from "@/components/contact/InquiryForm";
+import { ContactStudioStage } from "@/components/three/ContactStudioStage";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { SignatureMark3D } from "@/components/ui/SignatureMark3D";
 import { GPU_COMPUTE_PATH } from "@/lib/gpu-compute";
 import { isDeliveryConfigured } from "@/lib/inquiry-server";
 import { pageMetadata } from "@/lib/seo";
@@ -155,11 +155,6 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
-
-            {/* Unboxed sculpted 3D "A" mark integrated directly into open space (no portrait, no card, no caption) */}
-            <div className="contact__mark-stage">
-              <SignatureMark3D variant="contact" />
-            </div>
           </div>
 
           <div className="panel panel--lg contact__form">
@@ -174,6 +169,20 @@ export default function ContactPage() {
               linkedinUrl={linkedinUrl}
             />
           </div>
+        </div>
+
+        {/* Explorable studio. It sits below the heading, the lead and both calls
+            to action — full width, so the room reads at the composition the
+            scene was built for, and never over the contact copy or the form. */}
+        <div className="container contact__studio" role="group" aria-labelledby="studio-title">
+          <h2 className="sr-only" id="studio-title">
+            The studio, as an explorable model
+          </h2>
+          <ContactStudioStage />
+          <p className="studio-stage__caption">
+            A model of the studio. Choose an area to look at it more closely, or follow the link to that part of the
+            service.
+          </p>
         </div>
       </section>
 
