@@ -9692,9 +9692,18 @@ section,
   opacity: 0;
 }
 
+/* Mounted from the first paint so the GLB starts downloading, but kept
+   transparent until the model is in: the canvas clears to an opaque colour,
+   and revealing it early would blank the poster underneath. */
 .studio-stage__canvas {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  transition: opacity var(--med) var(--ease);
+}
+
+.studio-stage__canvas.is-ready {
+  opacity: 1;
 }
 
 .studio-stage__canvas canvas {
@@ -9930,6 +9939,12 @@ section,
   box-shadow: none;
 }
 
+/* While the model is still downloading there is no camera to move. */
+.studio-nav__btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
 @media (max-width: 639px) {
   .studio-panel {
     max-width: none;
@@ -9943,6 +9958,7 @@ section,
 @media (prefers-reduced-motion: reduce) {
 
   .studio-stage__still,
+  .studio-stage__canvas,
   .studio-hotspot__btn {
     transition: none;
   }

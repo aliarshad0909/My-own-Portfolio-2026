@@ -232,7 +232,11 @@ export function ContactStudioStage() {
 
         {interactive ? (
           <>
-            <div className="studio-stage__canvas">
+            {/* The canvas clears to an opaque colour, so until the model is in
+                it would cover the poster with a flat black rectangle. It is
+                mounted from the start — that is what downloads the GLB — but
+                stays transparent until the load succeeds. */}
+            <div className={`studio-stage__canvas${loaded ? " is-ready" : ""}`} aria-hidden={loaded ? undefined : true}>
               <SceneErrorBoundary onFail={onFail}>
                 <LazyScene
                   activeNode={activeNode}
@@ -252,8 +256,10 @@ export function ContactStudioStage() {
                 : "Loading the studio…"}
             </p>
 
-            {/* Wide screens: markers pinned on the objects themselves. */}
-            {compact ? null : (
+            {/* Wide screens: markers pinned on the objects themselves. They
+                have nowhere to sit until the model is measured, so they are
+                not in the page — and not in the tab order — before that. */}
+            {compact || !loaded ? null : (
               <>
                 <ul className="studio-stage__hotspots" aria-label="Studio areas">
                   {areas.map((area) => (
@@ -310,6 +316,7 @@ export function ContactStudioStage() {
                     type="button"
                     className="studio-nav__btn"
                     aria-pressed={activeNode === area.node}
+                    disabled={!loaded}
                     onClick={() => toggle(area.node)}
                   >
                     <span className="studio-hotspot__dot" aria-hidden="true" />
