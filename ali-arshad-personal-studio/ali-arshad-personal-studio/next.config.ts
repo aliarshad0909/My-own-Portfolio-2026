@@ -53,6 +53,7 @@ const nextConfig: NextConfig = {
       { source: "/(.*)", headers: securityHeaders },
       { source: "/images/:path*", headers: immutableMediaHeaders },
       { source: "/videos/:path*", headers: immutableMediaHeaders },
+      { source: "/models/:path*", headers: immutableMediaHeaders },
       { source: "/audio/:path*", headers: immutableMediaHeaders },
       { source: "/creator-library/thumbs/:path*", headers: immutableMediaHeaders },
       { source: "/creator-library/previews/:path*", headers: immutableMediaHeaders },

@@ -9640,3 +9640,326 @@ section,
 .disclosure--stack .hub-integrations {
   margin-top: 0;
 }
+
+/* ── Contact hero: the explorable studio scene ───────────────────────────────
+   Replaces the sculpted "A" on /contact. The stage is a plain block in the
+   left column; it never overlays the heading, the lead or the two calls to
+   action, which sit above it in the same column. */
+.contact__studio {
+  margin-top: clamp(28px, 3vw, 44px);
+  padding-top: clamp(22px, 2.4vw, 34px);
+  border-top: 1px solid var(--border-soft);
+}
+
+.studio-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 260px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: radial-gradient(70% 90% at 62% 46%, rgba(255, 122, 92, 0.1) 0%, transparent 70%), #0b0608;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+  .studio-stage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The manifest composes the room for a wide hero frame; give it one. */
+@media (min-width: 1024px) {
+  .studio-stage {
+    aspect-ratio: 2.4 / 1;
+  }
+}
+
+.studio-stage__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+  transition: opacity var(--med) var(--ease);
+}
+
+.studio-stage__still.is-hidden {
+  opacity: 0;
+}
+
+/* Mounted from the first paint so the GLB starts downloading, but kept
+   transparent until the model is in: the canvas clears to an opaque colour,
+   and revealing it early would blank the poster underneath. */
+.studio-stage__canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--med) var(--ease);
+}
+
+.studio-stage__canvas.is-ready {
+  opacity: 1;
+}
+
+.studio-stage__canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* Hotspots — positioned imperatively by the scene; each one is a real button. */
+.studio-stage__hotspots {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.studio-hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.studio-hotspot__btn {
+  position: relative;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--coral-line);
+  background: rgba(11, 6, 8, 0.82);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
+}
+
+.studio-hotspot__btn:hover,
+.studio-hotspot__btn:focus-visible {
+  background: rgba(31, 14, 11, 0.94);
+  border-color: var(--coral);
+}
+
+.studio-hotspot__btn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.studio-hotspot__btn[aria-pressed="true"] {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--on-coral);
+}
+
+.studio-hotspot__dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 4px rgba(255, 122, 92, 0.22);
+}
+
+.studio-hotspot__btn[aria-pressed="true"] .studio-hotspot__dot {
+  background: var(--on-coral);
+  box-shadow: 0 0 0 4px rgba(20, 15, 13, 0.24);
+}
+
+/* An area that has left the frame is pinned to the nearest edge rather than
+   removed, so the tab order never changes underneath the visitor. */
+.studio-hotspot[data-offscreen="true"] .studio-hotspot__btn {
+  opacity: 0.55;
+}
+
+.studio-hotspot[data-offscreen="true"] .studio-hotspot__label {
+  display: none;
+}
+
+.studio-hotspot[data-offscreen="true"] .studio-hotspot__btn:hover,
+.studio-hotspot[data-offscreen="true"] .studio-hotspot__btn:focus-visible {
+  opacity: 1;
+}
+
+/* Live status at the top, detail panel for the area in view at the bottom. */
+.studio-stage__status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: var(--fs-tiny);
+  color: var(--muted);
+  background: linear-gradient(to bottom, rgba(8, 4, 6, 0.85), rgba(8, 4, 6, 0));
+  pointer-events: none;
+}
+
+/* The detail panel lives under the stage, never over it. */
+.studio-panel {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--coral-line);
+  background: linear-gradient(155deg, rgba(255, 122, 92, 0.08), var(--card));
+}
+
+.studio-panel__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  line-height: 1.15;
+}
+
+.studio-panel__text {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.studio-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* No WebGL, no JavaScript, or a model that failed: the static render plus the
+   same six destinations, as plain links. */
+.studio-stage__links {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: linear-gradient(to top, rgba(8, 4, 6, 0.94), rgba(8, 4, 6, 0));
+}
+
+.studio-stage__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(11, 6, 8, 0.8);
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+}
+
+.studio-stage__links a:hover,
+.studio-stage__links a:focus-visible {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.studio-stage__caption {
+  margin: 10px 0 0;
+  font-size: var(--fs-tiny);
+  color: var(--muted);
+}
+
+/* Narrow screens: the area controls move out of the frame and under it. */
+.studio-stage__controls {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.studio-stage__nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-nav__btn:hover,
+.studio-nav__btn:focus-visible {
+  border-color: var(--coral);
+}
+
+.studio-nav__btn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.studio-nav__btn[aria-pressed="true"] {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--on-coral);
+}
+
+.studio-nav__btn[aria-pressed="true"] .studio-hotspot__dot {
+  background: var(--on-coral);
+  box-shadow: none;
+}
+
+/* While the model is still downloading there is no camera to move. */
+.studio-nav__btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 639px) {
+  .studio-panel {
+    max-width: none;
+  }
+
+  .studio-panel__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .studio-stage__still,
+  .studio-stage__canvas,
+  .studio-hotspot__btn {
+    transition: none;
+  }
+}
